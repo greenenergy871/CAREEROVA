@@ -1,0 +1,1501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CAREEROVA administration dashboard for managing applicants, employers, jobs and recruitment activity.">
+  <title>Admin Dashboard | CAREEROVA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #081426;
+      --navy2: #10243e;
+      --gold: #d8b777;
+      --gold-light: #f0d9a9;
+      --cream: #f7f5f0;
+      --white: #fff;
+      --text: #344054;
+      --muted: #8792a3;
+      --border: #e8e5de;
+      --green: #21865a;
+      --red: #c64b4b;
+      --blue: #3979bb;
+      --shadow: 0 8px 30px rgba(8,20,38,.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    a { text-decoration: none; }
+
+    button, input, select { font: inherit; }
+
+    .app {
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width: 255px;
+      background: var(--navy);
+      color: white;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 25px 17px;
+      transition: transform .3s ease;
+    }
+
+    .brand {
+      padding: 5px 12px 28px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 24px;
+    }
+
+    .brand img {
+      width: 165px;
+      max-height: 55px;
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      color: #9aa7b9;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .nav-label {
+      color: #8190a5;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 12px 12px 9px;
+      text-transform: uppercase;
+    }
+
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #c2ccda;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 12px;
+      border-radius: 6px;
+      margin: 3px 0;
+      transition: .25s;
+    }
+
+    .side-link .symbol {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .side-link:hover,
+    .side-link.active {
+      background: rgba(216,183,119,.13);
+      color: var(--gold-light);
+    }
+
+    .sidebar-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      margin-top: 25px;
+      padding-top: 20px;
+    }
+
+    /* MAIN */
+
+    .main {
+      width: calc(100% - 255px);
+      margin-left: 255px;
+      min-width: 0;
+    }
+
+    .topbar {
+      min-height: 78px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 35px;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .topbar h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--navy);
+    }
+
+    .topbar p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--navy2);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .admin-profile strong {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .admin-profile small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--navy);
+      color: white;
+      border: 0;
+      padding: 8px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .content {
+      padding: 32px 35px 55px;
+      max-width: 1600px;
+      margin: auto;
+    }
+
+    /* WELCOME */
+
+    .welcome {
+      background:
+        linear-gradient(90deg, rgba(7,19,36,.97), rgba(7,19,36,.67)),
+        url('assets/admin-hero.jpg') center/cover no-repeat;
+      min-height: 210px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      padding: 35px 40px;
+      color: white;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-content { max-width: 650px; }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .welcome h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 4vw, 38px);
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #d2dbe6;
+      font-size: 13px;
+    }
+
+    .demo-notice {
+      background: #fff8e9;
+      color: #775a22;
+      border: 1px solid #ead7a9;
+      border-radius: 6px;
+      padding: 13px 16px;
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section {
+      margin-bottom: 32px;
+      scroll-margin-top: 100px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 17px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--navy);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    /* STAT CARDS */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #f5f0e5;
+      color: #987333;
+      font-size: 19px;
+    }
+
+    .stat-card h3 {
+      font-size: 27px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .stat-foot {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* PANELS */
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .panel-title h3 {
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+    }
+
+    .panel-title span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* BAR CHART */
+
+    .chart {
+      height: 195px;
+      display: flex;
+      align-items: end;
+      justify-content: space-around;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 5px 0;
+    }
+
+    .bar-item {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar {
+      width: min(36px, 80%);
+      background: linear-gradient(180deg, var(--gold-light), #b68d4c);
+      border-radius: 5px 5px 0 0;
+      min-height: 5px;
+    }
+
+    .bar-item small {
+      font-size: 10px;
+      color: var(--muted);
+      padding-bottom: 8px;
+    }
+
+    .chart-note {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 13px;
+    }
+
+    /* ACTIVITY */
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .activity-dot {
+      min-width: 9px;
+      height: 9px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 6px;
+    }
+
+    .activity-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .activity-item p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    /* TABLES */
+
+    .table-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      width: min(290px, 100%);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px 12px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th {
+      text-align: left;
+      color: #788496;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: #faf9f6;
+      padding: 13px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 15px 13px;
+      border-bottom: 1px solid #efeee9;
+      font-size: 12px;
+      color: #526074;
+    }
+
+    td strong {
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pending {
+      background: #fff3d9;
+      color: #97702b;
+    }
+
+    .approved {
+      background: #e7f5ed;
+      color: #21865a;
+    }
+
+    .rejected {
+      background: #fceaea;
+      color: #c64b4b;
+    }
+
+    .review {
+      background: #eaf2fb;
+      color: #3979bb;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 5px;
+      padding: 9px 13px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+
+    .btn-outline {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+    }
+
+    /* MANAGEMENT CARDS */
+
+    .management-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .management-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .management-card .icon {
+      font-size: 24px;
+      margin-bottom: 13px;
+    }
+
+    .management-card h3 {
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .management-card p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 16px;
+    }
+
+    /* IMAGE BANNER */
+
+    .banner {
+      min-height: 210px;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(7,19,36,.94), rgba(7,19,36,.66)),
+        url('assets/admin-office.jpg') center/cover no-repeat;
+      padding: 35px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .banner h2 {
+      font-family: 'Playfair Display', serif;
+      color: white;
+      font-size: 27px;
+      margin-bottom: 9px;
+    }
+
+    .banner p {
+      color: #d2dbe6;
+      font-size: 12px;
+      max-width: 550px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      color: var(--muted);
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      display: none;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1100px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .management-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 850px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .menu-toggle { display: block; }
+
+      .topbar { padding: 0 20px; }
+
+      .content { padding: 25px 20px; }
+
+      .two-column { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat-card { padding: 15px; }
+      .stat-card h3 { font-size: 22px; }
+      .management-grid { grid-template-columns: 1fr; }
+      .welcome { padding: 27px 22px; }
+      .admin-profile .profile-text { display: none; }
+      .topbar h1 { font-size: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <a href="index.html">
+        <img src="assets/careerova-logo.png"
+             alt="CAREEROVA"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <span class="brand-fallback" style="display:none;">CAREEROVA</span>
+      </a>
+      <small>Administration Portal</small>
+    </div>
+
+    <div class="nav-label">Main Menu</div>
+
+    <a href="#overview" class="side-link active">
+      <span class="symbol">▦</span> Dashboard
+    </a>
+
+    <a href="#applicants" class="side-link">
+      <span class="symbol">♙</span> Applicants
+    </a>
+
+    <a href="#employers" class="side-link">
+      <span class="symbol">▣</span> Employers
+    </a>
+
+    <a href="#jobs" class="side-link">
+      <span class="symbol">▤</span> Job Listings
+    </a>
+
+    <a href="#applications" class="side-link">
+      <span class="symbol">▧</span> Applications
+    </a>
+
+    <a href="#interviews" class="side-link">
+      <span class="symbol">◷</span> Interviews
+    </a>
+
+    <div class="nav-label">Administration</div>
+
+    <a href="#verification" class="side-link">
+      <span class="symbol">✓</span> Verification
+    </a>
+
+    <a href="#payments" class="side-link">
+      <span class="symbol">$</span> Payments
+    </a>
+
+    <a href="#support" class="side-link">
+      <span class="symbol">✉</span> Support Requests
+    </a>
+
+    <a href="#activity" class="side-link">
+      <span class="symbol">◉</span> Activity Log
+    </a>
+
+    <div class="sidebar-bottom">
+      <a href="index.html" class="side-link">
+        <span class="symbol">⌂</span> View Website
+      </a>
+
+      <a href="login.html" class="side-link">
+        <span class="symbol">↪</span> Sign Out
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <div class="top-left">
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open administrator menu">☰</button>
+
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>CAREEROVA Platform Management</p>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="admin-profile">
+          <div class="avatar">A</div>
+          <div class="profile-text">
+            <strong>Administrator</strong>
+            <small>Admin account</small>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <div class="content">
+
+      <!-- WELCOME -->
+
+      <section class="welcome" id="overview">
+        <div class="welcome-content">
+          <div class="eyebrow">CAREEROVA Administration</div>
+
+          <h2>Welcome to Your Control Center.</h2>
+
+          <p>
+            Monitor platform activity, manage recruitment operations
+            and oversee applicant and employer services from one place.
+          </p>
+        </div>
+      </section>
+
+      <div class="demo-notice">
+        <strong>Demonstration dashboard:</strong>
+        The numbers and records below are sample data for layout
+        demonstration only. They are not live CAREEROVA records,
+        verified users, actual revenue or real transactions.
+      </div>
+
+      <!-- STATISTICS -->
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">♙</div>
+          </div>
+          <h3>1,248</h3>
+          <p>Registered Applicants</p>
+          <div class="stat-foot">Illustrative sample figure</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">▣</div>
+          </div>
+          <h3>86</h3>
+          <p>Registered Employers</p>
+          <div class="stat-foot">Illustrative sample figure</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">▤</div>
+          </div>
+          <h3>124</h3>
+          <p>Published Job Listings</p>
+          <div class="stat-foot">Illustrative sample figure</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">▧</div>
+          </div>
+          <h3>358</h3>
+          <p>Applications Submitted</p>
+          <div class="stat-foot">Illustrative sample figure</div>
+        </div>
+
+      </section>
+
+      <!-- OVERVIEW CHARTS -->
+
+      <div class="two-column">
+
+        <section class="panel">
+          <div class="panel-title">
+            <h3>Platform Activity</h3>
+            <span>Sample monthly activity</span>
+          </div>
+
+          <div class="chart">
+            <div class="bar-item">
+              <div class="bar" style="height:35%"></div>
+              <small>Jul</small>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height:48%"></div>
+              <small>Aug</small>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height:42%"></div>
+              <small>Sep</small>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height:65%"></div>
+              <small>Oct</small>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height:76%"></div>
+              <small>Nov</small>
+            </div>
+
+            <div class="bar-item">
+              <div class="bar" style="height:90%"></div>
+              <small>Dec</small>
+            </div>
+          </div>
+
+          <p class="chart-note">
+            Illustrative visual only. Connect real database analytics
+            before using these figures for business decisions.
+          </p>
+        </section>
+
+        <section class="panel" id="activity">
+          <div class="panel-title">
+            <h3>Recent Activity</h3>
+            <span>Sample events</span>
+          </div>
+
+          <div class="activity-list">
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>New applicant registration</strong>
+                <p>Sample activity · Applicant account created</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>Employer account submitted</strong>
+                <p>Sample activity · Awaiting review</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>New job application</strong>
+                <p>Sample activity · Application received</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>Support enquiry received</strong>
+                <p>Sample activity · Support team review</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- APPLICANTS -->
+
+      <section class="section" id="applicants">
+
+        <div class="section-heading">
+          <div>
+            <h2>Applicant Management</h2>
+            <p>Review and manage registered applicant accounts.</p>
+          </div>
+
+          <a href="profile.html" class="btn btn-gold">Applicant Profile Page</a>
+        </div>
+
+        <div class="table-panel">
+
+          <div class="table-tools">
+            <strong>Recent Applicants</strong>
+            <input class="search-box" type="search"
+                   placeholder="Search applicants..."
+                   data-search="applicantTable">
+          </div>
+
+          <div class="table-wrap">
+            <table id="applicantTable">
+              <thead>
+                <tr>
+                  <th>Applicant</th>
+                  <th>Email</th>
+                  <th>Location</th>
+                  <th>Registered</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td><strong>Sample Applicant One</strong></td>
+                  <td>applicant1@example.com</td>
+                  <td>New York, USA</td>
+                  <td>Dec 28, 2026</td>
+                  <td><span class="status approved">Active</span></td>
+                </tr>
+
+                <tr>
+                  <td><strong>Sample Applicant Two</strong></td>
+                  <td>applicant2@example.com</td>
+                  <td>New Jersey, USA</td>
+                  <td>Dec 27, 2026</td>
+                  <td><span class="status pending">Pending</span></td>
+                </tr>
+
+                <tr>
+                  <td><strong>Sample Applicant Three</strong></td>
+                  <td>applicant3@example.com</td>
+                  <td>California, USA</td>
+                  <td>Dec 26, 2026</td>
+                  <td><span class="status approved">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state">No matching applicants found.</div>
+        </div>
+
+      </section>
+
+      <!-- EMPLOYERS -->
+
+      <section class="section" id="employers">
+
+        <div class="section-heading">
+          <div>
+            <h2>Employer Management</h2>
+            <p>Monitor employer registration and account information.</p>
+          </div>
+
+          <a href="employer-dashboard.html" class="btn btn-gold">
+            Employer Dashboard
+          </a>
+        </div>
+
+        <div class="table-panel">
+
+          <div class="table-tools">
+            <strong>Recent Employer Accounts</strong>
+            <input class="search-box" type="search"
+                   placeholder="Search employers..."
+                   data-search="employerTable">
+          </div>
+
+          <div class="table-wrap">
+            <table id="employerTable">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Contact</th>
+                  <th>Email</th>
+                  <th>Registration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td><strong>Sample Technology Group</strong></td>
+                  <td>Recruitment Team</td>
+                  <td>hr1@example.com</td>
+                  <td>Dec 20, 2026</td>
+                  <td><span class="status approved">Active</span></td>
+                </tr>
+
+                <tr>
+                  <td><strong>Sample Finance Partners</strong></td>
+                  <td>HR Department</td>
+                  <td>hr2@example.com</td>
+                  <td>Dec 22, 2026</td>
+                  <td><span class="status pending">Review</span></td>
+                </tr>
+
+                <tr>
+                  <td><strong>Sample Healthcare Group</strong></td>
+                  <td>Hiring Team</td>
+                  <td>hr3@example.com</td>
+                  <td>Dec 24, 2026</td>
+                  <td><span class="status approved">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state">No matching employers found.</div>
+        </div>
+
+      </section>
+
+      <!-- JOB LISTINGS -->
+
+      <section class="section" id="jobs">
+
+        <div class="section-heading">
+          <div>
+            <h2>Job Listing Management</h2>
+            <p>Oversee vacancies submitted by employers.</p>
+          </div>
+
+          <a href="jobs.html" class="btn btn-gold">View Job Board</a>
+        </div>
+
+        <div class="table-panel">
+
+          <div class="table-tools">
+            <strong>Recent Job Listings</strong>
+            <input class="search-box" type="search"
+                   placeholder="Search job listings..."
+                   data-search="jobTable">
+          </div>
+
+          <div class="table-wrap">
+            <table id="jobTable">
+              <thead>
+                <tr>
+                  <th>Position</th>
+                  <th>Company</th>
+                  <th>Location</th>
+                  <th>Salary Range</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td><strong>Software Engineer</strong></td>
+                  <td>Sample Technology Group</td>
+                  <td>New York</td>
+                  <td>$80k–$110k</td>
+                  <td><span class="status approved">Published</span></td>
+                </tr>
+
+                <tr>
+                  <td><strong>Financial Analyst</strong></td>
+                  <td>Sample Finance Partners</td>
+                  <td>New Jersey</td>
+                  <td>$65k–$90k</td>
+                  <td><span class="status pending">Under Review</span></td>
+                </tr>
+
+                <tr>
+                  <td><strong>Digital Marketing Manager</strong></td>
+                  <td>Sample Marketing Company</td>
+                  <td>Remote</td>
+                  <td>$60k–$85k</td>
+                  <td><span class="status approved">Published</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state">No matching jobs found.</div>
+        </div>
+
+      </section>
+
+      <!-- APPLICATIONS -->
+
+      <section class="section" id="applications">
+
+        <div class="section-heading">
+          <div>
+            <h2>Application Management</h2>
+            <p>Track applicant submissions and recruitment progress.</p>
+          </div>
+
+          <a href="job-applications.html" class="btn btn-gold">
+            Applicant Applications
+          </a>
+        </div>
+
+        <div class="table-panel">
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Application ID</th>
+                  <th>Applicant</th>
+                  <th>Position</th>
+                  <th>Date Submitted</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td><strong>DEMO-1001</strong></td>
+                  <td>Sample Applicant One</td>
+                  <td>Software Engineer</td>
+                  <td>Dec 29, 2026</td>
+                  <td><span class="status review">In Review</span></td>
+                </tr>
+
+                <tr>
+                  <td><strong>DEMO-1002</strong></td>
+                  <td>Sample Applicant Two</td>
+                  <td>Financial Analyst</td>
+                  <td>Dec 28, 2026</td>
+                  <td><span class="status pending">Submitted</span></td>
+                </tr>
+
+                <tr>
+                  <td><strong>DEMO-1003</strong></td>
+                  <td>Sample Applicant Three</td>
+                  <td>Marketing Manager</td>
+                  <td>Dec 27, 2026</td>
+                  <td><span class="status approved">Interview Stage</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- INTERVIEWS -->
+
+      <section class="section" id="interviews">
+
+        <div class="section-heading">
+          <div>
+            <h2>Interview Management</h2>
+            <p>Monitor interview scheduling and candidate progress.</p>
+          </div>
+
+          <a href="employer-interviews.html" class="btn btn-gold">
+            Interview Centre
+          </a>
+        </div>
+
+        <div class="panel">
+
+          <div class="activity-list">
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>Software Engineer — Sample Applicant One</strong>
+                <p>Demonstration interview · Schedule to be connected</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>Financial Analyst — Sample Applicant Two</strong>
+                <p>Demonstration interview · Awaiting employer confirmation</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>Marketing Manager — Sample Applicant Three</strong>
+                <p>Demonstration interview · Follow-up required</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- VERIFICATION -->
+
+      <section class="section" id="verification">
+
+        <div class="section-heading">
+          <div>
+            <h2>Verification Centre</h2>
+            <p>Review verification workflows and screening processes.</p>
+          </div>
+
+          <a href="verification.html" class="btn btn-gold">
+            Open Verification
+          </a>
+        </div>
+
+        <div class="management-grid">
+
+          <div class="management-card">
+            <div class="icon">✉</div>
+            <h3>Email Verification</h3>
+            <p>Monitor applicant email verification status.</p>
+            <span class="status review">Backend Required</span>
+          </div>
+
+          <div class="management-card">
+            <div class="icon">✓</div>
+            <h3>Identity Verification</h3>
+            <p>Manage lawful identity verification procedures.</p>
+            <span class="status review">Backend Required</span>
+          </div>
+
+          <div class="management-card">
+            <div class="icon">▣</div>
+            <h3>Background Screening</h3>
+            <p>Manage authorized screening-provider workflows.</p>
+            <span class="status review">Provider Required</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- PAYMENTS -->
+
+      <section class="section" id="payments">
+
+        <div class="section-heading">
+          <div>
+            <h2>Payments & Revenue</h2>
+            <p>Overview of proposed service pricing and payment management.</p>
+          </div>
+
+          <a href="fees.html" class="btn btn-gold">View Fees</a>
+        </div>
+
+        <div class="management-grid">
+
+          <div class="management-card">
+            <div class="icon">$</div>
+            <h3>Registration Fee</h3>
+            <p>Proposed price: $75</p>
+            <span class="status pending">Not Connected</span>
+          </div>
+
+          <div class="management-card">
+            <div class="icon">✓</div>
+            <h3>Background Check</h3>
+            <p>Proposed price: $100</p>
+            <span class="status pending">Not Connected</span>
+          </div>
+
+          <div class="management-card">
+            <div class="icon">★</div>
+            <h3>Premium Career Support</h3>
+            <p>Proposed price: $1,999</p>
+            <span class="status pending">Not Connected</span>
+          </div>
+
+        </div>
+
+        <div class="notice-payment"
+             style="margin-top:17px;background:#fff8e9;border:1px solid #ead7a9;padding:16px;border-radius:6px;color:#775a22;font-size:12px;">
+          These are proposed prices, not actual transactions or collected revenue.
+          Connect a compliant payment provider and legally reviewed checkout
+          agreements before accepting payments.
+        </div>
+
+      </section>
+
+      <!-- SUPPORT -->
+
+      <section class="section" id="support">
+
+        <div class="section-heading">
+          <div>
+            <h2>Customer Support</h2>
+            <p>Manage enquiries from applicants and employers.</p>
+          </div>
+
+          <a href="contact.html" class="btn btn-gold">Contact Page</a>
+        </div>
+
+        <div class="panel">
+
+          <div class="activity-list">
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>Applicant account enquiry</strong>
+                <p>Sample support request · Awaiting response</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>Employer registration enquiry</strong>
+                <p>Sample support request · Pending review</p>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <div>
+                <strong>Refund information request</strong>
+                <p>Sample support request · Awaiting review</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- BANNER -->
+
+      <section class="banner">
+        <div>
+          <div class="eyebrow">Platform operations</div>
+          <h2>Manage CAREEROVA With Confidence.</h2>
+          <p>
+            A centralized administration experience for recruitment
+            operations, account oversight and platform support.
+          </p>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer class="footer">
+        <span>© <span id="year"></span> CAREEROVA Administration.</span>
+        <span>Authorized administration access only.</span>
+      </footer>
+
+    </div>
+  </main>
+
+</div>
+
+<script>
+  // MOBILE SIDEBAR
+
+  const sidebar = document.getElementById('sidebar');
+  const menuToggle = document.getElementById('menuToggle');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.side-link').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelectorAll('.side-link').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      if (link.getAttribute('href').startsWith('#')) {
+        link.classList.add('active');
+      }
+
+      sidebar.classList.remove('open');
+    });
+  });
+
+  // TABLE SEARCH
+
+  document.querySelectorAll('[data-search]').forEach(input => {
+    input.addEventListener('input', () => {
+      const tableId = input.dataset.search;
+      const table = document.getElementById(tableId);
+      const rows = table.querySelectorAll('tbody tr');
+      const emptyState = table.closest('.table-panel')
+        .querySelector('.empty-state');
+
+      let visibleCount = 0;
+      const query = input.value.toLowerCase().trim();
+
+      rows.forEach(row => {
+        const matches = row.textContent.toLowerCase().includes(query);
+        row.style.display = matches ? '' : 'none';
+
+        if (matches) visibleCount++;
+      });
+
+      emptyState.style.display =
+        visibleCount === 0 ? 'block' : 'none';
+    });
+  });
+
+  // FOOTER YEAR
+
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
