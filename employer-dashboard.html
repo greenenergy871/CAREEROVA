@@ -1,0 +1,1051 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CAREEROVA Employer Dashboard - Manage job listings, applicants and recruitment activity.">
+  <title>Employer Dashboard | CAREEROVA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101b30;
+      --navy-light: #1b2b46;
+      --gold: #c9a66b;
+      --gold-light: #e5d0a5;
+      --white: #ffffff;
+      --background: #f5f6f8;
+      --text: #253147;
+      --muted: #7b8492;
+      --border: #e7e9ed;
+      --green: #25845d;
+      --shadow: 0 12px 35px rgba(16,27,48,.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    button { font-family: inherit; cursor: pointer; }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 255px;
+      height: 100vh;
+      padding: 27px 18px;
+      background: var(--navy);
+      color: white;
+      z-index: 20;
+      overflow-y: auto;
+      transition: .3s;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px 30px;
+    }
+
+    .logo img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .menu-label {
+      padding: 16px 13px 10px;
+      color: #8490a4;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 14px;
+      margin: 4px 0;
+      border-radius: 9px;
+      font-size: 13px;
+      color: #c2cada;
+      transition: .25s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(201,166,107,.16);
+      color: var(--gold-light);
+    }
+
+    .nav-link .symbol {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .sidebar-bottom {
+      margin-top: 35px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 18px;
+    }
+
+    .main {
+      margin-left: 255px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      height: 76px;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 36px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar h2 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .topbar p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .notification {
+      font-size: 19px;
+      position: relative;
+    }
+
+    .notification::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 7px;
+      height: 7px;
+      background: #d35e5e;
+      border-radius: 50%;
+    }
+
+    .avatar {
+      width: 39px;
+      height: 39px;
+      background: var(--navy);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .mobile-menu {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 23px;
+      color: var(--navy);
+    }
+
+    .content {
+      max-width: 1500px;
+      padding: 30px 36px 55px;
+      margin: auto;
+    }
+
+    .hero {
+      min-height: 255px;
+      padding: 38px;
+      border-radius: 17px;
+      overflow: hidden;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(12,25,46,.96), rgba(12,25,46,.72), rgba(12,25,46,.25)),
+        url('assets/employer-dashboard-hero.jpg') center/cover;
+      display: flex;
+      align-items: center;
+      margin-bottom: 27px;
+    }
+
+    .hero-content { max-width: 620px; }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #d6dce5;
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.6);
+      color: white;
+      background: transparent;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin: 29px 0 16px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      color: var(--navy);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .text-link {
+      color: #a27d42;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 19px;
+    }
+
+    .stat-icon {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #f5efe4;
+      font-size: 17px;
+    }
+
+    .stat-card h3 {
+      font-size: 27px;
+      color: var(--navy);
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title h3 {
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .panel-title span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .job-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 17px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .job-info h4 {
+      font-size: 13px;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .job-info p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .job-meta {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .job-meta strong {
+      font-size: 13px;
+      display: block;
+      color: var(--navy);
+    }
+
+    .job-meta small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .status-active {
+      background: #e6f4ed;
+      color: #25845d;
+    }
+
+    .status-review {
+      background: #fff3dd;
+      color: #a67825;
+    }
+
+    .status-closed {
+      background: #f0f1f3;
+      color: #6f7783;
+    }
+
+    .candidate {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .candidate-avatar {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: #e8edf4;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .candidate-info { flex: 1; }
+
+    .candidate-info h4 {
+      font-size: 12px;
+      color: var(--navy);
+    }
+
+    .candidate-info p {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .candidate-date {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .company-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 19px;
+    }
+
+    .company-card img {
+      width: 62px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .company-card h3 {
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .company-card p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .company-details {
+      border-top: 1px solid var(--border);
+      padding-top: 15px;
+    }
+
+    .detail-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+      font-size: 11px;
+    }
+
+    .detail-line span { color: var(--muted); }
+
+    .detail-line strong {
+      color: var(--navy);
+      text-align: right;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-action {
+      display: block;
+      padding: 15px;
+      background: #f7f8fa;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transition: .2s;
+    }
+
+    .quick-action:hover {
+      border-color: var(--gold);
+      background: #fcfaf6;
+    }
+
+    .quick-action span {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 9px;
+    }
+
+    .quick-action strong {
+      display: block;
+      font-size: 11px;
+      color: var(--navy);
+    }
+
+    .quick-action small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .notice {
+      padding: 17px;
+      border-radius: 10px;
+      background: #f8f3e9;
+      border: 1px solid #eadbbd;
+      margin-top: 18px;
+    }
+
+    .notice strong {
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .notice p {
+      color: #75664c;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 7px;
+    }
+
+    .footer {
+      padding: 22px 36px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      background: white;
+    }
+
+    @media(max-width: 1100px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width: 760px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .topbar { padding: 0 18px; }
+      .mobile-menu { display: block; }
+      .content { padding: 20px 15px 40px; }
+      .hero { padding: 27px 22px; }
+      .hero h1 { font-size: 30px; }
+      .stats { gap: 10px; }
+      .stat-card { padding: 16px; }
+      .stat-card h3 { font-size: 23px; }
+      .section-heading h2 { font-size: 20px; }
+      .panel { padding: 17px; }
+      .job-row { align-items: flex-start; }
+      .job-meta { white-space: normal; }
+      .footer { padding: 20px; }
+    }
+
+    @media(max-width: 420px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .quick-actions { grid-template-columns: 1fr; }
+      .candidate-date { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="logo">
+      <img src="assets/careerova-logo.png" alt="CAREEROVA logo">
+      <span>CAREEROVA</span>
+    </a>
+
+    <div class="menu-label">Employer workspace</div>
+
+    <a class="nav-link active" href="employer-dashboard.html">
+      <span class="symbol">▦</span> Dashboard
+    </a>
+
+    <a class="nav-link" href="employer-company-profile.html">
+      <span class="symbol">▣</span> Company Profile
+    </a>
+
+    <a class="nav-link" href="post-job.html">
+      <span class="symbol">＋</span> Post a Job
+    </a>
+
+    <a class="nav-link" href="employer-jobs.html">
+      <span class="symbol">▤</span> Manage Jobs
+    </a>
+
+    <a class="nav-link" href="employer-applicants.html">
+      <span class="symbol">♙</span> Applicants
+    </a>
+
+    <a class="nav-link" href="employer-candidates.html">
+      <span class="symbol">◎</span> Find Candidates
+    </a>
+
+    <div class="menu-label">Account management</div>
+
+    <a class="nav-link" href="employer-messages.html">
+      <span class="symbol">✉</span> Messages
+    </a>
+
+    <a class="nav-link" href="employer-billing.html">
+      <span class="symbol">＄</span> Billing & Plans
+    </a>
+
+    <a class="nav-link" href="employer-settings.html">
+      <span class="symbol">⚙</span> Settings
+    </a>
+
+    <div class="sidebar-bottom">
+      <a class="nav-link" href="contact.html">
+        <span class="symbol">?</span> Help & Support
+      </a>
+      <a class="nav-link" href="login.html" id="signOutLink">
+        <span class="symbol">↪</span> Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="top-left">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div>
+          <h2>Employer Workspace</h2>
+          <p>Manage your recruitment activity</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="notification" href="employer-messages.html" aria-label="Messages">♧</a>
+        <div class="avatar" id="companyInitials">AC</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">CAREEROVA Employer Portal</div>
+          <h1>Build Your Team.<br>Discover Exceptional Talent.</h1>
+          <p>
+            Welcome to your recruitment workspace. Publish opportunities,
+            review applications and connect with professionals who can help
+            your organization move forward.
+          </p>
+
+          <div class="hero-actions">
+            <a href="post-job.html" class="btn btn-gold">＋ Post a New Job</a>
+            <a href="employer-applicants.html" class="btn btn-outline">Review Applicants</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <h2>Recruitment Overview</h2>
+          <p>A snapshot of your employer account.</p>
+        </div>
+        <a href="employer-jobs.html" class="text-link">Manage recruitment →</a>
+      </div>
+
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">▤</div>
+            <span class="status status-active">Overview</span>
+          </div>
+          <h3 id="activeJobs">0</h3>
+          <p>Active job listings</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">♙</div>
+            <span class="status status-review">Overview</span>
+          </div>
+          <h3 id="totalApplicants">0</h3>
+          <p>Total applicants</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">◎</div>
+            <span class="status status-active">Overview</span>
+          </div>
+          <h3 id="shortlisted">0</h3>
+          <p>Shortlisted candidates</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">✓</div>
+            <span class="status status-review">Overview</span>
+          </div>
+          <h3 id="interviews">0</h3>
+          <p>Interviews scheduled</p>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <h2>Your Recruitment Activity</h2>
+          <p>Keep track of your vacancies and candidate activity.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>Recent Job Listings</h3>
+              <a href="employer-jobs.html" class="text-link">View all →</a>
+            </div>
+
+            <div id="jobsContainer">
+              <div class="job-row">
+                <div class="job-info">
+                  <h4>No job listings yet</h4>
+                  <p>Your published vacancies will appear here.</p>
+                </div>
+                <a href="post-job.html" class="text-link">Post job →</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>Recent Applicants</h3>
+              <a href="employer-applicants.html" class="text-link">View all →</a>
+            </div>
+
+            <div id="applicantsContainer">
+              <div class="candidate">
+                <div class="candidate-avatar">CA</div>
+                <div class="candidate-info">
+                  <h4>No applicants to display</h4>
+                  <p>Applications will appear when candidates apply to your jobs.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <div>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>Company Account</h3>
+              <a href="employer-company-profile.html" class="text-link">Edit →</a>
+            </div>
+
+            <div class="company-card">
+              <img src="assets/employer-company.jpg" alt="Company office">
+              <div>
+                <h3 id="companyName">Your Company</h3>
+                <p id="companyIndustry">Company profile not completed</p>
+              </div>
+            </div>
+
+            <div class="company-details">
+              <div class="detail-line">
+                <span>Account type</span>
+                <strong>Employer</strong>
+              </div>
+              <div class="detail-line">
+                <span>Profile status</span>
+                <strong id="profileStatus">Incomplete</strong>
+              </div>
+              <div class="detail-line">
+                <span>Account email</span>
+                <strong id="companyEmail">Not connected</strong>
+              </div>
+            </div>
+
+            <a href="employer-company-profile.html" class="btn btn-gold" style="width:100%;margin-top:12px">
+              Complete Company Profile
+            </a>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>Quick Actions</h3>
+            </div>
+
+            <div class="quick-actions">
+              <a href="post-job.html" class="quick-action">
+                <span>＋</span>
+                <strong>Post a Job</strong>
+                <small>Create a vacancy</small>
+              </a>
+
+              <a href="employer-applicants.html" class="quick-action">
+                <span>♙</span>
+                <strong>Applicants</strong>
+                <small>Review applications</small>
+              </a>
+
+              <a href="employer-candidates.html" class="quick-action">
+                <span>◎</span>
+                <strong>Find Talent</strong>
+                <small>Explore professionals</small>
+              </a>
+
+              <a href="employer-company-profile.html" class="quick-action">
+                <span>▣</span>
+                <strong>Company Profile</strong>
+                <small>Update your details</small>
+              </a>
+            </div>
+
+            <div class="notice">
+              <strong>Recruitment best practice</strong>
+              <p>
+                Keep job descriptions accurate, provide clear salary information
+                where possible, and communicate application decisions
+                professionally and promptly.
+              </p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      © <span id="year"></span> CAREEROVA. All rights reserved.
+      <span style="float:right">Employer Recruitment Workspace</span>
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (
+        window.innerWidth <= 760 &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        sidebar.classList.remove('open');
+      }
+    });
+
+    /*
+      DEMO DATA ONLY
+
+      Replace this object with authenticated employer data
+      retrieved securely from your backend.
+
+      Never use this frontend object as proof of authentication
+      or as a secure access-control system.
+    */
+
+    const employerDemo = {
+      companyName: 'Your Company',
+      industry: 'Industry not selected',
+      email: 'Not connected',
+      profileComplete: false,
+
+      jobs: [],
+
+      applicants: []
+    };
+
+    function renderEmployerDashboard() {
+      document.getElementById('companyName').textContent =
+        employerDemo.companyName;
+
+      document.getElementById('companyIndustry').textContent =
+        employerDemo.industry;
+
+      document.getElementById('companyEmail').textContent =
+        employerDemo.email;
+
+      document.getElementById('profileStatus').textContent =
+        employerDemo.profileComplete ? 'Complete' : 'Incomplete';
+
+      const initials = employerDemo.companyName
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(word => word[0])
+        .join('')
+        .toUpperCase();
+
+      document.getElementById('companyInitials').textContent =
+        initials || 'AC';
+
+      const activeJobs = employerDemo.jobs.filter(
+        job => job.status === 'Active'
+      ).length;
+
+      const totalApplicants = employerDemo.applicants.length;
+
+      const shortlisted = employerDemo.applicants.filter(
+        applicant => applicant.status === 'Shortlisted'
+      ).length;
+
+      const interviews = employerDemo.applicants.filter(
+        applicant => applicant.status === 'Interview'
+      ).length;
+
+      document.getElementById('activeJobs').textContent = activeJobs;
+      document.getElementById('totalApplicants').textContent = totalApplicants;
+      document.getElementById('shortlisted').textContent = shortlisted;
+      document.getElementById('interviews').textContent = interviews;
+
+      const jobsContainer = document.getElementById('jobsContainer');
+
+      if (employerDemo.jobs.length) {
+        jobsContainer.innerHTML = '';
+
+        employerDemo.jobs.forEach(job => {
+          const row = document.createElement('div');
+          row.className = 'job-row';
+
+          const info = document.createElement('div');
+          info.className = 'job-info';
+
+          const title = document.createElement('h4');
+          title.textContent = job.title;
+
+          const details = document.createElement('p');
+          details.textContent = job.location + ' · ' + job.type;
+
+          info.append(title, details);
+
+          const meta = document.createElement('div');
+          meta.className = 'job-meta';
+
+          const status = document.createElement('span');
+          status.className = 'status ' +
+            (job.status === 'Active' ? 'status-active' :
+            job.status === 'Closed' ? 'status-closed' : 'status-review');
+
+          status.textContent = job.status;
+
+          const applicants = document.createElement('small');
+          applicants.textContent = (job.applicants || 0) + ' applicants';
+
+          meta.append(status, document.createElement('br'), applicants);
+          row.append(info, meta);
+          jobsContainer.appendChild(row);
+        });
+      }
+
+      const applicantsContainer =
+        document.getElementById('applicantsContainer');
+
+      if (employerDemo.applicants.length) {
+        applicantsContainer.innerHTML = '';
+
+        employerDemo.applicants.slice(0, 5).forEach(applicant => {
+          const row = document.createElement('div');
+          row.className = 'candidate';
+
+          const avatar = document.createElement('div');
+          avatar.className = 'candidate-avatar';
+          avatar.textContent = applicant.initials || 'CA';
+
+          const info = document.createElement('div');
+          info.className = 'candidate-info';
+
+          const name = document.createElement('h4');
+          name.textContent = applicant.name;
+
+          const role = document.createElement('p');
+          role.textContent = applicant.role + ' · ' + applicant.status;
+
+          info.append(name, role);
+
+          const date = document.createElement('div');
+          date.className = 'candidate-date';
+          date.textContent = applicant.date || '';
+
+          row.append(avatar, info, date);
+          applicantsContainer.appendChild(row);
+        });
+      }
+    }
+
+    renderEmployerDashboard();
+  </script>
+
+</body>
+</html>
