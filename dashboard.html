@@ -1,0 +1,1385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Applicant Dashboard | CAREEROVA</title>
+<meta name="description" content="Manage your CAREEROVA applicant profile, job opportunities, applications and career progress.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#081426;
+  --navy-light:#10233c;
+  --gold:#c9a66b;
+  --gold-light:#e5cf9e;
+  --white:#ffffff;
+  --muted:#aab5c4;
+  --light:#f4f6f9;
+  --dark:#172338;
+  --border:#e5e9ef;
+  --green:#27815c;
+  --blue:#3769a5;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:var(--light);
+  line-height:1.6;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font-family:inherit;
+}
+
+.dashboard-layout {
+  min-height:100vh;
+  display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width:255px;
+  background:var(--navy);
+  color:white;
+  padding:25px 17px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  padding:5px 10px 35px;
+}
+
+.brand img {
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+
+.brand span {
+  color:var(--gold);
+}
+
+.sidebar-label {
+  font-size:10px;
+  color:#8592a5;
+  letter-spacing:2px;
+  font-weight:800;
+  padding:15px 12px 10px;
+  text-transform:uppercase;
+}
+
+.sidebar nav a {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px;
+  margin:4px 0;
+  border-radius:5px;
+  font-size:13px;
+  color:#c2ccda;
+  transition:.25s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background:rgba(201,166,107,.15);
+  color:var(--gold-light);
+}
+
+.sidebar nav a.active {
+  border-left:3px solid var(--gold);
+}
+
+.nav-icon {
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  padding:15px 10px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+
+.sidebar-bottom p {
+  font-size:11px;
+  color:#8d9bad;
+}
+
+/* MAIN */
+
+.main {
+  flex:1;
+  min-width:0;
+}
+
+.topbar {
+  height:76px;
+  background:white;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 35px;
+  gap:20px;
+}
+
+.mobile-brand {
+  display:none;
+  font-weight:800;
+  color:var(--navy);
+  letter-spacing:1px;
+}
+
+.mobile-brand span {
+  color:#a47e40;
+}
+
+.topbar-right {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.notification {
+  font-size:19px;
+  color:#657185;
+}
+
+.user-mini {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.user-avatar {
+  width:38px;
+  height:38px;
+  background:#e9dfcd;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--navy);
+  font-weight:800;
+  overflow:hidden;
+}
+
+.user-avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.user-mini strong {
+  display:block;
+  font-size:12px;
+  color:var(--navy);
+}
+
+.user-mini small {
+  display:block;
+  font-size:10px;
+  color:#8791a0;
+}
+
+.mobile-toggle {
+  display:none;
+  background:none;
+  border:0;
+  font-size:25px;
+  color:var(--navy);
+  cursor:pointer;
+}
+
+/* CONTENT */
+
+.content {
+  padding:35px;
+  max-width:1500px;
+  margin:auto;
+}
+
+.welcome {
+  min-height:245px;
+  padding:35px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  border-radius:9px;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(5,15,29,.96),rgba(5,15,29,.78),rgba(5,15,29,.35)),
+    url('assets/dashboard-hero.jpg') center/cover no-repeat;
+  margin-bottom:28px;
+}
+
+.welcome-copy {
+  max-width:650px;
+}
+
+.eyebrow {
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  margin-bottom:12px;
+}
+
+.welcome h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,42px);
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.welcome p {
+  color:#d1d9e4;
+  font-size:13px;
+  max-width:550px;
+}
+
+.gold-button {
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  padding:12px 20px;
+  border-radius:4px;
+  font-weight:800;
+  font-size:12px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.gold-button:hover {
+  background:var(--gold-light);
+  transform:translateY(-2px);
+}
+
+.welcome .gold-button {
+  margin-top:22px;
+}
+
+.section-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin:35px 0 17px;
+}
+
+.section-title h2 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  color:var(--navy);
+}
+
+.section-title a {
+  font-size:12px;
+  font-weight:700;
+  color:#9b773f;
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+
+.stat-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:21px;
+}
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+}
+
+.stat-icon {
+  width:38px;
+  height:38px;
+  background:#f5eddf;
+  color:#9b773f;
+  display:grid;
+  place-items:center;
+  border-radius:5px;
+  font-size:18px;
+}
+
+.stat-card strong {
+  font-size:27px;
+  display:block;
+  color:var(--navy);
+}
+
+.stat-card p {
+  color:#8490a0;
+  font-size:11px;
+}
+
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:1.55fr 1fr;
+  gap:20px;
+  align-items:start;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:24px;
+  margin-bottom:20px;
+}
+
+.panel h3 {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+
+.panel-subtitle {
+  color:#8791a0;
+  font-size:11px;
+  margin-bottom:20px;
+}
+
+/* PROFILE */
+
+.profile-summary {
+  display:flex;
+  align-items:center;
+  gap:17px;
+}
+
+.profile-photo {
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  overflow:hidden;
+  background:#eee5d6;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  color:var(--navy);
+  flex-shrink:0;
+}
+
+.profile-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.profile-info strong {
+  display:block;
+  color:var(--navy);
+  font-size:14px;
+}
+
+.profile-info p {
+  font-size:11px;
+  color:#8791a0;
+}
+
+.progress-bar {
+  width:100%;
+  height:8px;
+  background:#edf0f4;
+  border-radius:20px;
+  overflow:hidden;
+  margin:19px 0 9px;
+}
+
+.progress-fill {
+  width:0%;
+  height:100%;
+  background:var(--gold);
+  border-radius:20px;
+  transition:.3s;
+}
+
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:#7e8999;
+}
+
+.profile-button {
+  display:inline-block;
+  margin-top:17px;
+  color:#9b773f;
+  font-size:12px;
+  font-weight:800;
+}
+
+/* APPLICATIONS */
+
+.application-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px 0;
+  border-bottom:1px solid #edf0f4;
+}
+
+.application-row:last-child {
+  border-bottom:0;
+}
+
+.company-logo {
+  width:39px;
+  height:39px;
+  background:#eef1f5;
+  border-radius:5px;
+  display:grid;
+  place-items:center;
+  color:var(--navy);
+  font-weight:800;
+  flex-shrink:0;
+}
+
+.application-details {
+  flex:1;
+  min-width:0;
+}
+
+.application-details strong {
+  display:block;
+  font-size:12px;
+  color:var(--navy);
+}
+
+.application-details small {
+  color:#8b95a3;
+  font-size:10px;
+}
+
+.status {
+  padding:5px 9px;
+  font-size:9px;
+  font-weight:800;
+  border-radius:3px;
+  white-space:nowrap;
+}
+
+.status.pending {
+  color:#916d31;
+  background:#f8f0df;
+}
+
+.status.review {
+  color:#3769a5;
+  background:#e9f1fb;
+}
+
+.status.complete {
+  color:var(--green);
+  background:#e8f5ee;
+}
+
+/* JOBS */
+
+.job-card {
+  padding:16px 0;
+  border-bottom:1px solid #edf0f4;
+}
+
+.job-card:last-child {
+  border-bottom:0;
+}
+
+.job-card-top {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.job-card h4 {
+  color:var(--navy);
+  font-size:13px;
+  margin-bottom:3px;
+}
+
+.job-card p {
+  color:#8791a0;
+  font-size:10px;
+}
+
+.job-salary {
+  font-size:11px;
+  font-weight:800;
+  color:#94703a;
+  white-space:nowrap;
+}
+
+.job-meta {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:11px;
+}
+
+.job-meta span {
+  font-size:9px;
+  background:#f2f4f7;
+  padding:5px 8px;
+  border-radius:3px;
+  color:#687487;
+}
+
+.job-action {
+  display:inline-block;
+  color:#9b773f;
+  font-size:11px;
+  font-weight:800;
+  margin-top:10px;
+}
+
+/* VERIFICATION */
+
+.verification-banner {
+  background:#f8f3e9;
+  border:1px solid #ead8b6;
+  border-radius:6px;
+  padding:19px;
+}
+
+.verification-banner strong {
+  display:block;
+  color:#74572b;
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.verification-banner p {
+  font-size:11px;
+  color:#806d4d;
+  margin-bottom:12px;
+}
+
+.verification-banner a {
+  font-size:11px;
+  color:#86642e;
+  font-weight:800;
+}
+
+/* PREMIUM */
+
+.premium-card {
+  background:var(--navy);
+  color:white;
+  border-radius:7px;
+  padding:25px;
+  background-image:
+    linear-gradient(120deg,rgba(8,20,38,.96),rgba(16,35,60,.9));
+}
+
+.premium-card .eyebrow {
+  color:var(--gold-light);
+}
+
+.premium-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  margin-bottom:12px;
+}
+
+.premium-card p {
+  font-size:11px;
+  color:#bdc8d5;
+  margin-bottom:18px;
+}
+
+/* ACTIVITY */
+
+.activity-item {
+  display:flex;
+  gap:13px;
+  padding:12px 0;
+  border-bottom:1px solid #edf0f4;
+}
+
+.activity-item:last-child {
+  border:0;
+}
+
+.activity-dot {
+  width:9px;
+  height:9px;
+  background:var(--gold);
+  border-radius:50%;
+  margin-top:6px;
+  flex-shrink:0;
+}
+
+.activity-item strong {
+  display:block;
+  font-size:11px;
+  color:var(--navy);
+}
+
+.activity-item small {
+  font-size:10px;
+  color:#8b95a3;
+}
+
+.notice {
+  background:#fff8eb;
+  border:1px solid #ead5ad;
+  padding:15px;
+  color:#68512c;
+  font-size:11px;
+  border-radius:5px;
+  margin-top:20px;
+}
+
+/* FOOTER */
+
+.footer {
+  padding:20px 35px;
+  color:#8994a3;
+  font-size:10px;
+  border-top:1px solid var(--border);
+  background:white;
+}
+
+@media(max-width:1100px) {
+  .stats-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:760px) {
+  .sidebar {
+    position:fixed;
+    left:-270px;
+    top:0;
+    bottom:0;
+    z-index:200;
+    transition:.3s;
+    overflow-y:auto;
+  }
+
+  .sidebar.open {
+    left:0;
+  }
+
+  .topbar {
+    padding:0 18px;
+  }
+
+  .mobile-toggle {
+    display:block;
+  }
+
+  .mobile-brand {
+    display:block;
+  }
+
+  .topbar-right {
+    gap:10px;
+  }
+
+  .user-mini > div:last-child {
+    display:none;
+  }
+
+  .content {
+    padding:20px 15px;
+  }
+
+  .welcome {
+    padding:25px;
+    min-height:230px;
+  }
+
+  .stats-grid {
+    gap:10px;
+  }
+
+  .stat-card {
+    padding:15px;
+  }
+
+  .stat-card strong {
+    font-size:23px;
+  }
+
+  .panel {
+    padding:18px;
+  }
+
+  .footer {
+    padding:20px 15px;
+  }
+}
+
+@media(max-width:420px) {
+  .stats-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .application-row {
+    align-items:flex-start;
+  }
+
+  .status {
+    font-size:8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+  <a href="index.html" class="brand">
+    <img src="assets/careerova-logo.png" alt="CAREEROVA logo"
+         onerror="this.style.display='none'">
+    CAREER<span>OVA</span>
+  </a>
+
+  <div class="sidebar-label">Applicant Workspace</div>
+
+  <nav>
+
+    <a href="dashboard.html" class="active">
+      <span class="nav-icon">⌂</span>
+      Dashboard
+    </a>
+
+    <a href="profile.html">
+      <span class="nav-icon">◉</span>
+      My Profile
+    </a>
+
+    <a href="jobs.html">
+      <span class="nav-icon">▤</span>
+      Browse Jobs
+    </a>
+
+    <a href="job-applications.html">
+      <span class="nav-icon">▣</span>
+      My Applications
+    </a>
+
+    <a href="verification.html">
+      <span class="nav-icon">✓</span>
+      Verification
+    </a>
+
+    <a href="career-services.html">
+      <span class="nav-icon">✦</span>
+      Career Services
+    </a>
+
+    <a href="premium-placement.html">
+      <span class="nav-icon">♛</span>
+      Premium Support
+    </a>
+
+  </nav>
+
+  <div class="sidebar-label">Account</div>
+
+  <nav>
+
+    <a href="fees.html">
+      <span class="nav-icon">$</span>
+      Fees & Pricing
+    </a>
+
+    <a href="contact.html">
+      <span class="nav-icon">✉</span>
+      Help & Support
+    </a>
+
+    <a href="settings.html">
+      <span class="nav-icon">⚙</span>
+      Settings
+    </a>
+
+    <a href="login.html">
+      <span class="nav-icon">↪</span>
+      Sign Out
+    </a>
+
+  </nav>
+
+  <div class="sidebar-bottom">
+    <p>CAREEROVA Applicant Portal</p>
+    <p>Professional opportunities. Informed decisions.</p>
+  </div>
+
+</aside>
+
+<!-- MAIN AREA -->
+
+<main class="main">
+
+  <!-- TOP BAR -->
+
+  <header class="topbar">
+
+    <div style="display:flex;align-items:center;gap:15px">
+      <button class="mobile-toggle" id="mobileToggle"
+              aria-label="Open dashboard navigation">☰</button>
+
+      <a href="index.html" class="mobile-brand">
+        CAREER<span>OVA</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+
+      <div class="notification" title="Notifications">♧</div>
+
+      <div class="user-mini">
+        <div class="user-avatar">
+          <img src="assets/dashboard-profile.jpg"
+               alt="Applicant profile"
+               onerror="this.style.display='none'">
+        </div>
+
+        <div>
+          <strong id="headerName">Applicant Account</strong>
+          <small>Applicant Workspace</small>
+        </div>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- DASHBOARD CONTENT -->
+
+  <div class="content">
+
+    <!-- WELCOME -->
+
+    <section class="welcome">
+
+      <div class="welcome-copy">
+
+        <div class="eyebrow">YOUR CAREEROVA WORKSPACE</div>
+
+        <h1>Welcome back, <span id="welcomeName">Applicant</span>.</h1>
+
+        <p>
+          Your next professional opportunity starts with preparation.
+          Manage your profile, explore available positions and keep
+          track of your career journey from one place.
+        </p>
+
+        <a href="jobs.html" class="gold-button">
+          Explore Job Opportunities
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- STATS -->
+
+    <div class="section-title">
+      <h2>Your Overview</h2>
+    </div>
+
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon">▤</div>
+        </div>
+        <strong id="applicationsCount">0</strong>
+        <p>Applications submitted</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon">◉</div>
+        </div>
+        <strong id="profileStat">0%</strong>
+        <p>Profile completion</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon">✓</div>
+        </div>
+        <strong id="verificationStat">Pending</strong>
+        <p>Verification status</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon">☆</div>
+        </div>
+        <strong>Open</strong>
+        <p>Career opportunities</p>
+      </div>
+
+    </section>
+
+    <!-- MAIN DASHBOARD GRID -->
+
+    <div class="section-title">
+      <h2>Applicant Workspace</h2>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN -->
+
+      <div>
+
+        <!-- PROFILE COMPLETION -->
+
+        <section class="panel">
+
+          <h3>Professional Profile</h3>
+
+          <p class="panel-subtitle">
+            Keep your professional information accurate and up to date.
+          </p>
+
+          <div class="profile-summary">
+
+            <div class="profile-photo">
+              <img src="assets/dashboard-profile.jpg"
+                   alt="Profile image"
+                   onerror="this.style.display='none'">
+            </div>
+
+            <div class="profile-info">
+              <strong id="profileName">Your Applicant Profile</strong>
+              <p>Professional applicant account</p>
+            </div>
+
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="profileProgress"></div>
+          </div>
+
+          <div class="progress-label">
+            <span>Profile completion</span>
+            <strong id="profilePercentage">0%</strong>
+          </div>
+
+          <a href="profile.html" class="profile-button">
+            Complete or Update Profile →
+          </a>
+
+        </section>
+
+        <!-- APPLICATION TRACKER -->
+
+        <section class="panel">
+
+          <h3>Recent Applications</h3>
+
+          <p class="panel-subtitle">
+            Review the latest activity on your applications.
+          </p>
+
+          <div id="applicationsList">
+
+            <div class="application-row">
+              <div class="company-logo">C</div>
+              <div class="application-details">
+                <strong>No applications yet</strong>
+                <small>Your submitted applications will appear here.</small>
+              </div>
+              <span class="status pending">Awaiting activity</span>
+            </div>
+
+          </div>
+
+          <a href="job-applications.html"
+             class="profile-button">
+            View All Applications →
+          </a>
+
+        </section>
+
+        <!-- RECOMMENDED JOBS -->
+
+        <section class="panel">
+
+          <h3>Explore Career Opportunities</h3>
+
+          <p class="panel-subtitle">
+            Example job categories to help you discover your next move.
+            Confirm each vacancy before applying.
+          </p>
+
+          <div class="job-card">
+
+            <div class="job-card-top">
+              <div>
+                <h4>Software Engineer</h4>
+                <p>Technology · Full Time</p>
+              </div>
+              <div class="job-salary">$80k–$110k</div>
+            </div>
+
+            <div class="job-meta">
+              <span>Remote options</span>
+              <span>Engineering</span>
+            </div>
+
+            <a href="job-details.html?id=software-engineer"
+               class="job-action">View Position →</a>
+
+          </div>
+
+          <div class="job-card">
+
+            <div class="job-card-top">
+              <div>
+                <h4>Financial Analyst</h4>
+                <p>Finance · Full Time</p>
+              </div>
+              <div class="job-salary">$65k–$90k</div>
+            </div>
+
+            <div class="job-meta">
+              <span>Hybrid</span>
+              <span>Finance</span>
+            </div>
+
+            <a href="job-details.html?id=financial-analyst"
+               class="job-action">View Position →</a>
+
+          </div>
+
+          <div class="job-card">
+
+            <div class="job-card-top">
+              <div>
+                <h4>Digital Marketing Manager</h4>
+                <p>Marketing · Full Time</p>
+              </div>
+              <div class="job-salary">$60k–$85k</div>
+            </div>
+
+            <div class="job-meta">
+              <span>Hybrid</span>
+              <span>Marketing</span>
+            </div>
+
+            <a href="job-details.html?id=digital-marketing-manager"
+               class="job-action">View Position →</a>
+
+          </div>
+
+          <div class="notice">
+            Demonstration listings and salary ranges are illustrative,
+            not verified vacancies or offers of employment. Replace
+            them with current, employer-authorized job listings.
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+
+      <div>
+
+        <!-- VERIFICATION -->
+
+        <section class="panel">
+
+          <h3>Account Verification</h3>
+
+          <p class="panel-subtitle">
+            Check whether any account verification steps are outstanding.
+          </p>
+
+          <div class="verification-banner">
+
+            <strong id="verificationMessage">
+              Your verification status is pending.
+            </strong>
+
+            <p>
+              Review your account information and complete any
+              verification steps that are legitimately required.
+            </p>
+
+            <a href="verification.html">
+              Review Verification →
+            </a>
+
+          </div>
+
+        </section>
+
+        <!-- PREMIUM -->
+
+        <section class="premium-card" style="margin-bottom:20px">
+
+          <div class="eyebrow">CAREEROVA PREMIUM</div>
+
+          <h3>Take Your Career Preparation Further.</h3>
+
+          <p>
+            Explore optional professional guidance, résumé improvement,
+            interview preparation and career strategy support.
+          </p>
+
+          <a href="premium-placement.html" class="gold-button">
+            Explore Premium Support
+          </a>
+
+        </section>
+
+        <!-- ACTIVITY -->
+
+        <section class="panel">
+
+          <h3>Recent Activity</h3>
+
+          <p class="panel-subtitle">
+            Helpful reminders for your applicant account.
+          </p>
+
+          <div class="activity-item">
+            <div class="activity-dot"></div>
+            <div>
+              <strong>Review your professional profile</strong>
+              <small>Keep your work history and skills current.</small>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-dot"></div>
+            <div>
+              <strong>Explore available opportunities</strong>
+              <small>Review job descriptions and employer details.</small>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-dot"></div>
+            <div>
+              <strong>Check your verification status</strong>
+              <small>Follow up only when an action is requested.</small>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- SUPPORT -->
+
+        <section class="panel">
+
+          <h3>Need Assistance?</h3>
+
+          <p class="panel-subtitle">
+            Our support team can help with account and platform questions.
+          </p>
+
+          <a href="contact.html" class="gold-button">
+            Contact Support
+          </a>
+
+        </section>
+
+      </div>
+
+    </div>
+
+    <div class="notice">
+      <strong>Account information:</strong>
+      This dashboard is a front-end demonstration. The example job
+      listings, application counts and verification status are not
+      connected to a live database. Connect authentication and a secure
+      backend before using it with real applicants.
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    © <span id="year"></span> CAREEROVA. All rights reserved.
+    &nbsp; | &nbsp;
+    <a href="privacy.html">Privacy</a>
+    &nbsp; | &nbsp;
+    <a href="terms.html">Terms</a>
+    &nbsp; | &nbsp;
+    <a href="contact.html">Support</a>
+  </footer>
+
+</main>
+
+</div>
+
+<script>
+/* MOBILE SIDEBAR */
+
+const sidebar = document.getElementById('sidebar');
+const mobileToggle = document.getElementById('mobileToggle');
+
+mobileToggle.addEventListener('click', function() {
+  sidebar.classList.toggle('open');
+});
+
+/* FOOTER YEAR */
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+/*
+  DEMONSTRATION PROFILE DATA
+
+  Replace this section with authenticated Supabase data
+  before using the dashboard with real applicants.
+*/
+
+const demoApplicant = {
+  firstName: 'Applicant',
+  lastName: '',
+  profileCompletion: 0,
+  verificationStatus: 'Pending',
+  applications: []
+};
+
+function displayApplicant() {
+
+  const fullName =
+    (demoApplicant.firstName + ' ' + demoApplicant.lastName).trim();
+
+  document.getElementById('welcomeName').textContent =
+    demoApplicant.firstName || 'Applicant';
+
+  document.getElementById('headerName').textContent =
+    fullName || 'Applicant Account';
+
+  document.getElementById('profileName').textContent =
+    fullName || 'Your Applicant Profile';
+
+  const completion =
+    Math.max(0, Math.min(100, demoApplicant.profileCompletion));
+
+  document.getElementById('profileProgress').style.width =
+    completion + '%';
+
+  document.getElementById('profilePercentage').textContent =
+    completion + '%';
+
+  document.getElementById('profileStat').textContent =
+    completion + '%';
+
+  document.getElementById('verificationStat').textContent =
+    demoApplicant.verificationStatus;
+
+  document.getElementById('verificationMessage').textContent =
+    'Your verification status is ' +
+    demoApplicant.verificationStatus.toLowerCase() + '.';
+
+  document.getElementById('applicationsCount').textContent =
+    demoApplicant.applications.length;
+
+  const list = document.getElementById('applicationsList');
+
+  if (demoApplicant.applications.length === 0) {
+    list.innerHTML = `
+      <div class="application-row">
+        <div class="company-logo">C</div>
+        <div class="application-details">
+          <strong>No applications yet</strong>
+          <small>Your submitted applications will appear here.</small>
+        </div>
+        <span class="status pending">No activity</span>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = '';
+
+  demoApplicant.applications.forEach(function(application) {
+
+    const row = document.createElement('div');
+    row.className = 'application-row';
+
+    const logo = document.createElement('div');
+    logo.className = 'company-logo';
+    logo.textContent = application.companyInitial || 'C';
+
+    const details = document.createElement('div');
+    details.className = 'application-details';
+
+    const title = document.createElement('strong');
+    title.textContent = application.title;
+
+    const company = document.createElement('small');
+    company.textContent = application.company;
+
+    details.append(title, company);
+
+    const status = document.createElement('span');
+    status.className = 'status pending';
+    status.textContent = application.status;
+
+    row.append(logo, details, status);
+    list.appendChild(row);
+
+  });
+
+}
+
+displayApplicant();
+</script>
+
+</body>
+</html>
