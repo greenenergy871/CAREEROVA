@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore career opportunities with CAREEROVA. Discover job responsibilities, qualifications, salary information and application details.">
+  <title>Job Details | CAREEROVA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101c32;
+      --navy-light: #1b2b46;
+      --gold: #c6a66b;
+      --gold-light: #e4d1a7;
+      --white: #ffffff;
+      --background: #f6f7f9;
+      --text: #263348;
+      --muted: #758092;
+      --border: #e7e9ee;
+      --green: #23845b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 6%;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    header {
+      background: #fff;
+      padding: 19px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--navy);
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .nav-button {
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 19px;
+      border-radius: 5px;
+    }
+
+    .hero {
+      min-height: 320px;
+      background:
+        linear-gradient(90deg, rgba(10,20,37,.96), rgba(10,20,37,.55)),
+        url('assets/job-details-hero.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 65px 8%;
+      color: #fff;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      color: var(--gold-light);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 5vw, 53px);
+      line-height: 1.15;
+      margin-bottom: 15px;
+    }
+
+    .hero p { color: #d5dce7; font-size: 15px; }
+
+    .breadcrumb {
+      padding: 17px 8%;
+      font-size: 12px;
+      color: var(--muted);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breadcrumb a { color: var(--navy); font-weight: 600; }
+
+    .layout {
+      max-width: 1200px;
+      margin: 55px auto;
+      padding: 0 25px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 30px rgba(16,28,50,.035);
+    }
+
+    .company-row {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      margin-bottom: 25px;
+    }
+
+    .company-logo {
+      width: 62px;
+      height: 62px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      object-fit: contain;
+      padding: 5px;
+      background: #fff;
+    }
+
+    .company-name { font-weight: 700; color: var(--navy); }
+    .company-label { color: var(--muted); font-size: 12px; }
+
+    .job-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 32px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 23px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .tag {
+      background: #f2f3f6;
+      color: #46536a;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tag.gold { background: #f6f0e5; color: #92733c; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+
+    .panel p { color: #687386; font-size: 14px; margin-bottom: 15px; }
+
+    .panel ul {
+      padding-left: 20px;
+      color: #687386;
+      font-size: 14px;
+    }
+
+    .panel li { padding-left: 5px; margin-bottom: 9px; }
+
+    .sidebar { position: sticky; top: 105px; }
+
+    .apply-panel {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(16,28,50,.12);
+    }
+
+    .apply-panel h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .apply-panel p {
+      color: #c6cfdb;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .apply-button {
+      display: block;
+      text-align: center;
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px;
+      border: 0;
+      border-radius: 5px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .apply-button:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .save-button {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid #65738a;
+      color: #fff;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      background: transparent;
+      width: 100%;
+    }
+
+    .detail-list { list-style: none; padding: 0 !important; }
+
+    .detail-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      font-size: 12px;
+    }
+
+    .detail-list li span:first-child { color: var(--muted); }
+    .detail-list li span:last-child { color: var(--navy); font-weight: 700; text-align: right; }
+
+    .salary { color: var(--green) !important; font-size: 17px; }
+
+    .notice {
+      background: #f8f5ee;
+      border-left: 3px solid var(--gold);
+      padding: 14px 16px;
+      font-size: 12px;
+      color: #6f624b;
+      margin-top: 18px;
+      border-radius: 3px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    footer {
+      background: #0b1527;
+      color: #b5bfce;
+      padding: 55px 8% 25px;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 35px;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    footer h3 { color: #fff; margin-bottom: 14px; font-size: 14px; }
+    footer p, footer a { font-size: 12px; }
+    footer a { display: block; margin-bottom: 9px; }
+    footer a:hover { color: var(--gold); }
+
+    .copyright {
+      max-width: 1150px;
+      margin: 35px auto 0;
+      border-top: 1px solid #29364b;
+      padding-top: 20px;
+      font-size: 11px;
+      color: #8793a5;
+    }
+
+    .not-found { text-align: center; padding: 55px 25px; }
+    .not-found h2 { color: var(--navy); margin-bottom: 12px; }
+
+    @media(max-width: 850px) {
+      header { flex-wrap: wrap; }
+      nav { width: 100%; overflow-x: auto; padding: 5px 0; gap: 17px; }
+      .layout { grid-template-columns: 1fr; margin-top: 30px; }
+      .sidebar { position: static; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width: 520px) {
+      .hero { padding: 55px 7%; }
+      .panel { padding: 22px; }
+      .job-title { font-size: 27px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .topbar { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <span>CAREEROVA — Your Next Chapter Starts Here</span>
+    <span>Connecting talent with opportunity</span>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo">CAREER<span>OVA</span></a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Find Jobs</a>
+      <a href="career-services.html">Career Services</a>
+      <a href="employers.html">For Employers</a>
+      <a href="about.html">About</a>
+      <a href="login.html" class="nav-button">Sign In</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Discover your next opportunity</div>
+      <h1>Find a career that moves you forward.</h1>
+      <p>Explore opportunities, understand the role and take your next professional step with CAREEROVA.</p>
+    </div>
+  </section>
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> &nbsp; / &nbsp;
+    <a href="jobs.html">Find Jobs</a> &nbsp; / &nbsp;
+    Job Details
+  </div>
+
+  <main class="layout" id="jobLayout">
+
+    <div class="main-content">
+
+      <section class="panel">
+        <div class="company-row">
+          <img src="assets/company-logo.png" alt="Company logo" class="company-logo"
+               onerror="this.style.display='none'">
+          <div>
+            <div class="company-name" id="companyName">Company Name</div>
+            <div class="company-label">Employer listing</div>
+          </div>
+        </div>
+
+        <h2 class="job-title" id="jobTitle">Loading opportunity...</h2>
+
+        <div class="job-meta">
+          <span id="jobLocation">Location</span>
+          <span id="jobType">Employment type</span>
+          <span id="jobWorkMode">Work arrangement</span>
+        </div>
+
+        <div class="tags">
+          <span class="tag gold" id="jobIndustry">Industry</span>
+          <span class="tag" id="jobLevel">Experience level</span>
+          <span class="tag" id="jobSchedule">Schedule</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3 class="section-title">About the opportunity</h3>
+        <p id="jobDescription"></p>
+      </section>
+
+      <section class="panel">
+        <h3 class="section-title">Key responsibilities</h3>
+        <ul id="responsibilities"></ul>
+      </section>
+
+      <section class="panel">
+        <h3 class="section-title">Qualifications and requirements</h3>
+        <ul id="requirements"></ul>
+      </section>
+
+      <section class="panel">
+        <h3 class="section-title">What the role offers</h3>
+        <ul id="benefits"></ul>
+        <div class="notice">
+          Compensation and benefits are indicative listing information. Confirm all details directly with the employer before accepting an offer.
+        </div>
+      </section>
+
+      <a href="jobs.html" class="back-link">← Back to all opportunities</a>
+    </div>
+
+    <aside class="sidebar">
+
+      <section class="apply-panel">
+        <h3>Ready to take the next step?</h3>
+        <p>Review the opportunity and apply through the employer's verified application process.</p>
+
+        <a href="#" class="apply-button" id="applyButton">Apply for this position</a>
+
+        <button class="save-button" id="saveButton" type="button">
+          ♡ Save this opportunity
+        </button>
+      </section>
+
+      <section class="panel">
+        <h3 class="section-title" style="font-size:20px">Job overview</h3>
+        <ul class="detail-list">
+          <li><span>Salary range</span><span class="salary" id="jobSalary">Not specified</span></li>
+          <li><span>Employment</span><span id="overviewType">Not specified</span></li>
+          <li><span>Experience</span><span id="overviewLevel">Not specified</span></li>
+          <li><span>Location</span><span id="overviewLocation">Not specified</span></li>
+          <li><span>Work mode</span><span id="overviewMode">Not specified</span></li>
+          <li><span>Reference</span><span id="jobReference">Not specified</span></li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h3 class="section-title" style="font-size:19px">Need assistance?</h3>
+        <p>Have questions about using CAREEROVA? Contact our support team for platform assistance.</p>
+        <a href="contact.html" class="back-link">Contact support →</a>
+      </section>
+
+    </aside>
+  </main>
+
+  <section class="panel not-found" id="notFound" style="display:none;max-width:700px;margin:60px auto">
+    <h2>Opportunity not found</h2>
+    <p>We could not find the job listing you requested. It may have been removed or the link may be incorrect.</p>
+    <a href="jobs.html" class="apply-button" style="display:inline-block;width:auto;margin-top:15px">Explore available jobs</a>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo" style="color:white">CAREER<span>OVA</span></a>
+        <p style="margin-top:15px;max-width:340px">
+          Helping professionals discover opportunities, develop their careers and move confidently towards their future.
+        </p>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="career-services.html">Career Services</a>
+        <a href="employers.html">For Employers</a>
+        <a href="about.html">About CAREEROVA</a>
+      </div>
+
+      <div>
+        <h3>Information</h3>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="refunds.html">Refund Policy</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> CAREEROVA. All rights reserved.
+      Job information must be confirmed with the relevant employer.
+    </div>
+  </footer>
+
+  <script>
+    /*
+      DEMONSTRATION JOB DATA
+
+      Replace these examples with real, employer-approved vacancies
+      before publishing the platform.
+
+      The IDs must match the links on jobs.html.
+    */
+
+    const jobs = {
+      "software-engineer": {
+        title: "Software Engineer",
+        company: "Technology Company",
+        location: "Newark, NJ",
+        type: "Full-time",
+        mode: "Hybrid",
+        industry: "Technology",
+        level: "Mid-level",
+        schedule: "Monday – Friday",
+        salary: "$95,000 – $125,000",
+        reference: "CAR-001",
+        description: "Join a technology team working on modern digital products and business solutions. The successful candidate will contribute to software development, collaborate with colleagues and help deliver reliable applications.",
+        responsibilities: [
+          "Develop, test and maintain software applications.",
+          "Work with product and design teams to deliver features.",
+          "Identify and resolve technical issues.",
+          "Participate in code reviews and technical discussions.",
+          "Maintain clear technical documentation."
+        ],
+        requirements: [
+          "Relevant degree or equivalent professional experience.",
+          "Experience with modern programming languages.",
+          "Understanding of software development practices.",
+          "Strong problem-solving and communication skills.",
+          "Ability to collaborate within a development team."
+        ],
+        benefits: [
+          "Compensation according to experience and employer policy.",
+          "Professional development opportunities.",
+          "Collaborative working environment.",
+          "Benefits subject to the employer's offer."
+        ]
+      },
+
+      "operations-manager": {
+        title: "Operations Manager",
+        company: "Business Services Company",
+        location: "New York, NY",
+        type: "Full-time",
+        mode: "On-site",
+        industry: "Management",
+        level: "Senior-level",
+        schedule: "Monday – Friday",
+        salary: "$85,000 – $110,000",
+        reference: "CAR-002",
+        description: "Support business performance by overseeing operational processes, coordinating teams and improving service delivery across the organisation.",
+        responsibilities: [
+          "Coordinate daily business operations.",
+          "Monitor performance and operational targets.",
+          "Manage team workflows and resources.",
+          "Identify opportunities for process improvement.",
+          "Prepare reports for senior management."
+        ],
+        requirements: [
+          "Experience in operations or business management.",
+          "Strong leadership and organisational skills.",
+          "Excellent communication and analytical ability.",
+          "Knowledge of operational reporting.",
+          "Relevant education or equivalent experience."
+        ],
+        benefits: [
+          "Professional development opportunities.",
+          "Leadership experience.",
+          "Compensation based on experience.",
+          "Employer-provided benefits where applicable."
+        ]
+      },
+
+      "financial-analyst": {
+        title: "Financial Analyst",
+        company: "Financial Services Company",
+        location: "Jersey City, NJ",
+        type: "Full-time",
+        mode: "Hybrid",
+        industry: "Finance",
+        level: "Mid-level",
+        schedule: "Monday – Friday",
+        salary: "$80,000 – $105,000",
+        reference: "CAR-003",
+        description: "Assist with financial analysis, forecasting and reporting to support informed business decisions.",
+        responsibilities: [
+          "Prepare financial reports and forecasts.",
+          "Analyse financial and operational data.",
+          "Support budgeting and planning activities.",
+          "Present findings to relevant stakeholders.",
+          "Maintain accurate financial records."
+        ],
+        requirements: [
+          "Degree in Finance, Accounting or related field.",
+          "Strong analytical and numerical skills.",
+          "Experience with spreadsheets and reporting tools.",
+          "Attention to detail.",
+          "Ability to communicate financial findings."
+        ],
+        benefits: [
+          "Professional learning opportunities.",
+          "Exposure to financial planning.",
+          "Compensation based on experience.",
+          "Benefits according to employer policy."
+        ]
+      },
+
+      "healthcare-administrator": {
+        title: "Healthcare Administrator",
+        company: "Healthcare Services Provider",
+        location: "Newark, NJ",
+        type: "Full-time",
+        mode: "On-site",
+        industry: "Healthcare",
+        level: "Mid-level",
+        schedule: "Full-time schedule",
+        salary: "$65,000 – $85,000",
+        reference: "CAR-004",
+        description: "Support the efficient administration of healthcare services through scheduling, coordination, reporting and communication.",
+        responsibilities: [
+          "Coordinate administrative activities.",
+          "Support patient-service workflows.",
+          "Maintain accurate administrative records.",
+          "Assist with scheduling and reporting.",
+          "Communicate with internal departments."
+        ],
+        requirements: [
+          "Healthcare administration experience preferred.",
+          "Strong organisational skills.",
+          "Professional communication skills.",
+          "Ability to handle confidential information appropriately.",
+          "Relevant education or equivalent experience."
+        ],
+        benefits: [
+          "Career development opportunities.",
+          "Professional working environment.",
+          "Compensation based on experience.",
+          "Employer benefits where applicable."
+        ]
+      },
+
+      "project-engineer": {
+        title: "Project Engineer",
+        company: "Engineering Company",
+        location: "Philadelphia, PA",
+        type: "Full-time",
+        mode: "On-site",
+        industry: "Engineering",
+        level: "Mid-level",
+        schedule: "Monday – Friday",
+        salary: "$88,000 – $115,000",
+        reference: "CAR-005",
+        description: "Contribute to engineering projects through planning, coordination, technical support and project monitoring.",
+        responsibilities: [
+          "Support project planning and delivery.",
+          "Coordinate with engineering teams.",
+          "Review project documentation.",
+          "Monitor project progress and milestones.",
+          "Assist with technical problem-solving."
+        ],
+        requirements: [
+          "Relevant engineering qualification.",
+          "Project coordination experience.",
+          "Strong technical and analytical skills.",
+          "Ability to work with multidisciplinary teams.",
+          "Clear written and verbal communication."
+        ],
+        benefits: [
+          "Exposure to major projects.",
+          "Professional development.",
+          "Competitive compensation subject to experience.",
+          "Benefits according to employer policy."
+        ]
+      },
+
+      "digital-marketing-manager": {
+        title: "Digital Marketing Manager",
+        company: "Marketing and Media Company",
+        location: "Remote, United States",
+        type: "Full-time",
+        mode: "Remote",
+        industry: "Marketing",
+        level: "Mid-level",
+        schedule: "Flexible",
+        salary: "$75,000 – $100,000",
+        reference: "CAR-006",
+        description: "Lead digital marketing initiatives, develop campaign strategies and analyse performance to support business growth.",
+        responsibilities: [
+          "Plan and manage digital campaigns.",
+          "Coordinate content and marketing activities.",
+          "Monitor campaign performance.",
+          "Analyse audience and engagement data.",
+          "Collaborate with creative and commercial teams."
+        ],
+        requirements: [
+          "Experience in digital marketing.",
+          "Understanding of digital advertising platforms.",
+          "Strong writing and communication skills.",
+          "Analytical and reporting ability.",
+          "Experience managing marketing projects."
+        ],
+        benefits: [
+          "Opportunity to lead marketing initiatives.",
+          "Professional growth.",
+          "Compensation based on experience.",
+          "Benefits according to employer policy."
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const jobId = params.get("id");
+    const job = jobs[jobId];
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function fillList(elementId, items) {
+      const element = document.getElementById(elementId);
+      element.innerHTML = "";
+
+      items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        element.appendChild(li);
+      });
+    }
+
+    if (!job) {
+      document.getElementById("jobLayout").style.display = "none";
+      document.getElementById("notFound").style.display = "block";
+    } else {
+      document.title = job.title + " | CAREEROVA";
+
+      document.getElementById("jobTitle").textContent = job.title;
+      document.getElementById("companyName").textContent = job.company;
+      document.getElementById("jobLocation").textContent = "⌖ " + job.location;
+      document.getElementById("jobType").textContent = "◷ " + job.type;
+      document.getElementById("jobWorkMode").textContent = "▣ " + job.mode;
+
+      document.getElementById("jobIndustry").textContent = job.industry;
+      document.getElementById("jobLevel").textContent = job.level;
+      document.getElementById("jobSchedule").textContent = job.schedule;
+
+      document.getElementById("jobDescription").textContent = job.description;
+
+      fillList("responsibilities", job.responsibilities);
+      fillList("requirements", job.requirements);
+      fillList("benefits", job.benefits);
+
+      document.getElementById("jobSalary").textContent = job.salary;
+      document.getElementById("overviewType").textContent = job.type;
+      document.getElementById("overviewLevel").textContent = job.level;
+      document.getElementById("overviewLocation").textContent = job.location;
+      document.getElementById("overviewMode").textContent = job.mode;
+      document.getElementById("jobReference").textContent = job.reference;
+
+      /*
+        Connect this to your real application workflow before launch.
+        This demo routes to register.html with the selected job ID.
+      */
+      document.getElementById("applyButton").href =
+        "register.html?job=" + encodeURIComponent(jobId);
+
+      document.getElementById("saveButton").addEventListener("click", function() {
+        this.textContent = "♥ Opportunity saved";
+        this.style.color = "#e4d1a7";
+        this.style.borderColor = "#e4d1a7";
+      });
+    }
+  </script>
+
+</body>
+</html>
