@@ -1,0 +1,1508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101e35">
+
+<title>CAREEROVA | Your Next Career Starts Here</title>
+
+<meta name="description" content="Discover professional job opportunities, explore competitive salaries and connect with employers through CAREEROVA, your modern career and recruitment platform.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#101e35;
+  --navy2:#172b49;
+  --gold:#c6a263;
+  --gold-light:#e0c58f;
+  --white:#ffffff;
+  --light:#f5f6f8;
+  --muted:#737d8d;
+  --dark:#182235;
+  --border:#e6e8ed;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:white;
+  line-height:1.6;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+button,a {
+  -webkit-tap-highlight-color:transparent;
+}
+
+.container {
+  width:min(1160px,92%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+header {
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+
+.navbar {
+  min-height:82px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+
+.logo {
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:white;
+}
+
+.logo span {
+  color:var(--gold-light);
+}
+
+.logo small {
+  display:block;
+  font-size:8px;
+  letter-spacing:4px;
+  color:#b9c1ce;
+  font-weight:500;
+  text-align:center;
+  margin-top:-4px;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:27px;
+  font-size:13px;
+  color:#e0e5ed;
+}
+
+.nav-links a:hover {
+  color:var(--gold-light);
+}
+
+.nav-actions {
+  display:flex;
+  align-items:center;
+  gap:17px;
+  font-size:13px;
+}
+
+.login-link {
+  color:white;
+}
+
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:13px 22px;
+  border-radius:5px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s;
+  border:1px solid transparent;
+}
+
+.btn-gold {
+  background:var(--gold);
+  color:#101e35;
+}
+
+.btn-gold:hover {
+  background:var(--gold-light);
+  transform:translateY(-2px);
+}
+
+.btn-outline {
+  border-color:rgba(255,255,255,.5);
+  color:white;
+}
+
+.btn-outline:hover {
+  background:white;
+  color:var(--navy);
+}
+
+.menu-toggle {
+  display:none;
+  color:white;
+  background:none;
+  border:0;
+  font-size:27px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  background:
+    linear-gradient(90deg,rgba(9,20,37,.96) 0%,rgba(9,20,37,.85) 48%,rgba(9,20,37,.24) 100%),
+    url('assets/careerova-hero.jpg') center/cover no-repeat;
+  color:white;
+}
+
+.hero-content {
+  max-width:680px;
+  padding:100px 0;
+}
+
+.eyebrow {
+  color:var(--gold-light);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,6vw,76px);
+  line-height:1.12;
+  font-weight:600;
+  margin-bottom:25px;
+}
+
+.hero h1 span {
+  color:var(--gold-light);
+}
+
+.hero-description {
+  max-width:550px;
+  font-size:16px;
+  color:#d6dce6;
+  line-height:1.9;
+  margin-bottom:34px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.hero-note {
+  font-size:11px;
+  color:#c2cad5;
+  margin-top:20px;
+}
+
+/* SEARCH */
+
+.search-section {
+  margin-top:-38px;
+  position:relative;
+  z-index:5;
+}
+
+.search-box {
+  background:white;
+  padding:23px;
+  border-radius:9px;
+  box-shadow:0 15px 55px rgba(0,0,0,.12);
+}
+
+.search-title {
+  font-size:14px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.search-form {
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:12px;
+}
+
+.search-field {
+  border:1px solid var(--border);
+  padding:12px 15px;
+  border-radius:5px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.search-field span {
+  color:var(--gold);
+}
+
+.search-field input {
+  width:100%;
+  border:0;
+  outline:0;
+  font-size:13px;
+  color:var(--dark);
+  background:transparent;
+}
+
+/* GENERAL */
+
+section {
+  padding:90px 0;
+}
+
+.section-heading {
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 48px;
+}
+
+.section-heading .eyebrow {
+  color:#a57d3f;
+  margin-bottom:12px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,43px);
+  color:var(--navy);
+  line-height:1.2;
+  margin-bottom:15px;
+}
+
+.section-heading p {
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* INDUSTRIES */
+
+.industries {
+  background:var(--light);
+}
+
+.industry-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+
+.industry-card {
+  background:white;
+  border:1px solid var(--border);
+  padding:27px 20px;
+  border-radius:7px;
+  transition:.25s;
+}
+
+.industry-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+  box-shadow:0 10px 30px rgba(0,0,0,.06);
+}
+
+.industry-icon {
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border-radius:6px;
+  background:#f5f0e7;
+  color:#99743c;
+  font-size:21px;
+  margin-bottom:18px;
+}
+
+.industry-card h3 {
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+.industry-card p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* FEATURED JOBS */
+
+.jobs-section {
+  background:white;
+}
+
+.jobs-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.job-card {
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:25px;
+  transition:.25s;
+}
+
+.job-card:hover {
+  border-color:var(--gold);
+  box-shadow:0 12px 30px rgba(0,0,0,.07);
+  transform:translateY(-4px);
+}
+
+.job-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.job-icon {
+  background:#f2eee7;
+  color:#98733b;
+  border-radius:6px;
+  padding:12px;
+  font-size:20px;
+}
+
+.job-type {
+  font-size:10px;
+  background:#eef2f7;
+  padding:6px 10px;
+  border-radius:20px;
+  color:#56647a;
+}
+
+.job-card h3 {
+  font-size:17px;
+  margin-bottom:7px;
+}
+
+.job-company {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.job-salary {
+  color:#99743c;
+  font-weight:800;
+  font-size:17px;
+  margin-bottom:5px;
+}
+
+.job-meta {
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.job-link {
+  display:block;
+  padding-top:15px;
+  border-top:1px solid var(--border);
+  color:var(--navy);
+  font-size:12px;
+  font-weight:700;
+}
+
+.jobs-disclaimer {
+  margin-top:20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* HOW IT WORKS */
+
+.how-section {
+  background:var(--navy);
+  color:white;
+}
+
+.how-section .section-heading h2 {
+  color:white;
+}
+
+.how-section .section-heading p {
+  color:#bac5d4;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+}
+
+.step {
+  text-align:center;
+  padding:20px 10px;
+}
+
+.step-number {
+  width:53px;
+  height:53px;
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:0 auto 20px;
+  font-size:19px;
+  font-weight:700;
+}
+
+.step h3 {
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.step p {
+  color:#b9c4d2;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* CAREER SERVICES */
+
+.premium-section {
+  background:#f7f5f1;
+}
+
+.premium-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+
+.premium-image {
+  min-height:430px;
+  background:url('assets/careerova-career.jpg') center/cover no-repeat;
+  border-radius:8px;
+}
+
+.premium-content .eyebrow {
+  color:#a57d3f;
+}
+
+.premium-content h2 {
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  line-height:1.2;
+  color:var(--navy);
+  margin-bottom:20px;
+}
+
+.premium-content p {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:22px;
+}
+
+.premium-list {
+  list-style:none;
+  margin-bottom:27px;
+}
+
+.premium-list li {
+  font-size:13px;
+  margin-bottom:12px;
+  color:#384357;
+}
+
+.premium-list li::before {
+  content:"✓";
+  color:#a57d3f;
+  font-weight:bold;
+  margin-right:10px;
+}
+
+/* EMPLOYERS */
+
+.employer-section {
+  background:white;
+}
+
+.employer-banner {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  overflow:hidden;
+  border-radius:10px;
+  background:var(--navy);
+  color:white;
+}
+
+.employer-content {
+  padding:55px;
+}
+
+.employer-content h2 {
+  font-family:'Playfair Display',serif;
+  font-size:37px;
+  line-height:1.2;
+  margin-bottom:18px;
+}
+
+.employer-content p {
+  color:#c5cfdd;
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+.employer-image {
+  min-height:350px;
+  background:url('assets/careerova-team.jpg') center/cover no-repeat;
+}
+
+/* TRUST */
+
+.trust-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.trust-card {
+  background:#f7f8fa;
+  padding:30px;
+  border-radius:7px;
+}
+
+.trust-card .icon {
+  font-size:25px;
+  color:#a57d3f;
+  margin-bottom:16px;
+}
+
+.trust-card h3 {
+  font-size:15px;
+  margin-bottom:9px;
+}
+
+.trust-card p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* FAQ */
+
+.faq-section {
+  background:var(--light);
+}
+
+.faq-list {
+  max-width:780px;
+  margin:auto;
+}
+
+.faq-item {
+  background:white;
+  margin-bottom:12px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  padding:19px 22px;
+}
+
+.faq-item summary {
+  cursor:pointer;
+  font-size:14px;
+  font-weight:700;
+  color:var(--navy);
+}
+
+.faq-item p {
+  padding-top:13px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* FINAL CTA */
+
+.final-cta {
+  text-align:center;
+  background:var(--navy);
+  color:white;
+  padding:85px 20px;
+}
+
+.final-cta h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,4vw,48px);
+  margin-bottom:15px;
+}
+
+.final-cta p {
+  color:#c5cfdd;
+  font-size:14px;
+  margin-bottom:27px;
+}
+
+/* FOOTER */
+
+footer {
+  background:#0a1527;
+  color:white;
+  padding:65px 0 25px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:35px;
+  margin-bottom:45px;
+}
+
+.footer-about p {
+  color:#aeb9c8;
+  font-size:12px;
+  max-width:290px;
+  margin-top:18px;
+}
+
+.footer-column h4 {
+  font-size:12px;
+  margin-bottom:17px;
+  color:var(--gold-light);
+}
+
+.footer-column a {
+  display:block;
+  color:#aeb9c8;
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+.footer-column a:hover {
+  color:white;
+}
+
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#8995a5;
+  font-size:10px;
+}
+
+.disclaimer {
+  margin-top:18px;
+  color:#8490a0;
+  font-size:10px;
+  line-height:1.7;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:82px;
+    left:0;
+    width:100%;
+    background:var(--navy);
+    padding:25px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+  }
+
+  .nav-links.active {
+    display:flex;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+
+  .industry-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .steps {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .navbar {
+    min-height:72px;
+  }
+
+  .logo {
+    font-size:22px;
+  }
+
+  .nav-actions {
+    gap:10px;
+  }
+
+  .nav-actions .btn {
+    padding:10px 12px;
+    font-size:11px;
+  }
+
+  .login-link {
+    display:none;
+  }
+
+  .nav-links {
+    top:72px;
+  }
+
+  .hero {
+    min-height:610px;
+    background-position:60% center;
+  }
+
+  .hero-content {
+    padding:85px 0;
+  }
+
+  .hero h1 {
+    font-size:46px;
+  }
+
+  .hero-description {
+    font-size:14px;
+  }
+
+  .search-form {
+    grid-template-columns:1fr;
+  }
+
+  .search-section {
+    margin-top:-25px;
+  }
+
+  section {
+    padding:65px 0;
+  }
+
+  .industry-grid {
+    gap:10px;
+  }
+
+  .industry-card {
+    padding:20px 14px;
+  }
+
+  .jobs-grid {
+    grid-template-columns:1fr;
+  }
+
+  .steps {
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .premium-grid {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .premium-image {
+    min-height:280px;
+  }
+
+  .premium-content h2 {
+    font-size:34px;
+  }
+
+  .employer-banner {
+    grid-template-columns:1fr;
+  }
+
+  .employer-content {
+    padding:32px 24px;
+  }
+
+  .employer-content h2 {
+    font-size:32px;
+  }
+
+  .employer-image {
+    min-height:250px;
+  }
+
+  .trust-grid {
+    grid-template-columns:1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+  }
+
+  .footer-about {
+    grid-column:1/-1;
+  }
+
+  .footer-bottom {
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+  <div class="container navbar">
+
+    <a href="index.html" class="logo">
+      CAREER<span>OVA</span>
+      <small>CAREERS & TALENT</small>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Find Jobs</a>
+      <a href="#industries">Industries</a>
+      <a href="#career-services">Career Services</a>
+      <a href="#employers">For Employers</a>
+      <a href="about.html">About Us</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html" class="login-link">Sign In</a>
+      <a href="register.html" class="btn btn-gold">Join CAREEROVA</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    </div>
+
+  </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="eyebrow">A New Standard in Career Opportunities</div>
+
+      <h1>
+        Your Next Career
+        <span>Starts Here.</span>
+      </h1>
+
+      <p class="hero-description">
+        Discover professional opportunities, explore competitive
+        salaries and connect with employers looking for talent.
+        Take the next step towards the career you deserve.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="register.html" class="btn btn-gold">
+          Create Your Account →
+        </a>
+
+        <a href="jobs.html" class="btn btn-outline">
+          Explore Opportunities
+        </a>
+      </div>
+
+      <p class="hero-note">
+        Explore opportunities. Build your profile. Move your career forward.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- JOB SEARCH -->
+
+<div class="container search-section">
+  <div class="search-box">
+
+    <div class="search-title">Find an opportunity that moves you forward.</div>
+
+    <form class="search-form" action="jobs.html" method="GET">
+
+      <div class="search-field">
+        <span>⌕</span>
+        <input
+          type="text"
+          name="keyword"
+          placeholder="Job title, company or keyword"
+          aria-label="Job title or keyword">
+      </div>
+
+      <div class="search-field">
+        <span>⌖</span>
+        <input
+          type="text"
+          name="location"
+          placeholder="City, state or remote"
+          aria-label="Job location">
+      </div>
+
+      <button class="btn btn-gold" type="submit">
+        Search Jobs →
+      </button>
+
+    </form>
+  </div>
+</div>
+
+
+<!-- INDUSTRIES -->
+
+<section class="industries" id="industries">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Explore Your Potential</div>
+      <h2>Opportunities Across Industries</h2>
+      <p>
+        Explore career paths across growing industries and find
+        opportunities that match your experience and ambitions.
+      </p>
+    </div>
+
+    <div class="industry-grid">
+
+      <a href="jobs.html?category=technology" class="industry-card">
+        <div class="industry-icon">⌘</div>
+        <h3>Technology & IT</h3>
+        <p>Engineering, software and digital careers.</p>
+      </a>
+
+      <a href="jobs.html?category=healthcare" class="industry-card">
+        <div class="industry-icon">✚</div>
+        <h3>Healthcare</h3>
+        <p>Medical, clinical and healthcare opportunities.</p>
+      </a>
+
+      <a href="jobs.html?category=finance" class="industry-card">
+        <div class="industry-icon">$</div>
+        <h3>Finance & Banking</h3>
+        <p>Financial services and business careers.</p>
+      </a>
+
+      <a href="jobs.html?category=management" class="industry-card">
+        <div class="industry-icon">▣</div>
+        <h3>Management</h3>
+        <p>Leadership, operations and administration.</p>
+      </a>
+
+      <a href="jobs.html?category=engineering" class="industry-card">
+        <div class="industry-icon">⚙</div>
+        <h3>Engineering</h3>
+        <p>Technical and industrial opportunities.</p>
+      </a>
+
+      <a href="jobs.html?category=marketing" class="industry-card">
+        <div class="industry-icon">◎</div>
+        <h3>Marketing & Sales</h3>
+        <p>Commercial and creative careers.</p>
+      </a>
+
+      <a href="jobs.html?category=customer-service" class="industry-card">
+        <div class="industry-icon">♧</div>
+        <h3>Customer Service</h3>
+        <p>Client relations and support roles.</p>
+      </a>
+
+      <a href="jobs.html?category=logistics" class="industry-card">
+        <div class="industry-icon">⇄</div>
+        <h3>Logistics</h3>
+        <p>Supply chain and distribution careers.</p>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FEATURED JOBS -->
+
+<section class="jobs-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Career Opportunities</div>
+      <h2>Explore Your Next Opportunity</h2>
+      <p>
+        Search opportunities by industry, experience level,
+        employment type and advertised salary.
+      </p>
+    </div>
+
+    <div class="jobs-grid">
+
+      <article class="job-card">
+        <div class="job-top">
+          <div class="job-icon">⌘</div>
+          <span class="job-type">Technology</span>
+        </div>
+
+        <h3>Technology & IT Careers</h3>
+        <p class="job-company">Explore available technology positions</p>
+        <div class="job-salary">View advertised salaries</div>
+        <p class="job-meta">Software · Engineering · IT Support</p>
+        <a href="jobs.html?category=technology" class="job-link">
+          Explore Opportunities →
+        </a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-top">
+          <div class="job-icon">▣</div>
+          <span class="job-type">Management</span>
+        </div>
+
+        <h3>Management Careers</h3>
+        <p class="job-company">Explore leadership opportunities</p>
+        <div class="job-salary">View advertised salaries</div>
+        <p class="job-meta">Operations · Project · Administration</p>
+        <a href="jobs.html?category=management" class="job-link">
+          Explore Opportunities →
+        </a>
+      </article>
+
+      <article class="job-card">
+        <div class="job-top">
+          <div class="job-icon">✚</div>
+          <span class="job-type">Healthcare</span>
+        </div>
+
+        <h3>Healthcare Careers</h3>
+        <p class="job-company">Explore healthcare positions</p>
+        <div class="job-salary">View advertised salaries</div>
+        <p class="job-meta">Clinical · Medical · Administration</p>
+        <a href="jobs.html?category=healthcare" class="job-link">
+          Explore Opportunities →
+        </a>
+      </article>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px;">
+      <a href="jobs.html" class="btn btn-gold">
+        Browse All Opportunities →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="how-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Your Career Journey</div>
+      <h2>A Simpler Way to Move Forward</h2>
+      <p>
+        Start with your professional profile and take each step
+        towards your next employment opportunity.
+      </p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Create Your Account</h3>
+        <p>
+          Register and establish your personal candidate profile.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Build Your Profile</h3>
+        <p>
+          Upload your CV, add your qualifications and showcase your experience.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Explore Opportunities</h3>
+        <p>
+          Discover suitable vacancies and submit applications.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">04</div>
+        <h3>Connect With Employers</h3>
+        <p>
+          Progress through interviews and employer recruitment decisions.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CAREER SERVICES -->
+
+<section class="premium-section" id="career-services">
+  <div class="container">
+
+    <div class="premium-grid">
+
+      <div class="premium-image"></div>
+
+      <div class="premium-content">
+
+        <div class="eyebrow">Career Support Services</div>
+
+        <h2>Invest in Your Professional Future.</h2>
+
+        <p>
+          Take your career preparation further with additional
+          professional support designed to help you present your
+          qualifications, strengthen your applications and navigate
+          the recruitment process.
+        </p>
+
+        <ul class="premium-list">
+          <li>Professional CV and profile guidance</li>
+          <li>Career strategy and application support</li>
+          <li>Interview preparation</li>
+          <li>Personalized career guidance</li>
+          <li>Recruitment process support</li>
+        </ul>
+
+        <a href="premium-placement.html" class="btn btn-gold">
+          Discover Career Services →
+        </a>
+
+        <p style="font-size:10px;margin-top:15px;">
+          Service availability, pricing, eligibility and terms apply.
+          Career support does not guarantee employment.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- EMPLOYERS -->
+
+<section class="employer-section" id="employers">
+  <div class="container">
+
+    <div class="employer-banner">
+
+      <div class="employer-content">
+
+        <div class="eyebrow">For Employers</div>
+
+        <h2>Find the Talent That Moves Your Business Forward.</h2>
+
+        <p>
+          Connect with professionals, discover qualified candidates
+          and simplify your recruitment process through CAREEROVA.
+        </p>
+
+        <a href="employer-register.html" class="btn btn-gold">
+          Partner With CAREEROVA →
+        </a>
+
+      </div>
+
+      <div class="employer-image"></div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- TRUST -->
+
+<section>
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">The CAREEROVA Standard</div>
+      <h2>Built Around Your Career Journey</h2>
+      <p>
+        A professional platform designed to make discovering
+        and managing career opportunities easier.
+      </p>
+    </div>
+
+    <div class="trust-grid">
+
+      <div class="trust-card">
+        <div class="icon">◈</div>
+        <h3>Professional Profiles</h3>
+        <p>
+          Organize your qualifications, employment history,
+          experience and professional documents.
+        </p>
+      </div>
+
+      <div class="trust-card">
+        <div class="icon">⌕</div>
+        <h3>Opportunity Discovery</h3>
+        <p>
+          Explore job opportunities across different industries
+          and employment categories.
+        </p>
+      </div>
+
+      <div class="trust-card">
+        <div class="icon">♙</div>
+        <h3>Career Support</h3>
+        <p>
+          Access career guidance and professional recruitment
+          support services.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+
+<section class="faq-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Frequently Asked Questions</div>
+      <h2>Everything You Need to Know</h2>
+      <p>
+        Learn more about using the CAREEROVA platform.
+      </p>
+    </div>
+
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary>What is CAREEROVA?</summary>
+        <p>
+          CAREEROVA is a career and recruitment platform designed
+          to connect job seekers with employment opportunities
+          and employers with potential candidates.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I get started?</summary>
+        <p>
+          Create an account, complete your candidate profile,
+          upload your CV and explore available opportunities.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I apply for different jobs?</summary>
+        <p>
+          You can explore available vacancies and apply to positions
+          that match your qualifications and experience, subject
+          to each employer's requirements.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does CAREEROVA offer additional career services?</summary>
+        <p>
+          Yes. Additional career preparation and recruitment
+          support services may be available under separate
+          service agreements and eligibility conditions.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does CAREEROVA guarantee employment?</summary>
+        <p>
+          No employment outcome is guaranteed by simply registering
+          or purchasing career support. Hiring decisions are made
+          by employers.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How can employers work with CAREEROVA?</summary>
+        <p>
+          Employers can contact our team or create an employer
+          account to discuss recruitment opportunities and
+          candidate sourcing services.
+        </p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+
+<section class="final-cta">
+
+  <div class="container">
+
+    <div class="eyebrow">Your Future Is Worth Pursuing</div>
+
+    <h2>Make Your Next Move Count.</h2>
+
+    <p>
+      Discover new possibilities, showcase your experience
+      and take the next step in your professional journey.
+    </p>
+
+    <a href="register.html" class="btn btn-gold">
+      Join CAREEROVA Today →
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-about">
+
+        <a href="index.html" class="logo">
+          CAREER<span>OVA</span>
+          <small>CAREERS & TALENT</small>
+        </a>
+
+        <p>
+          A modern career and recruitment platform connecting
+          ambitious professionals with meaningful job opportunities
+          and employers with exceptional talent.
+        </p>
+
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="jobs.html">Find Jobs</a>
+        <a href="#industries">Industries</a>
+        <a href="#career-services">Career Services</a>
+        <a href="about.html">About Us</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>For Candidates</h4>
+        <a href="register.html">Create Account</a>
+        <a href="login.html">Sign In</a>
+        <a href="dashboard.html">My Dashboard</a>
+        <a href="premium-placement.html">Career Support</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>For Employers</h4>
+        <a href="employer-register.html">Join as Employer</a>
+        <a href="employer-dashboard.html">Employer Portal</a>
+        <a href="contact.html">Contact Recruitment</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>© 2026 CAREEROVA. All rights reserved.</span>
+
+      <div>
+        <a href="privacy.html">Privacy Policy</a>
+        &nbsp; | &nbsp;
+        <a href="terms.html">Terms & Conditions</a>
+        &nbsp; | &nbsp;
+        <a href="refunds.html">Refund Policy</a>
+      </div>
+
+    </div>
+
+    <p class="disclaimer">
+      CAREEROVA is a career and recruitment platform. Employment
+      opportunities, compensation and hiring decisions are subject
+      to individual employer requirements and recruitment processes.
+      Career support services do not guarantee employment.
+      All services are subject to applicable laws and published terms.
+    </p>
+
+  </div>
+
+</footer>
+
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', function() {
+
+  navLinks.classList.toggle('active');
+
+  menuToggle.textContent =
+    navLinks.classList.contains('active') ? '✕' : '☰';
+
+});
+
+navLinks.querySelectorAll('a').forEach(function(link) {
+
+  link.addEventListener('click', function() {
+    navLinks.classList.remove('active');
+    menuToggle.textContent = '☰';
+  });
+
+});
+
+</script>
+
+</body>
+</html>
