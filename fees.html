@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fees & Pricing | CAREEROVA</title>
+  <meta name="description" content="Explore CAREEROVA's proposed service fees, optional career support and transparent pricing information.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #081426;
+      --navy-light: #10233c;
+      --gold: #c9a66b;
+      --gold-light: #e5cf9e;
+      --white: #ffffff;
+      --muted: #aab5c4;
+      --light: #f5f6f8;
+      --dark: #172338;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(201,166,107,.25);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      font-size: 13px;
+      color: #d7deea;
+      transition: .3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--gold-light);
+    }
+
+    .nav-button {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 11px 19px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      background: none;
+      border: 0;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 510px;
+      background:
+        linear-gradient(90deg, rgba(5,15,29,.96), rgba(5,15,29,.78), rgba(5,15,29,.28)),
+        url('assets/fees-hero.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 95px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: #d7dfeb;
+      font-size: 16px;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .gold-button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 25px;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 4px;
+      transition: .3s;
+    }
+
+    .gold-button:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+
+    .section-heading .eyebrow {
+      color: #a47e40;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(32px, 4vw, 45px);
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: #697487;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      border: 1px solid #e3e6eb;
+      padding: 34px 27px;
+      border-radius: 9px;
+      background: white;
+      box-shadow: 0 12px 40px rgba(8,20,38,.055);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card.featured {
+      border: 1px solid var(--gold);
+      box-shadow: 0 15px 45px rgba(8,20,38,.12);
+    }
+
+    .price-card h3 {
+      font-size: 24px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 39px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 17px 0 5px;
+      letter-spacing: -1px;
+    }
+
+    .price small {
+      font-size: 13px;
+      font-weight: 500;
+      color: #7a8492;
+      letter-spacing: 0;
+    }
+
+    .price-card .description {
+      color: #758092;
+      font-size: 13px;
+      min-height: 55px;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 25px 0;
+    }
+
+    .price-card li {
+      font-size: 13px;
+      color: #526074;
+      padding: 10px 0;
+      border-bottom: 1px solid #edf0f3;
+    }
+
+    .price-card li::before {
+      content: "✓";
+      color: #a47e40;
+      font-weight: 800;
+      margin-right: 9px;
+    }
+
+    .price-card .gold-button {
+      display: block;
+      text-align: center;
+    }
+
+    .price-card .outline-button {
+      display: block;
+      text-align: center;
+      border: 1px solid var(--gold);
+      padding: 13px;
+      border-radius: 4px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #f5eddf;
+      color: #8b6832;
+      padding: 6px 11px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 3px;
+    }
+
+    .notice {
+      background: #fff8eb;
+      border: 1px solid #ead5ad;
+      padding: 22px;
+      border-radius: 6px;
+      color: #624d2c;
+      font-size: 13px;
+      margin-top: 35px;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #49371c;
+    }
+
+    .background-section {
+      background:
+        linear-gradient(rgba(8,20,38,.93), rgba(8,20,38,.94)),
+        url('assets/fees-background.jpg') center/cover no-repeat;
+      color: white;
+    }
+
+    .background-section .section-heading h2 {
+      color: white;
+    }
+
+    .background-section .section-heading p {
+      color: #c0cad8;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .step {
+      padding: 28px;
+      border: 1px solid rgba(201,166,107,.35);
+      border-radius: 7px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .step-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .step h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .step p {
+      color: #b8c3d1;
+      font-size: 13px;
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .policy-card {
+      padding: 30px;
+      background: var(--light);
+      border-radius: 7px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .policy-card h3 {
+      color: var(--navy);
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .policy-card p {
+      color: #687487;
+      font-size: 13px;
+    }
+
+    .cta {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 75px 20px;
+    }
+
+    .cta h2 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #c0cad8;
+      max-width: 600px;
+      margin: 0 auto 25px;
+    }
+
+    footer {
+      background: #050e1c;
+      color: #aab5c4;
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    footer h3 {
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    footer p,
+    footer a {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: #aab5c4;
+    }
+
+    footer a:hover {
+      color: var(--gold-light);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 20px;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media(max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      nav {
+        gap: 13px;
+      }
+    }
+
+    @media(max-width: 700px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 22px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .pricing-grid,
+      .steps,
+      .policy-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 450px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <img src="assets/careerova-logo.png" alt="CAREEROVA logo"
+           onerror="this.style.display='none'">
+      CAREER<span>OVA</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Find Jobs</a>
+      <a href="career-services.html">Career Services</a>
+      <a href="employers.html">Employers</a>
+      <a href="fees.html" class="active">Fees</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+      <a href="register.html" class="nav-button">Get Started</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">CAREEROVA · Fees & Pricing</div>
+        <h1>Clarity at Every Step of Your Career Journey.</h1>
+        <p>
+          Understand the proposed costs of optional career support services
+          before making a decision. We believe pricing should be clear,
+          transparent and easy to understand.
+        </p>
+        <a href="#pricing" class="gold-button">Explore Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Transparent Pricing</div>
+        <h2>Understand Our Proposed Fees</h2>
+        <p>
+          The following amounts describe the proposed CAREEROVA service
+          model. They are not currently payable through this page.
+          Any applicant fees will only be introduced if confirmed lawful
+          for the relevant service and location.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="price-card">
+          <span class="tag">Proposed account service</span>
+          <h3>Registration</h3>
+          <div class="price">$75</div>
+          <p class="description">
+            Proposed one-time registration charge.
+          </p>
+
+          <ul>
+            <li>Applicant account access</li>
+            <li>Personal profile setup</li>
+            <li>Career information management</li>
+            <li>Access to platform resources</li>
+          </ul>
+
+          <a href="register.html" class="outline-button">
+            Create an Account
+          </a>
+        </div>
+
+        <div class="price-card">
+          <span class="tag">Screening service</span>
+          <h3>Background Check</h3>
+          <div class="price">$100</div>
+          <p class="description">
+            Proposed screening fee, subject to applicable law.
+          </p>
+
+          <ul>
+            <li>Screening only when appropriate</li>
+            <li>Clear disclosure of screening scope</li>
+            <li>Required written authorization</li>
+            <li>Applicable privacy protections</li>
+          </ul>
+
+          <a href="contact.html" class="outline-button">
+            Ask About Screening
+          </a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="tag">Optional premium service</span>
+          <h3>Premium Career Support</h3>
+          <div class="price">$1,999</div>
+          <p class="description">
+            Proposed premium career-support package.
+          </p>
+
+          <ul>
+            <li>Personal career consultation</li>
+            <li>CV and résumé guidance</li>
+            <li>Interview preparation</li>
+            <li>Career strategy support</li>
+            <li>Structured application guidance</li>
+          </ul>
+
+          <a href="contact.html" class="gold-button">
+            Request Information
+          </a>
+        </div>
+
+      </div>
+
+      <div class="notice">
+        <strong>Important fee and employment notice</strong>
+        These are proposed prices, not an invitation to pay. CAREEROVA
+        does not guarantee a job, employer acceptance, an $80,000 salary,
+        or a particular hiring outcome. Any service agreement must explain
+        exactly what is included, its total cost, cancellation terms and
+        applicable refund rights before a customer is asked to pay.
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section background-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Our Approach</div>
+        <h2>A More Transparent Career Experience</h2>
+        <p>
+          We want applicants to understand the process and make informed
+          decisions at every stage.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Create Your Profile</h3>
+          <p>
+            Build your professional profile and provide accurate career
+            information. Check the terms of any service before proceeding.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Explore Opportunities</h3>
+          <p>
+            Review available vacancies, employer requirements, job
+            descriptions and published compensation information.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Choose Your Support</h3>
+          <p>
+            Review any optional career-support services and their written
+            terms before deciding whether to purchase them.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Your Information & Rights</div>
+        <h2>Important Things to Know</h2>
+        <p>
+          Your information, consent and understanding of the service
+          matter throughout the process.
+        </p>
+      </div>
+
+      <div class="policy-grid">
+
+        <div class="policy-card">
+          <h3>Background Checks</h3>
+          <p>
+            Where a background report is obtained from a consumer reporting
+            agency, applicable Fair Credit Reporting Act requirements may
+            include a clear disclosure, written authorization and specific
+            procedures before adverse action is taken. Additional state
+            and local requirements may apply.
+          </p>
+        </div>
+
+        <div class="policy-card">
+          <h3>Refund Information</h3>
+          <p>
+            Refund eligibility, cancellation periods and any non-refundable
+            charges must be stated in the applicable service agreement.
+            Please review our refund policy before purchasing a service.
+          </p>
+          <a href="refunds.html">Read Refund Policy →</a>
+        </div>
+
+        <div class="policy-card">
+          <h3>No Guaranteed Employment</h3>
+          <p>
+            Career support can help you prepare and navigate the hiring
+            process, but employers make their own hiring decisions.
+            No job placement or salary outcome is guaranteed.
+          </p>
+        </div>
+
+        <div class="policy-card">
+          <h3>Privacy & Data Protection</h3>
+          <p>
+            Personal information should only be collected and shared for
+            clearly explained purposes, with appropriate safeguards and
+            required consent.
+          </p>
+          <a href="privacy.html">Read Privacy Policy →</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Have Questions About Our Fees?</h2>
+      <p>
+        Contact our team for clarification about services, proposed pricing,
+        eligibility and applicable terms before making a decision.
+      </p>
+      <a href="contact.html" class="gold-button">Contact CAREEROVA</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <a href="index.html" class="brand">
+          CAREER<span>OVA</span>
+        </a>
+        <p style="margin-top:17px;max-width:330px;">
+          Connecting ambitious professionals with career opportunities
+          and professional development resources.
+        </p>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="career-services.html">Career Services</a>
+        <a href="employers.html">For Employers</a>
+        <a href="fees.html">Fees & Pricing</a>
+        <a href="about.html">About Us</a>
+      </div>
+
+      <div>
+        <h3>Information</h3>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="refunds.html">Refund Policy</a>
+        <a href="login.html">Applicant Login</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> CAREEROVA. All rights reserved.
+      <br><br>
+      Job listings and career support do not guarantee employment.
+      Any fees are subject to applicable laws and written service terms.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  menuToggle.addEventListener('click', function () {
+    mainNav.classList.toggle('open');
+  });
+
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
