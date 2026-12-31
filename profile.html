@@ -1,0 +1,1369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Professional Profile | CAREEROVA</title>
+<meta name="description" content="Manage your CAREEROVA professional profile, career interests, experience, education and résumé.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#101c32;
+  --navy-light:#1c2c47;
+  --gold:#c6a66b;
+  --gold-light:#e6d4ad;
+  --white:#fff;
+  --background:#f5f6f8;
+  --text:#263348;
+  --muted:#788394;
+  --border:#e4e7ed;
+  --green:#21845a;
+  --red:#b43e3e;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--background);
+  color:var(--text);
+  line-height:1.6;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input,select,textarea {
+  font-family:inherit;
+}
+
+.topbar {
+  background:var(--navy);
+  color:#d9dfeb;
+  padding:10px 7%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  font-size:11px;
+}
+
+header {
+  background:#fff;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  color:var(--navy);
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:23px;
+  font-size:13px;
+  font-weight:600;
+}
+
+nav a:hover {
+  color:var(--gold);
+}
+
+.nav-button {
+  background:var(--navy);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:4px;
+}
+
+.hero {
+  min-height:260px;
+  background:
+    linear-gradient(90deg,rgba(9,18,34,.95),rgba(9,18,34,.48)),
+    url('assets/profile-hero.jpg') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  padding:45px 8%;
+  color:#fff;
+}
+
+.hero-content {
+  max-width:700px;
+}
+
+.eyebrow {
+  color:var(--gold-light);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,5vw,49px);
+  line-height:1.15;
+  margin-bottom:12px;
+}
+
+.hero p {
+  color:#d4dbe6;
+  font-size:14px;
+}
+
+.breadcrumb {
+  background:#fff;
+  padding:14px 8%;
+  font-size:12px;
+  color:var(--muted);
+  border-bottom:1px solid var(--border);
+}
+
+.breadcrumb a {
+  color:var(--navy);
+  font-weight:700;
+}
+
+.page-layout {
+  max-width:1200px;
+  padding:0 25px;
+  margin:45px auto 65px;
+  display:grid;
+  grid-template-columns:265px minmax(0,1fr);
+  gap:25px;
+  align-items:start;
+}
+
+.sidebar {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:9px;
+  overflow:hidden;
+  position:sticky;
+  top:95px;
+}
+
+.sidebar-heading {
+  padding:22px;
+  background:var(--navy);
+  color:#fff;
+}
+
+.sidebar-heading h3 {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+}
+
+.sidebar-heading p {
+  color:#c7d0dd;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.sidebar-links {
+  padding:12px;
+}
+
+.sidebar-links a {
+  display:block;
+  padding:12px 13px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:600;
+  color:#687386;
+  margin-bottom:4px;
+}
+
+.sidebar-links a:hover,
+.sidebar-links a.active {
+  background:#f5f0e6;
+  color:#886b38;
+}
+
+.sidebar-links a span {
+  display:inline-block;
+  width:24px;
+}
+
+.sidebar-bottom {
+  border-top:1px solid var(--border);
+  padding:16px 20px;
+}
+
+.sidebar-bottom a {
+  font-size:12px;
+  color:var(--red);
+  font-weight:700;
+}
+
+.main-content {
+  min-width:0;
+}
+
+.page-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+  flex-wrap:wrap;
+}
+
+.page-heading h2 {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+}
+
+.page-heading p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.save-status {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.panel {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:26px;
+  margin-bottom:20px;
+  box-shadow:0 5px 20px rgba(16,28,50,.025);
+  scroll-margin-top:100px;
+}
+
+.panel-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.panel-heading h3 {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  color:var(--navy);
+}
+
+.panel-heading p {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.profile-intro {
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.avatar {
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  background:#f1eadc;
+  border:2px solid var(--gold);
+  color:#8e6c36;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:31px;
+  font-weight:800;
+  overflow:hidden;
+  flex-shrink:0;
+}
+
+.avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.profile-intro h3 {
+  color:var(--navy);
+  font-size:18px;
+}
+
+.profile-intro p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.upload-label {
+  display:inline-block;
+  color:#92713c;
+  font-weight:700;
+  font-size:11px;
+  margin-top:8px;
+  cursor:pointer;
+}
+
+.upload-label:hover {
+  text-decoration:underline;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+
+.field {
+  margin-bottom:17px;
+  min-width:0;
+}
+
+.field.full {
+  grid-column:1/-1;
+}
+
+.field label {
+  display:block;
+  color:var(--navy);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:5px;
+  padding:12px 13px;
+  outline:none;
+  font-size:12px;
+  color:var(--text);
+  background:#fff;
+  transition:.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(198,166,107,.10);
+}
+
+.field textarea {
+  resize:vertical;
+  min-height:115px;
+}
+
+.field small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.panel-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.button {
+  border:0;
+  border-radius:5px;
+  padding:12px 19px;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.button-primary {
+  background:var(--navy);
+  color:#fff;
+}
+
+.button-primary:hover {
+  background:var(--gold);
+  color:var(--navy);
+}
+
+.button-secondary {
+  background:#f1f2f5;
+  color:#5c6879;
+}
+
+.button-secondary:hover {
+  background:#e5e7eb;
+}
+
+.entry-card {
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:19px;
+  margin-bottom:13px;
+  position:relative;
+}
+
+.entry-card h4 {
+  font-size:14px;
+  color:var(--navy);
+  margin-bottom:4px;
+}
+
+.entry-card p {
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.entry-card .remove-entry {
+  border:0;
+  background:transparent;
+  color:var(--red);
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  position:absolute;
+  right:15px;
+  top:15px;
+}
+
+.add-entry {
+  color:#92713c;
+  border:1px dashed var(--gold);
+  background:#fcfaf6;
+  padding:12px 16px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:11px;
+  font-weight:700;
+  width:100%;
+}
+
+.add-entry:hover {
+  background:#f6f0e5;
+}
+
+.resume-box {
+  border:1px dashed var(--gold);
+  background:#fcfaf6;
+  border-radius:7px;
+  padding:23px;
+  text-align:center;
+}
+
+.resume-icon {
+  font-size:30px;
+  margin-bottom:7px;
+}
+
+.resume-box h4 {
+  color:var(--navy);
+  font-size:14px;
+}
+
+.resume-box p {
+  color:var(--muted);
+  font-size:11px;
+  margin:5px 0 13px;
+}
+
+.resume-box input {
+  max-width:100%;
+  font-size:11px;
+}
+
+.resume-name {
+  color:var(--green);
+  font-size:11px;
+  font-weight:700;
+  margin-top:10px;
+  overflow-wrap:anywhere;
+}
+
+.notice {
+  background:#f8f5ee;
+  border-left:3px solid var(--gold);
+  padding:13px 15px;
+  color:#766749;
+  font-size:11px;
+  margin-top:17px;
+}
+
+.form-message {
+  display:none;
+  padding:14px;
+  border-radius:5px;
+  margin-bottom:18px;
+  font-size:12px;
+}
+
+.form-message.success {
+  display:block;
+  background:#edf8f1;
+  color:#216b42;
+}
+
+.form-message.error {
+  display:block;
+  background:#fff0f0;
+  color:#a52a2a;
+}
+
+footer {
+  background:#091426;
+  color:#aeb9c9;
+  padding:45px 8% 22px;
+}
+
+.footer-grid {
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:35px;
+}
+
+footer h3 {
+  color:#fff;
+  font-size:14px;
+  margin-bottom:14px;
+}
+
+footer p,
+footer a {
+  font-size:12px;
+}
+
+footer a {
+  display:block;
+  margin-bottom:9px;
+}
+
+footer a:hover {
+  color:var(--gold);
+}
+
+.copyright {
+  max-width:1150px;
+  margin:30px auto 0;
+  padding-top:20px;
+  border-top:1px solid #28364b;
+  font-size:10px;
+  color:#8491a4;
+}
+
+@media(max-width:900px) {
+  .page-layout {
+    grid-template-columns:1fr;
+  }
+
+  .sidebar {
+    position:static;
+  }
+
+  .sidebar-links {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:5px;
+  }
+
+  nav {
+    gap:14px;
+    overflow-x:auto;
+  }
+
+  header {
+    flex-wrap:wrap;
+    gap:15px;
+  }
+}
+
+@media(max-width:600px) {
+  .topbar {
+    justify-content:center;
+    text-align:center;
+  }
+
+  .page-layout {
+    padding:0 13px;
+    margin-top:25px;
+  }
+
+  .panel {
+    padding:19px;
+  }
+
+  .form-grid {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
+  .field.full {
+    grid-column:auto;
+  }
+
+  .profile-intro {
+    align-items:flex-start;
+  }
+
+  .avatar {
+    width:65px;
+    height:65px;
+    font-size:23px;
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr;
+  }
+
+  .sidebar-links {
+    grid-template-columns:1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <span>CAREEROVA | Professional Opportunities. New Possibilities.</span>
+  <span>My Professional Account</span>
+</div>
+
+<header>
+  <a href="index.html" class="logo">CAREER<span>OVA</span></a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="jobs.html">Find Jobs</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contact.html">Support</a>
+    <a href="login.html" class="nav-button">Sign Out</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Your professional identity</div>
+    <h1>Build a profile that opens doors.</h1>
+    <p>
+      Present your experience, qualifications and professional ambitions
+      with a profile designed to support your next career move.
+    </p>
+  </div>
+</section>
+
+<div class="breadcrumb">
+  <a href="dashboard.html">Dashboard</a>
+  &nbsp; / &nbsp; My Profile
+</div>
+
+<main class="page-layout">
+
+  <!-- PROFILE SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <div class="sidebar-heading">
+      <h3>My Account</h3>
+      <p>Manage your professional information.</p>
+    </div>
+
+    <div class="sidebar-links">
+      <a href="dashboard.html"><span>⌂</span> Dashboard</a>
+      <a href="#personal" class="active"><span>◎</span> Personal Details</a>
+      <a href="#professional"><span>✦</span> Professional Summary</a>
+      <a href="#experience"><span>▤</span> Work Experience</a>
+      <a href="#education"><span>▣</span> Education</a>
+      <a href="#skills"><span>◇</span> Skills</a>
+      <a href="#resume"><span>↥</span> My Résumé</a>
+      <a href="jobs.html"><span>⌕</span> Browse Jobs</a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <a href="login.html">Sign out of account →</a>
+    </div>
+
+  </aside>
+
+  <!-- PROFILE CONTENT -->
+
+  <section class="main-content">
+
+    <div class="page-heading">
+      <div>
+        <h2>My Professional Profile</h2>
+        <p>Manage the information that represents you professionally.</p>
+        <div class="save-status" id="saveStatus">
+          Profile changes have not been saved to a server.
+        </div>
+      </div>
+    </div>
+
+    <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+
+    <form id="profileForm">
+
+      <!-- PROFILE PHOTO -->
+
+      <section class="panel" id="personal">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Profile Overview</h3>
+            <p>Your professional identity.</p>
+          </div>
+        </div>
+
+        <div class="profile-intro">
+
+          <div class="avatar" id="avatarPreview">
+            <span id="avatarInitials">CV</span>
+          </div>
+
+          <div>
+            <h3 id="displayName">Your Name</h3>
+            <p>Professional CAREEROVA Member</p>
+
+            <label class="upload-label" for="profilePhoto">
+              Upload profile photograph
+            </label>
+
+            <input
+              type="file"
+              id="profilePhoto"
+              accept="image/jpeg,image/png,image/webp"
+              hidden>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- PERSONAL DETAILS -->
+
+      <section class="panel">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Personal Details</h3>
+            <p>Keep your contact information up to date.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required maxlength="60">
+          </div>
+
+          <div class="field">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required maxlength="60">
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+            <small>Use the email associated with your account.</small>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 000 000 0000">
+          </div>
+
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" placeholder="Your city">
+          </div>
+
+          <div class="field">
+            <label for="state">State</label>
+            <input type="text" id="state" name="state" placeholder="Your state">
+          </div>
+
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country">
+              <option value="">Select country</option>
+              <option>United States</option>
+              <option>Canada</option>
+              <option>United Kingdom</option>
+              <option>South Africa</option>
+              <option>Australia</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="linkedin">LinkedIn Profile (optional)</label>
+            <input type="url" id="linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/...">
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- PROFESSIONAL SUMMARY -->
+
+      <section class="panel" id="professional">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Professional Summary</h3>
+            <p>Tell employers about your professional background and ambitions.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="jobTitle">Current or Desired Job Title</label>
+            <input type="text" id="jobTitle" name="jobTitle" placeholder="e.g. Financial Analyst">
+          </div>
+
+          <div class="field">
+            <label for="industry">Preferred Industry</label>
+            <select id="industry" name="industry">
+              <option value="">Select industry</option>
+              <option>Technology</option>
+              <option>Finance and Accounting</option>
+              <option>Healthcare</option>
+              <option>Engineering</option>
+              <option>Management and Operations</option>
+              <option>Marketing and Communications</option>
+              <option>Education</option>
+              <option>Sales and Customer Service</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="experienceLevel">Experience Level</label>
+            <select id="experienceLevel" name="experienceLevel">
+              <option value="">Select experience level</option>
+              <option>Entry Level</option>
+              <option>1–3 Years</option>
+              <option>3–5 Years</option>
+              <option>5–10 Years</option>
+              <option>10+ Years</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="workPreference">Preferred Work Arrangement</label>
+            <select id="workPreference" name="workPreference">
+              <option value="">Select preference</option>
+              <option>On-site</option>
+              <option>Remote</option>
+              <option>Hybrid</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="availability">Availability</label>
+            <select id="availability" name="availability">
+              <option value="">Select availability</option>
+              <option>Immediately Available</option>
+              <option>Within 2 Weeks</option>
+              <option>Within 1 Month</option>
+              <option>Currently Employed</option>
+              <option>Open to Opportunities</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="salaryExpectation">Desired Annual Salary (optional)</label>
+            <input type="text" id="salaryExpectation" name="salaryExpectation" placeholder="e.g. $75,000 – $90,000">
+          </div>
+
+          <div class="field full">
+            <label for="summary">About Me</label>
+            <textarea
+              id="summary"
+              name="summary"
+              maxlength="1500"
+              placeholder="Introduce yourself, describe your professional strengths, experience and career ambitions..."></textarea>
+            <small>Maximum 1,500 characters.</small>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- WORK EXPERIENCE -->
+
+      <section class="panel" id="experience">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Work Experience</h3>
+            <p>Share your previous and current professional experience.</p>
+          </div>
+        </div>
+
+        <div id="experienceList"></div>
+
+        <button type="button" class="add-entry" id="addExperience">
+          + Add Work Experience
+        </button>
+
+      </section>
+
+      <!-- EDUCATION -->
+
+      <section class="panel" id="education">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Education & Qualifications</h3>
+            <p>Add your academic background and relevant qualifications.</p>
+          </div>
+        </div>
+
+        <div id="educationList"></div>
+
+        <button type="button" class="add-entry" id="addEducation">
+          + Add Education
+        </button>
+
+      </section>
+
+      <!-- SKILLS -->
+
+      <section class="panel" id="skills">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Professional Skills</h3>
+            <p>Highlight the abilities you bring to an organisation.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="skillsInput">Skills</label>
+          <textarea
+            id="skillsInput"
+            name="skills"
+            placeholder="e.g. Project Management, Communication, Microsoft Excel, Leadership, Data Analysis"></textarea>
+          <small>Separate your skills with commas.</small>
+        </div>
+
+        <div class="field">
+          <label for="languages">Languages</label>
+          <input
+            type="text"
+            id="languages"
+            name="languages"
+            placeholder="e.g. English, Spanish">
+        </div>
+
+      </section>
+
+      <!-- RESUME -->
+
+      <section class="panel" id="resume">
+
+        <div class="panel-heading">
+          <div>
+            <h3>My Résumé / CV</h3>
+            <p>Upload your latest professional résumé.</p>
+          </div>
+        </div>
+
+        <div class="resume-box">
+
+          <div class="resume-icon">📄</div>
+
+          <h4>Upload your résumé</h4>
+
+          <p>Accepted formats: PDF, DOC and DOCX. Maximum size: 5 MB.</p>
+
+          <input
+            type="file"
+            id="resumeFile"
+            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+
+          <div class="resume-name" id="resumeName">
+            No résumé selected.
+          </div>
+
+        </div>
+
+        <div class="notice">
+          Your résumé may contain personal information. Keep it accurate and
+          upload only documents you are comfortable sharing through the
+          platform's authorised application process.
+        </div>
+
+      </section>
+
+      <!-- SAVE PROFILE -->
+
+      <section class="panel">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Complete Your Profile</h3>
+            <p>Review your information before saving.</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          Profile information is not automatically shared with employers.
+          Any sharing should occur through an authorised application process
+          with appropriate privacy controls.
+        </div>
+
+        <div class="panel-actions">
+          <button type="reset" class="button button-secondary">
+            Reset Form
+          </button>
+
+          <button type="submit" class="button button-primary" id="saveButton">
+            SAVE MY PROFILE →
+          </button>
+        </div>
+
+      </section>
+
+    </form>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <div class="footer-grid">
+
+    <div>
+      <a href="index.html" class="logo" style="color:white">
+        CAREER<span>OVA</span>
+      </a>
+
+      <p style="margin-top:15px;max-width:340px">
+        Connecting professionals with opportunities and helping
+        individuals move towards meaningful career growth.
+      </p>
+    </div>
+
+    <div>
+      <h3>Explore</h3>
+      <a href="jobs.html">Find Jobs</a>
+      <a href="career-services.html">Career Services</a>
+      <a href="employers.html">For Employers</a>
+      <a href="about.html">About Us</a>
+    </div>
+
+    <div>
+      <h3>Support</h3>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="refunds.html">Refund Policy</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © <span id="year"></span> CAREEROVA. All rights reserved.
+  </div>
+
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/*
+  FRONTEND PROFILE TEMPLATE
+
+  This page currently displays and validates profile information
+  in the browser only.
+
+  It does not save profile information to a database or upload
+  documents to a server.
+
+  Connect authenticated backend storage before launching.
+*/
+
+const profileForm = document.getElementById("profileForm");
+const formMessage = document.getElementById("formMessage");
+const displayName = document.getElementById("displayName");
+const avatarPreview = document.getElementById("avatarPreview");
+const avatarInitials = document.getElementById("avatarInitials");
+
+const firstName = document.getElementById("firstName");
+const lastName = document.getElementById("lastName");
+
+function updateName() {
+  const first = firstName.value.trim();
+  const last = lastName.value.trim();
+
+  const name = (first + " " + last).trim();
+
+  displayName.textContent = name || "Your Name";
+
+  const initials =
+    ((first[0] || "C") + (last[0] || "V")).toUpperCase();
+
+  avatarInitials.textContent = initials;
+}
+
+firstName.addEventListener("input", updateName);
+lastName.addEventListener("input", updateName);
+
+/* PROFILE PHOTO PREVIEW */
+
+document.getElementById("profilePhoto").addEventListener("change", function() {
+
+  const file = this.files[0];
+
+  if (!file) return;
+
+  const allowed = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowed.includes(file.type)) {
+    alert("Please select a JPG, PNG or WEBP image.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    alert("Profile photographs must be 2 MB or smaller.");
+    this.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+
+    avatarPreview.innerHTML = "";
+
+    const img = document.createElement("img");
+    img.src = event.target.result;
+    img.alt = "Profile photo preview";
+
+    avatarPreview.appendChild(img);
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+/* ADD WORK EXPERIENCE */
+
+let experienceCount = 0;
+
+document.getElementById("addExperience").addEventListener("click", function() {
+
+  experienceCount++;
+
+  const id = experienceCount;
+
+  const card = document.createElement("div");
+  card.className = "entry-card";
+
+  card.innerHTML = `
+    <button type="button" class="remove-entry">Remove</button>
+
+    <div class="field">
+      <label>Job Title</label>
+      <input type="text" name="experienceTitle[]" placeholder="e.g. Operations Manager">
+    </div>
+
+    <div class="field">
+      <label>Company</label>
+      <input type="text" name="experienceCompany[]" placeholder="Company name">
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Start Date</label>
+        <input type="month" name="experienceStart[]">
+      </div>
+
+      <div class="field">
+        <label>End Date</label>
+        <input type="month" name="experienceEnd[]">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Responsibilities and Achievements</label>
+      <textarea name="experienceDescription[]" placeholder="Describe your role and achievements..."></textarea>
+    </div>
+  `;
+
+  card.querySelector(".remove-entry").addEventListener("click", function() {
+    card.remove();
+  });
+
+  document.getElementById("experienceList").appendChild(card);
+
+});
+
+/* ADD EDUCATION */
+
+let educationCount = 0;
+
+document.getElementById("addEducation").addEventListener("click", function() {
+
+  educationCount++;
+
+  const card = document.createElement("div");
+  card.className = "entry-card";
+
+  card.innerHTML = `
+    <button type="button" class="remove-entry">Remove</button>
+
+    <div class="field">
+      <label>Qualification</label>
+      <input type="text" name="educationQualification[]" placeholder="e.g. Bachelor's Degree">
+    </div>
+
+    <div class="field">
+      <label>Institution</label>
+      <input type="text" name="educationInstitution[]" placeholder="School or university">
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Start Year</label>
+        <input type="number" name="educationStart[]" min="1950" max="2100">
+      </div>
+
+      <div class="field">
+        <label>Completion Year</label>
+        <input type="number" name="educationEnd[]" min="1950" max="2100">
+      </div>
+    </div>
+  `;
+
+  card.querySelector(".remove-entry").addEventListener("click", function() {
+    card.remove();
+  });
+
+  document.getElementById("educationList").appendChild(card);
+
+});
+
+/* RESUME SELECTION */
+
+document.getElementById("resumeFile").addEventListener("change", function() {
+
+  const file = this.files[0];
+
+  if (!file) return;
+
+  const allowedExtensions = ["pdf", "doc", "docx"];
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  if (!allowedExtensions.includes(extension)) {
+    alert("Please upload a PDF, DOC or DOCX file.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Your résumé must be 5 MB or smaller.");
+    this.value = "";
+    return;
+  }
+
+  document.getElementById("resumeName").textContent =
+    "Selected: " + file.name;
+
+});
+
+/* SAVE PROFILE DEMONSTRATION */
+
+profileForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  formMessage.className = "form-message";
+  formMessage.textContent = "";
+
+  if (!profileForm.reportValidity()) {
+    return;
+  }
+
+  formMessage.className = "form-message success";
+
+  formMessage.textContent =
+    "Your profile information has passed the form checks. Backend storage is not connected yet, so your information has not been saved.";
+
+  document.getElementById("saveStatus").textContent =
+    "Please connect your secure backend to save profile changes.";
+
+  document.getElementById("saveStatus").style.color = "#b43e3e";
+
+  formMessage.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+
+});
+
+/* RESET NAME DISPLAY */
+
+profileForm.addEventListener("reset", function() {
+
+  setTimeout(function() {
+
+    updateName();
+
+    document.getElementById("resumeName").textContent =
+      "No résumé selected.";
+
+    document.getElementById("saveStatus").textContent =
+      "Profile changes have not been saved to a server.";
+
+    avatarPreview.innerHTML =
+      '<span id="avatarInitials">CV</span>';
+
+  }, 0);
+
+});
+</script>
+
+</body>
+</html>
