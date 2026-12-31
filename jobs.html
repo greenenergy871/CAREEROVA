@@ -1,0 +1,1437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101e35">
+
+<title>Find Jobs | CAREEROVA</title>
+<meta name="description" content="Explore career opportunities with CAREEROVA. Search jobs by industry, salary, location and employment type.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#101e35;
+  --navy2:#192d4b;
+  --gold:#c6a263;
+  --gold-light:#e0c58f;
+  --white:#fff;
+  --light:#f5f6f8;
+  --muted:#778294;
+  --dark:#1c293b;
+  --border:#e5e8ed;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:white;
+  line-height:1.6;
+}
+
+a {text-decoration:none;color:inherit;}
+button,input,select {font:inherit;}
+
+.container {
+  width:min(1160px,92%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+header {
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.navbar {
+  min-height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.logo span {color:var(--gold-light);}
+
+.logo small {
+  display:block;
+  font-size:8px;
+  letter-spacing:4px;
+  text-align:center;
+  color:#b8c2d1;
+  margin-top:-4px;
+}
+
+.nav-links {
+  display:flex;
+  gap:25px;
+  align-items:center;
+  font-size:12px;
+  color:#e0e5ed;
+}
+
+.nav-links a:hover {color:var(--gold-light);}
+
+.nav-actions {
+  display:flex;
+  gap:15px;
+  align-items:center;
+  font-size:12px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 20px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:.25s;
+}
+
+.btn-gold {
+  background:var(--gold);
+  color:var(--navy);
+}
+
+.btn-gold:hover {background:var(--gold-light);}
+
+.btn-outline {
+  border-color:#a8b2c0;
+  color:white;
+}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:25px;
+}
+
+/* HERO */
+
+.hero {
+  position:relative;
+  min-height:430px;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,rgba(9,19,35,.95),rgba(9,19,35,.72),rgba(9,19,35,.3)),
+    url('assets/jobs-hero.jpg') center/cover no-repeat;
+  color:white;
+}
+
+.hero-content {
+  max-width:690px;
+  padding:80px 0;
+}
+
+.eyebrow {
+  color:var(--gold-light);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:16px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,5vw,65px);
+  line-height:1.12;
+  margin-bottom:18px;
+}
+
+.hero h1 span {color:var(--gold-light);}
+
+.hero p {
+  max-width:560px;
+  color:#d5dce7;
+  font-size:14px;
+  margin-bottom:27px;
+}
+
+/* SEARCH */
+
+.search-area {
+  position:relative;
+  margin-top:-35px;
+  z-index:5;
+}
+
+.search-box {
+  background:white;
+  border-radius:8px;
+  padding:25px;
+  box-shadow:0 12px 45px rgba(0,0,0,.12);
+}
+
+.search-box h3 {
+  font-size:15px;
+  margin-bottom:16px;
+}
+
+.search-form {
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr auto;
+  gap:10px;
+}
+
+.field {
+  border:1px solid var(--border);
+  border-radius:5px;
+  padding:12px;
+}
+
+.field label {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:4px;
+}
+
+.field input,.field select {
+  width:100%;
+  border:0;
+  outline:none;
+  background:transparent;
+  font-size:12px;
+  color:var(--dark);
+}
+
+/* PAGE CONTENT */
+
+section {padding:75px 0;}
+
+.section-heading {
+  margin-bottom:35px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  color:var(--navy);
+  line-height:1.2;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:10px;
+}
+
+.eyebrow-dark {
+  color:#a17b43;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:10px;
+}
+
+/* JOB LAYOUT */
+
+.job-layout {
+  display:grid;
+  grid-template-columns:250px 1fr;
+  gap:30px;
+  align-items:start;
+}
+
+.filters {
+  border:1px solid var(--border);
+  padding:23px;
+  border-radius:7px;
+  position:sticky;
+  top:100px;
+  background:white;
+}
+
+.filters h3 {
+  font-size:16px;
+  margin-bottom:20px;
+}
+
+.filter-group {
+  padding:17px 0;
+  border-top:1px solid var(--border);
+}
+
+.filter-group h4 {
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+.filter-option {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  margin-bottom:11px;
+  font-size:11px;
+  color:#667185;
+}
+
+.filter-option input {accent-color:var(--gold);}
+
+.salary-inputs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.salary-inputs input {
+  min-width:0;
+  width:100%;
+  padding:9px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  font-size:11px;
+}
+
+.clear-btn {
+  width:100%;
+  background:transparent;
+  border:1px solid var(--border);
+  padding:10px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:11px;
+  color:var(--navy);
+  font-weight:700;
+}
+
+/* JOB RESULTS */
+
+.results-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.results-header h3 {
+  font-size:16px;
+}
+
+.results-header select {
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  font-size:11px;
+}
+
+.job-list {
+  display:grid;
+  gap:15px;
+}
+
+.job-card {
+  border:1px solid var(--border);
+  padding:23px;
+  border-radius:7px;
+  transition:.25s;
+  background:white;
+}
+
+.job-card:hover {
+  border-color:var(--gold);
+  box-shadow:0 8px 30px rgba(0,0,0,.06);
+  transform:translateY(-2px);
+}
+
+.job-top {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:flex-start;
+}
+
+.company-icon {
+  width:48px;
+  height:48px;
+  border-radius:6px;
+  background:#f2eee7;
+  color:#a17b43;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  font-weight:700;
+  flex-shrink:0;
+}
+
+.job-title-area {
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.job-title-area h3 {
+  font-size:16px;
+  color:var(--navy);
+  margin-bottom:4px;
+}
+
+.company-name {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.job-badge {
+  background:#edf3f9;
+  color:#53657b;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:9px;
+  white-space:nowrap;
+}
+
+.job-details {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  color:#778294;
+  font-size:11px;
+  margin:20px 0 14px;
+}
+
+.job-description {
+  font-size:12px;
+  color:#687487;
+  line-height:1.8;
+  margin-bottom:17px;
+}
+
+.job-bottom {
+  border-top:1px solid var(--border);
+  padding-top:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.salary {
+  color:#98713c;
+  font-weight:800;
+  font-size:16px;
+}
+
+.salary small {
+  display:block;
+  font-size:9px;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.apply-btn {
+  background:var(--navy);
+  color:white;
+  padding:11px 17px;
+  border-radius:4px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.apply-btn:hover {background:var(--gold);color:var(--navy);}
+
+.no-results {
+  display:none;
+  text-align:center;
+  padding:45px 20px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* CAREER BANNER */
+
+.career-banner {
+  background:var(--navy);
+  color:white;
+  border-radius:8px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+
+.banner-content {
+  padding:50px;
+}
+
+.banner-content h2 {
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  line-height:1.2;
+  margin-bottom:15px;
+}
+
+.banner-content p {
+  color:#c5cfdd;
+  font-size:13px;
+  margin-bottom:23px;
+}
+
+.banner-image {
+  min-height:300px;
+  background:url('assets/jobs-banner.jpg') center/cover no-repeat;
+}
+
+/* FOOTER */
+
+footer {
+  background:#0a1527;
+  color:white;
+  padding:55px 0 25px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:30px;
+  margin-bottom:35px;
+}
+
+.footer-brand {
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.footer-brand span {color:var(--gold-light);}
+
+.footer-grid p {
+  font-size:11px;
+  color:#aeb9c8;
+  margin-top:12px;
+  max-width:270px;
+}
+
+.footer-column h4 {
+  color:var(--gold-light);
+  font-size:12px;
+  margin-bottom:15px;
+}
+
+.footer-column a {
+  display:block;
+  color:#aeb9c8;
+  font-size:11px;
+  margin-bottom:11px;
+}
+
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#8793a4;
+  font-size:10px;
+}
+
+.disclaimer {
+  color:#8591a0;
+  font-size:10px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    left:0;
+    top:80px;
+    width:100%;
+    background:var(--navy);
+    padding:25px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .nav-links.active {display:flex;}
+
+  .menu-toggle {display:block;}
+
+  .job-layout {grid-template-columns:210px 1fr;}
+
+  .search-form {grid-template-columns:1fr 1fr;}
+
+  .footer-grid {grid-template-columns:1fr 1fr;}
+}
+
+@media(max-width:650px) {
+  .navbar {min-height:72px;}
+
+  .nav-links {top:72px;}
+
+  .logo {font-size:21px;}
+
+  .nav-actions .btn {padding:9px 11px;font-size:10px;}
+
+  .nav-actions > a:first-child {display:none;}
+
+  .hero {min-height:390px;}
+
+  .hero-content {padding:65px 0;}
+
+  .hero h1 {font-size:43px;}
+
+  .search-form {grid-template-columns:1fr;}
+
+  section {padding:55px 0;}
+
+  .job-layout {grid-template-columns:1fr;}
+
+  .filters {position:static;}
+
+  .job-top {align-items:flex-start;}
+
+  .job-bottom {align-items:flex-start;flex-direction:column;}
+
+  .apply-btn {width:100%;text-align:center;}
+
+  .career-banner {grid-template-columns:1fr;}
+
+  .banner-content {padding:30px 24px;}
+
+  .banner-image {min-height:230px;}
+
+  .footer-grid {grid-template-columns:1fr 1fr;}
+
+  .footer-bottom {flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="container navbar">
+
+<a href="index.html" class="logo">
+CAREER<span>OVA</span>
+<small>CAREERS & TALENT</small>
+</a>
+
+<nav class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="jobs.html">Find Jobs</a>
+<a href="index.html#industries">Industries</a>
+<a href="index.html#career-services">Career Services</a>
+<a href="index.html#employers">For Employers</a>
+<a href="about.html">About Us</a>
+</nav>
+
+<div class="nav-actions">
+<a href="login.html">Sign In</a>
+<a href="register.html" class="btn btn-gold">Join CAREEROVA</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+</div>
+
+</div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+<div class="container">
+
+<div class="hero-content">
+
+<div class="eyebrow">Discover Your Next Opportunity</div>
+
+<h1>
+Find Work That
+<span>Moves You Forward.</span>
+</h1>
+
+<p>
+Explore professional opportunities, compare advertised
+salary ranges and discover your next career move with CAREEROVA.
+</p>
+
+<a href="#job-results" class="btn btn-gold">
+Explore Available Opportunities →
+</a>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- SEARCH -->
+
+<div class="container search-area">
+
+<div class="search-box">
+
+<h3>Search Career Opportunities</h3>
+
+<form class="search-form" id="searchForm">
+
+<div class="field">
+<label for="keyword">Job title or keyword</label>
+<input type="text" id="keyword" placeholder="e.g. Operations Manager">
+</div>
+
+<div class="field">
+<label for="location">Location</label>
+<input type="text" id="location" placeholder="e.g. New York">
+</div>
+
+<div class="field">
+<label for="employment">Employment type</label>
+<select id="employment">
+<option value="">All employment types</option>
+<option value="Full-time">Full-time</option>
+<option value="Part-time">Part-time</option>
+<option value="Contract">Contract</option>
+<option value="Remote">Remote</option>
+</select>
+</div>
+
+<button class="btn btn-gold" type="submit">
+Search Jobs →
+</button>
+
+</form>
+
+</div>
+</div>
+
+
+<!-- JOB LISTINGS -->
+
+<section id="job-results">
+
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow-dark">Career Opportunities</div>
+<h2>Explore Available Careers</h2>
+<p>
+Discover opportunities across different professional industries.
+Use the filters to narrow your search.
+</p>
+</div>
+
+<div class="job-layout">
+
+<!-- FILTERS -->
+
+<aside class="filters">
+
+<h3>Filter Opportunities</h3>
+
+<div class="filter-group">
+<h4>Industry</h4>
+
+<label class="filter-option">
+<input type="checkbox" class="industry-filter" value="Technology">
+Technology
+</label>
+
+<label class="filter-option">
+<input type="checkbox" class="industry-filter" value="Healthcare">
+Healthcare
+</label>
+
+<label class="filter-option">
+<input type="checkbox" class="industry-filter" value="Finance">
+Finance
+</label>
+
+<label class="filter-option">
+<input type="checkbox" class="industry-filter" value="Management">
+Management
+</label>
+
+<label class="filter-option">
+<input type="checkbox" class="industry-filter" value="Engineering">
+Engineering
+</label>
+
+<label class="filter-option">
+<input type="checkbox" class="industry-filter" value="Marketing">
+Marketing
+</label>
+
+</div>
+
+<div class="filter-group">
+
+<h4>Employment Type</h4>
+
+<label class="filter-option">
+<input type="checkbox" class="type-filter" value="Full-time">
+Full-time
+</label>
+
+<label class="filter-option">
+<input type="checkbox" class="type-filter" value="Part-time">
+Part-time
+</label>
+
+<label class="filter-option">
+<input type="checkbox" class="type-filter" value="Contract">
+Contract
+</label>
+
+<label class="filter-option">
+<input type="checkbox" class="type-filter" value="Remote">
+Remote
+</label>
+
+</div>
+
+<div class="filter-group">
+
+<h4>Minimum Annual Salary</h4>
+
+<div class="salary-inputs">
+<input type="number" id="minSalary" placeholder="Minimum $" min="0">
+<input type="number" id="maxSalary" placeholder="Maximum $" min="0">
+</div>
+
+</div>
+
+<button class="clear-btn" id="clearFilters" type="button">
+Clear All Filters
+</button>
+
+</aside>
+
+
+<!-- RESULTS -->
+
+<div>
+
+<div class="results-header">
+
+<h3 id="resultsCount">Career Opportunities</h3>
+
+<select id="sortJobs" aria-label="Sort jobs">
+<option value="default">Recommended</option>
+<option value="salary-high">Highest salary</option>
+<option value="salary-low">Lowest salary</option>
+</select>
+
+</div>
+
+
+<div class="job-list" id="jobList">
+
+<!-- JOB 1 -->
+
+<article class="job-card"
+data-industry="Technology"
+data-type="Full-time"
+data-location="New York"
+data-salary="95000"
+data-title="Software Engineer">
+
+<div class="job-top">
+
+<div class="job-title-area">
+<div class="company-icon">T</div>
+<div>
+<h3>Software Engineer</h3>
+<p class="company-name">Technology & Digital Services</p>
+</div>
+</div>
+
+<span class="job-badge">Full-time</span>
+
+</div>
+
+<div class="job-details">
+<span>⌖ New York, NY</span>
+<span>▣ Technology</span>
+<span>◷ Full-time</span>
+</div>
+
+<p class="job-description">
+Contribute to software development, technical projects,
+system improvements and collaborative engineering initiatives.
+Review the employer's requirements before applying.
+</p>
+
+<div class="job-bottom">
+<div class="salary">
+$85,000 – $105,000
+<small>Illustrative annual salary range</small>
+</div>
+
+<a href="job-details.html?id=software-engineer" class="apply-btn">
+View Opportunity →
+</a>
+</div>
+
+</article>
+
+
+<!-- JOB 2 -->
+
+<article class="job-card"
+data-industry="Management"
+data-type="Full-time"
+data-location="New Jersey"
+data-salary="80000"
+data-title="Operations Manager">
+
+<div class="job-top">
+
+<div class="job-title-area">
+<div class="company-icon">O</div>
+<div>
+<h3>Operations Manager</h3>
+<p class="company-name">Business Operations</p>
+</div>
+</div>
+
+<span class="job-badge">Full-time</span>
+
+</div>
+
+<div class="job-details">
+<span>⌖ New Jersey</span>
+<span>▣ Management</span>
+<span>◷ Full-time</span>
+</div>
+
+<p class="job-description">
+Coordinate business operations, oversee teams,
+improve internal processes and support organizational performance.
+</p>
+
+<div class="job-bottom">
+<div class="salary">
+$70,000 – $90,000
+<small>Illustrative annual salary range</small>
+</div>
+
+<a href="job-details.html?id=operations-manager" class="apply-btn">
+View Opportunity →
+</a>
+</div>
+
+</article>
+
+
+<!-- JOB 3 -->
+
+<article class="job-card"
+data-industry="Finance"
+data-type="Full-time"
+data-location="New York"
+data-salary="90000"
+data-title="Financial Analyst">
+
+<div class="job-top">
+
+<div class="job-title-area">
+<div class="company-icon">F</div>
+<div>
+<h3>Financial Analyst</h3>
+<p class="company-name">Financial Services</p>
+</div>
+</div>
+
+<span class="job-badge">Full-time</span>
+
+</div>
+
+<div class="job-details">
+<span>⌖ New York, NY</span>
+<span>▣ Finance</span>
+<span>◷ Full-time</span>
+</div>
+
+<p class="job-description">
+Support financial planning, reporting, budgeting and
+business analysis across organizational departments.
+</p>
+
+<div class="job-bottom">
+<div class="salary">
+$75,000 – $105,000
+<small>Illustrative annual salary range</small>
+</div>
+
+<a href="job-details.html?id=financial-analyst" class="apply-btn">
+View Opportunity →
+</a>
+</div>
+
+</article>
+
+
+<!-- JOB 4 -->
+
+<article class="job-card"
+data-industry="Healthcare"
+data-type="Full-time"
+data-location="New Jersey"
+data-salary="78000"
+data-title="Healthcare Administrator">
+
+<div class="job-top">
+
+<div class="job-title-area">
+<div class="company-icon">H</div>
+<div>
+<h3>Healthcare Administrator</h3>
+<p class="company-name">Healthcare Services</p>
+</div>
+</div>
+
+<span class="job-badge">Full-time</span>
+
+</div>
+
+<div class="job-details">
+<span>⌖ New Jersey</span>
+<span>▣ Healthcare</span>
+<span>◷ Full-time</span>
+</div>
+
+<p class="job-description">
+Support healthcare administration, service coordination,
+staff organization and operational reporting.
+</p>
+
+<div class="job-bottom">
+<div class="salary">
+$65,000 – $90,000
+<small>Illustrative annual salary range</small>
+</div>
+
+<a href="job-details.html?id=healthcare-administrator" class="apply-btn">
+View Opportunity →
+</a>
+</div>
+
+</article>
+
+
+<!-- JOB 5 -->
+
+<article class="job-card"
+data-industry="Engineering"
+data-type="Contract"
+data-location="Remote"
+data-salary="100000"
+data-title="Project Engineer">
+
+<div class="job-top">
+
+<div class="job-title-area">
+<div class="company-icon">E</div>
+<div>
+<h3>Project Engineer</h3>
+<p class="company-name">Engineering & Infrastructure</p>
+</div>
+</div>
+
+<span class="job-badge">Contract</span>
+
+</div>
+
+<div class="job-details">
+<span>⌖ Remote / US</span>
+<span>▣ Engineering</span>
+<span>◷ Contract</span>
+</div>
+
+<p class="job-description">
+Assist with technical project delivery, planning,
+engineering coordination and quality management.
+</p>
+
+<div class="job-bottom">
+<div class="salary">
+$90,000 – $110,000
+<small>Illustrative annualized compensation</small>
+</div>
+
+<a href="job-details.html?id=project-engineer" class="apply-btn">
+View Opportunity →
+</a>
+</div>
+
+</article>
+
+
+<!-- JOB 6 -->
+
+<article class="job-card"
+data-industry="Marketing"
+data-type="Remote"
+data-location="Remote"
+data-salary="85000"
+data-title="Digital Marketing Manager">
+
+<div class="job-top">
+
+<div class="job-title-area">
+<div class="company-icon">M</div>
+<div>
+<h3>Digital Marketing Manager</h3>
+<p class="company-name">Marketing & Communications</p>
+</div>
+</div>
+
+<span class="job-badge">Remote</span>
+
+</div>
+
+<div class="job-details">
+<span>⌖ Remote / US</span>
+<span>▣ Marketing</span>
+<span>◷ Remote</span>
+</div>
+
+<p class="job-description">
+Lead digital marketing campaigns, analyze performance,
+manage content strategy and coordinate marketing initiatives.
+</p>
+
+<div class="job-bottom">
+<div class="salary">
+$70,000 – $100,000
+<small>Illustrative annual salary range</small>
+</div>
+
+<a href="job-details.html?id=digital-marketing-manager" class="apply-btn">
+View Opportunity →
+</a>
+</div>
+
+</article>
+
+</div>
+
+<div class="no-results" id="noResults">
+<h3>No matching opportunities found.</h3>
+<p>Try adjusting your search terms or filters.</p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- CAREER SUPPORT -->
+
+<section>
+<div class="container">
+
+<div class="career-banner">
+
+<div class="banner-content">
+
+<div class="eyebrow">Career Development</div>
+
+<h2>Prepare for Your Next Professional Chapter.</h2>
+
+<p>
+Strengthen your professional profile with career guidance,
+CV support and interview preparation services.
+</p>
+
+<a href="premium-placement.html" class="btn btn-gold">
+Explore Career Services →
+</a>
+
+</div>
+
+<div class="banner-image"></div>
+
+</div>
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<div class="footer-brand">CAREER<span>OVA</span></div>
+<p>
+Connecting ambitious professionals with meaningful
+career opportunities and employers with exceptional talent.
+</p>
+</div>
+
+<div class="footer-column">
+<h4>Explore</h4>
+<a href="index.html">Home</a>
+<a href="jobs.html">Find Jobs</a>
+<a href="about.html">About Us</a>
+</div>
+
+<div class="footer-column">
+<h4>Candidates</h4>
+<a href="register.html">Create Account</a>
+<a href="login.html">Sign In</a>
+<a href="dashboard.html">Dashboard</a>
+</div>
+
+<div class="footer-column">
+<h4>Employers</h4>
+<a href="employer-register.html">Partner With Us</a>
+<a href="contact.html">Contact</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<span>© 2026 CAREEROVA. All rights reserved.</span>
+<span>
+<a href="privacy.html">Privacy</a> |
+<a href="terms.html">Terms</a> |
+<a href="refunds.html">Refund Policy</a>
+</span>
+</div>
+
+<p class="disclaimer">
+Important: The listings currently displayed on this demonstration
+page are illustrative examples, not verified vacancies or confirmed
+employer partnerships. Compensation figures are examples only.
+Replace them with genuine employer-authorized listings and verified
+salary information before publishing the page to the public.
+CAREEROVA does not guarantee employment. Hiring decisions are
+made by employers. All services are subject to applicable laws
+and published terms.
+</p>
+
+</div>
+
+</footer>
+
+
+<script>
+
+// MOBILE MENU
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click',function(){
+  navLinks.classList.toggle('active');
+  menuToggle.textContent =
+    navLinks.classList.contains('active') ? '✕' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    navLinks.classList.remove('active');
+    menuToggle.textContent='☰';
+  });
+});
+
+
+// JOB SEARCH AND FILTERING
+
+const cards = Array.from(document.querySelectorAll('.job-card'));
+const keyword = document.getElementById('keyword');
+const locationInput = document.getElementById('location');
+const employment = document.getElementById('employment');
+const industryFilters = document.querySelectorAll('.industry-filter');
+const typeFilters = document.querySelectorAll('.type-filter');
+const minSalary = document.getElementById('minSalary');
+const maxSalary = document.getElementById('maxSalary');
+const sortJobs = document.getElementById('sortJobs');
+const resultsCount = document.getElementById('resultsCount');
+const noResults = document.getElementById('noResults');
+
+function applyFilters(){
+
+  const query = keyword.value.trim().toLowerCase();
+  const location = locationInput.value.trim().toLowerCase();
+
+  const selectedIndustries = Array.from(industryFilters)
+    .filter(input=>input.checked).map(input=>input.value);
+
+  const selectedTypes = Array.from(typeFilters)
+    .filter(input=>input.checked).map(input=>input.value);
+
+  const chosenEmployment = employment.value;
+
+  const min = Number(minSalary.value) || 0;
+  const max = Number(maxSalary.value) || Infinity;
+
+  let visible = [];
+
+  cards.forEach(card=>{
+
+    const title = card.dataset.title.toLowerCase();
+    const industry = card.dataset.industry;
+    const type = card.dataset.type;
+    const jobLocation = card.dataset.location.toLowerCase();
+    const salary = Number(card.dataset.salary);
+
+    const textMatch = !query ||
+      title.includes(query) ||
+      industry.toLowerCase().includes(query) ||
+      card.textContent.toLowerCase().includes(query);
+
+    const locationMatch = !location ||
+      jobLocation.includes(location) ||
+      (location.includes('remote') && jobLocation.includes('remote'));
+
+    const industryMatch = selectedIndustries.length===0 ||
+      selectedIndustries.includes(industry);
+
+    const typeMatch = selectedTypes.length===0 ||
+      selectedTypes.includes(type);
+
+    const employmentMatch = !chosenEmployment ||
+      type===chosenEmployment;
+
+    const salaryMatch = salary>=min && salary<=max;
+
+    const match = textMatch && locationMatch &&
+      industryMatch && typeMatch && employmentMatch && salaryMatch;
+
+    card.style.display = match ? 'block' : 'none';
+
+    if(match) visible.push(card);
+
+  });
+
+  if(sortJobs.value==='salary-high'){
+    visible.sort((a,b)=>Number(b.dataset.salary)-Number(a.dataset.salary));
+  }
+
+  if(sortJobs.value==='salary-low'){
+    visible.sort((a,b)=>Number(a.dataset.salary)-Number(b.dataset.salary));
+  }
+
+  visible.forEach(card=>{
+    document.getElementById('jobList').appendChild(card);
+  });
+
+  resultsCount.textContent =
+    visible.length + (visible.length===1
+    ? ' opportunity found'
+    : ' opportunities found');
+
+  noResults.style.display=visible.length===0?'block':'none';
+
+}
+
+document.getElementById('searchForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  applyFilters();
+  document.getElementById('job-results').scrollIntoView({behavior:'smooth'});
+});
+
+industryFilters.forEach(input=>input.addEventListener('change',applyFilters));
+typeFilters.forEach(input=>input.addEventListener('change',applyFilters));
+minSalary.addEventListener('input',applyFilters);
+maxSalary.addEventListener('input',applyFilters);
+employment.addEventListener('change',applyFilters);
+sortJobs.addEventListener('change',applyFilters);
+
+
+// CLEAR FILTERS
+
+document.getElementById('clearFilters').addEventListener('click',function(){
+
+  keyword.value='';
+  locationInput.value='';
+  employment.value='';
+  minSalary.value='';
+  maxSalary.value='';
+
+  industryFilters.forEach(input=>input.checked=false);
+  typeFilters.forEach(input=>input.checked=false);
+
+  sortJobs.value='default';
+
+  applyFilters();
+
+});
+
+
+// READ SEARCH PARAMETERS FROM HOMEPAGE LINKS
+
+const params = new URLSearchParams(window.location.search);
+
+if(params.has('keyword')){
+  keyword.value=params.get('keyword');
+}
+
+if(params.has('location')){
+  locationInput.value=params.get('location');
+}
+
+if(params.has('category')){
+
+  const categoryMap={
+    technology:'Technology',
+    healthcare:'Healthcare',
+    finance:'Finance',
+    management:'Management',
+    engineering:'Engineering',
+    marketing:'Marketing'
+  };
+
+  const category=categoryMap[params.get('category').toLowerCase()];
+
+  if(category){
+    industryFilters.forEach(input=>{
+      input.checked=input.value===category;
+    });
+  }
+
+}
+
+applyFilters();
+
+</script>
+
+</body>
+</html>
