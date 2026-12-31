@@ -2,629 +2,455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Privacy Policy | CAREEROVA</title>
-
-<meta name="description" content="Read the CAREEROVA Privacy Policy to understand how we collect, use, protect and manage personal information.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --navy:#101b30;
-  --navy-light:#1b2b46;
-  --gold:#c9a66b;
-  --gold-light:#e5d0a5;
-  --white:#ffffff;
-  --background:#f7f7f8;
-  --text:#253147;
-  --muted:#7b8492;
-  --border:#e8e9ed;
-}
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html {
-  scroll-behavior:smooth;
-}
-
-body {
-  font-family:'DM Sans',sans-serif;
-  color:var(--text);
-  background:white;
-}
-
-a {
-  text-decoration:none;
-  color:inherit;
-}
-
-button {
-  font-family:inherit;
-}
-
-.container {
-  width:min(1160px,90%);
-  margin:auto;
-}
-
-/* HEADER */
-
-header {
-  height:82px;
-  background:var(--navy);
-  display:flex;
-  align-items:center;
-  position:sticky;
-  top:0;
-  z-index:100;
-  border-bottom:1px solid rgba(255,255,255,.08);
-}
-
-.nav-inner {
-  width:min(1250px,92%);
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.logo {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.logo img {
-  width:43px;
-  height:43px;
-  object-fit:contain;
-}
-
-.logo span {
-  font-family:'Playfair Display',serif;
-  font-size:25px;
-  color:var(--gold-light);
-  font-weight:700;
-}
-
-nav {
-  display:flex;
-  align-items:center;
-  gap:24px;
-}
-
-nav a {
-  color:#dce1e9;
-  font-size:12px;
-  font-weight:600;
-  transition:.3s;
-}
-
-nav a:hover,
-nav a.active {
-  color:var(--gold-light);
-}
-
-.nav-buttons {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:12px 19px;
-  border-radius:5px;
-  font-size:11px;
-  font-weight:700;
-  transition:.3s;
-  border:1px solid transparent;
-  cursor:pointer;
-}
-
-.btn-gold {
-  background:var(--gold);
-  color:var(--navy);
-}
-
-.btn-gold:hover {
-  background:var(--gold-light);
-  transform:translateY(-2px);
-}
-
-.btn-outline {
-  border-color:rgba(255,255,255,.4);
-  color:white;
-}
-
-.btn-outline:hover {
-  border-color:var(--gold);
-  color:var(--gold-light);
-}
-
-.menu-toggle {
-  display:none;
-  background:none;
-  border:none;
-  color:white;
-  font-size:26px;
-  cursor:pointer;
-}
-
-/* HERO */
-
-.hero {
-  min-height:420px;
-  display:flex;
-  align-items:center;
-  background:
-    linear-gradient(90deg,rgba(10,21,40,.97),rgba(10,21,40,.8),rgba(10,21,40,.35)),
-    url('assets/privacy-hero.jpg') center/cover no-repeat;
-  color:white;
-}
-
-.hero-content {
-  max-width:720px;
-  padding:85px 0;
-}
-
-.eyebrow {
-  color:var(--gold-light);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:18px;
-}
-
-.hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(40px,6vw,60px);
-  line-height:1.15;
-  margin-bottom:20px;
-}
-
-.hero h1 span {
-  color:var(--gold-light);
-}
-
-.hero p {
-  color:#d6dce5;
-  font-size:13px;
-  line-height:2;
-  max-width:580px;
-}
-
-/* INTRO */
-
-.intro {
-  padding:65px 0;
-  background:white;
-  border-bottom:1px solid var(--border);
-}
-
-.intro-box {
-  max-width:850px;
-  margin:auto;
-  text-align:center;
-}
-
-.section-label {
-  color:#a27d42;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:13px;
-}
-
-.intro h2 {
-  font-family:'Playfair Display',serif;
-  font-size:32px;
-  color:var(--navy);
-  margin-bottom:16px;
-}
-
-.intro p {
-  font-size:12px;
-  line-height:2;
-  color:var(--muted);
-}
-
-.updated {
-  display:inline-block;
-  margin-top:20px;
-  padding:10px 16px;
-  background:#f5efe4;
-  border-radius:4px;
-  color:#85652f;
-  font-size:10px;
-  font-weight:700;
-}
-
-/* POLICY LAYOUT */
-
-.policy-section {
-  padding:80px 0;
-  background:#f7f7f8;
-}
-
-.policy-layout {
-  display:grid;
-  grid-template-columns:260px 1fr;
-  gap:35px;
-  align-items:start;
-}
-
-/* SIDEBAR */
-
-.policy-sidebar {
-  background:white;
-  border:1px solid var(--border);
-  padding:25px;
-  position:sticky;
-  top:105px;
-  border-radius:5px;
-}
-
-.policy-sidebar h3 {
-  font-family:'Playfair Display',serif;
-  font-size:19px;
-  color:var(--navy);
-  margin-bottom:17px;
-}
-
-.policy-sidebar a {
-  display:block;
-  padding:11px 0;
-  border-bottom:1px solid #f0f0f0;
-  color:#657083;
-  font-size:11px;
-  line-height:1.5;
-  transition:.2s;
-}
-
-.policy-sidebar a:hover {
-  color:#a27d42;
-  padding-left:5px;
-}
-
-/* POLICY CONTENT */
-
-.policy-content {
-  background:white;
-  border:1px solid var(--border);
-  padding:40px;
-  border-radius:5px;
-}
-
-.policy-block {
-  padding-bottom:30px;
-  margin-bottom:30px;
-  border-bottom:1px solid var(--border);
-  scroll-margin-top:110px;
-}
-
-.policy-block:last-child {
-  border-bottom:none;
-  margin-bottom:0;
-}
-
-.policy-number {
-  color:#a27d42;
-  font-size:10px;
-  letter-spacing:2px;
-  font-weight:800;
-  margin-bottom:10px;
-}
-
-.policy-block h2 {
-  font-family:'Playfair Display',serif;
-  font-size:25px;
-  color:var(--navy);
-  margin-bottom:15px;
-  line-height:1.3;
-}
-
-.policy-block h3 {
-  font-size:13px;
-  color:var(--navy);
-  margin:18px 0 8px;
-}
-
-.policy-block p {
-  color:#737d8d;
-  font-size:12px;
-  line-height:2;
-  margin-bottom:12px;
-}
-
-.policy-block ul {
-  padding-left:20px;
-  margin:12px 0 15px;
-}
-
-.policy-block li {
-  color:#737d8d;
-  font-size:12px;
-  line-height:1.9;
-  margin-bottom:7px;
-}
-
-.policy-block strong {
-  color:var(--navy);
-}
-
-.policy-highlight {
-  background:#f7f3eb;
-  border-left:3px solid var(--gold);
-  padding:17px 20px;
-  margin:18px 0;
-}
-
-.policy-highlight p {
-  margin:0;
-  color:#65583e;
-}
-
-/* PRIVACY IMAGE */
-
-.privacy-image {
-  padding:75px 0;
-  background:white;
-}
-
-.privacy-image-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:50px;
-  align-items:center;
-}
-
-.privacy-image-grid img {
-  width:100%;
-  height:350px;
-  object-fit:cover;
-  border-radius:5px;
-}
-
-.privacy-image-grid h2 {
-  font-family:'Playfair Display',serif;
-  color:var(--navy);
-  font-size:34px;
-  line-height:1.3;
-  margin-bottom:17px;
-}
-
-.privacy-image-grid p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:2;
-  margin-bottom:15px;
-}
-
-/* CONTACT CTA */
-
-.contact-cta {
-  padding:75px 0;
-  text-align:center;
-  background:var(--navy);
-  color:white;
-}
-
-.contact-cta h2 {
-  font-family:'Playfair Display',serif;
-  font-size:35px;
-  margin-bottom:15px;
-}
-
-.contact-cta p {
-  max-width:650px;
-  margin:auto;
-  color:#c8d0dc;
-  font-size:12px;
-  line-height:2;
-}
-
-.contact-cta .btn {
-  margin-top:25px;
-}
-
-/* FOOTER */
-
-footer {
-  background:#0b1425;
-  color:#c1c9d5;
-  padding:60px 0 25px;
-}
-
-.footer-grid {
-  display:grid;
-  grid-template-columns:1.5fr 1fr 1fr 1fr;
-  gap:35px;
-  padding-bottom:40px;
-}
-
-.footer-brand p {
-  font-size:11px;
-  line-height:1.9;
-  color:#929eaf;
-  max-width:280px;
-  margin-top:17px;
-}
-
-.footer-column h3 {
-  color:var(--gold-light);
-  font-size:11px;
-  letter-spacing:1px;
-  margin-bottom:18px;
-  text-transform:uppercase;
-}
-
-.footer-column a {
-  display:block;
-  font-size:11px;
-  color:#aeb8c7;
-  margin-bottom:13px;
-}
-
-.footer-column a:hover {
-  color:var(--gold-light);
-}
-
-.footer-bottom {
-  border-top:1px solid rgba(255,255,255,.1);
-  padding-top:22px;
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  font-size:10px;
-  color:#8995a6;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:950px) {
-  nav {
-    display:none;
-    position:absolute;
-    top:82px;
-    left:0;
-    width:100%;
-    background:var(--navy);
-    padding:25px 5%;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:20px;
-  }
-
-  nav.open {
-    display:flex;
-  }
-
-  .menu-toggle {
-    display:block;
-  }
-
-  .policy-layout {
-    grid-template-columns:220px 1fr;
-    gap:20px;
-  }
-
-  .policy-content {
-    padding:28px;
-  }
-
-  .footer-grid {
-    grid-template-columns:1fr 1fr;
-  }
-}
-
-@media(max-width:700px) {
-  .hero {
-    min-height:370px;
-  }
-
-  .hero-content {
-    padding:65px 0;
-  }
-
-  .policy-section {
-    padding:50px 0;
-  }
-
-  .policy-layout {
-    grid-template-columns:1fr;
-  }
-
-  .policy-sidebar {
-    position:static;
-  }
-
-  .policy-content {
-    padding:24px 18px;
-  }
-
-  .policy-block h2 {
-    font-size:22px;
-  }
-
-  .privacy-image {
-    padding:55px 0;
-  }
-
-  .privacy-image-grid {
-    grid-template-columns:1fr;
-    gap:25px;
-  }
-
-  .privacy-image-grid img {
-    height:280px;
-  }
-
-  .contact-cta {
-    padding:60px 0;
-  }
-}
-
-@media(max-width:430px) {
-  .logo span {
-    font-size:21px;
-  }
-
-  .nav-buttons .btn-outline {
-    display:none;
-  }
-
-  .hero h1 {
-    font-size:38px;
-  }
-
-  .footer-grid {
-    grid-template-columns:1fr;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read CAREEROVA's Terms and Conditions covering website access, job listings, applicant accounts, employer services and career support.">
+  <title>Terms & Conditions | CAREEROVA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #081426;
+      --navy-light: #10243e;
+      --gold: #d8b777;
+      --gold-light: #f0d9a9;
+      --white: #ffffff;
+      --cream: #f7f5f0;
+      --text: #344054;
+      --muted: #738096;
+      --border: #e8e5de;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(216,183,119,.2);
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo img {
+      width: 165px;
+      max-height: 55px;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+    }
+
+    nav a {
+      color: #e8edf5;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--gold);
+    }
+
+    .nav-button {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 11px 20px;
+      border-radius: 5px;
+    }
+
+    .nav-button:hover {
+      background: var(--gold-light);
+      color: var(--navy);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      color: white;
+      border: 1px solid rgba(255,255,255,.3);
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(5,15,30,.96), rgba(5,15,30,.65)),
+        url('assets/terms-hero.jpg') center/cover no-repeat;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding: 85px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 65px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #d4dce8;
+      font-size: 16px;
+      max-width: 610px;
+    }
+
+    .gold-line {
+      width: 65px;
+      height: 3px;
+      background: var(--gold);
+      margin-top: 25px;
+    }
+
+    /* CONTENT */
+
+    .legal-section {
+      padding: 85px 0;
+    }
+
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 28px 22px;
+      border-radius: 8px;
+      position: sticky;
+      top: 110px;
+    }
+
+    .sidebar h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0eee9;
+      transition: .2s;
+    }
+
+    .sidebar a:hover {
+      color: #a17b38;
+      padding-left: 5px;
+    }
+
+    .legal-content {
+      background: white;
+      padding: 45px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .updated {
+      display: inline-block;
+      background: #f5f0e5;
+      color: #8a6b34;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .legal-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      color: var(--navy);
+      margin: 35px 0 12px;
+      scroll-margin-top: 110px;
+    }
+
+    .legal-content h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .legal-content p {
+      font-size: 14px;
+      color: #596579;
+      margin-bottom: 15px;
+    }
+
+    .legal-content ul {
+      padding-left: 22px;
+      margin: 12px 0 18px;
+    }
+
+    .legal-content li {
+      color: #596579;
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
+
+    .notice {
+      background: #f8f4eb;
+      border-left: 4px solid var(--gold);
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 4px;
+    }
+
+    .notice strong {
+      color: var(--navy);
+    }
+
+    .contact-link {
+      color: #987333;
+      font-weight: 700;
+    }
+
+    /* IMAGE BANNER */
+
+    .image-banner {
+      min-height: 300px;
+      background:
+        linear-gradient(rgba(7,20,38,.68), rgba(7,20,38,.8)),
+        url('assets/terms-office.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .image-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 43px);
+      margin-bottom: 12px;
+    }
+
+    .image-banner p {
+      color: #e0e5ed;
+      max-width: 650px;
+      margin: auto;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #06101e;
+      color: #aeb9c8;
+      padding: 65px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 45px;
+    }
+
+    .footer-brand {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    footer h4 {
+      color: white;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    footer p {
+      font-size: 13px;
+      max-width: 290px;
+      color: #9aa7b9;
+    }
+
+    footer a {
+      display: block;
+      color: #aeb9c8;
+      font-size: 13px;
+      margin-bottom: 10px;
+      transition: .2s;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        border-top: 1px solid rgba(216,183,119,.2);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .legal-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .legal-content {
+        padding: 25px 20px;
+      }
+
+      .legal-section {
+        padding: 55px 0;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 340px;
+      }
+
+      .navbar {
+        min-height: 72px;
+      }
+
+      nav {
+        top: 72px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
-  <div class="nav-inner">
+  <div class="container navbar">
 
     <a href="index.html" class="logo">
-      <img src="assets/careerova-logo.png" alt="CAREEROVA logo">
-      <span>CAREEROVA</span>
+      <img src="assets/careerova-logo.png"
+           alt="CAREEROVA"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <span class="logo-fallback" style="display:none;">CAREEROVA</span>
     </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
 
     <nav id="mainNav">
       <a href="index.html">Home</a>
       <a href="jobs.html">Find Jobs</a>
       <a href="career-services.html">Career Services</a>
       <a href="employers.html">For Employers</a>
-      <a href="about.html">About Us</a>
+      <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="register.html" class="nav-button">Get Started</a>
     </nav>
-
-    <div class="nav-buttons">
-      <a href="login.html" class="btn btn-outline">Sign In</a>
-      <a href="register.html" class="btn btn-gold">Get Started</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    </div>
 
   </div>
 </header>
@@ -634,717 +460,483 @@ footer {
 <section class="hero">
   <div class="container">
     <div class="hero-content">
-
-      <div class="eyebrow">Your Privacy Matters</div>
-
-      <h1>
-        Your Information.<br>
-        <span>Your Privacy.</span>
-      </h1>
-
+      <div class="eyebrow">Legal information</div>
+      <h1>Terms & Conditions</h1>
       <p>
-        We believe that trust begins with transparency.
-        Learn how CAREEROVA collects, uses, protects and
-        manages personal information when you use our platform.
+        These terms explain the conditions that apply when you access
+        or use CAREEROVA, our career resources and our recruitment-related services.
       </p>
-
+      <div class="gold-line"></div>
     </div>
   </div>
 </section>
 
-<!-- INTRO -->
+<!-- TERMS CONTENT -->
 
-<section class="intro">
-  <div class="container">
-    <div class="intro-box">
+<section class="legal-section">
+  <div class="container legal-layout">
 
-      <div class="section-label">Privacy & Data Protection</div>
+    <aside class="sidebar">
+      <h3>On This Page</h3>
+      <a href="#introduction">1. Introduction</a>
+      <a href="#eligibility">2. Eligibility</a>
+      <a href="#accounts">3. User Accounts</a>
+      <a href="#services">4. Our Services</a>
+      <a href="#job-listings">5. Job Listings</a>
+      <a href="#applicants">6. Applicant Responsibilities</a>
+      <a href="#employers">7. Employer Responsibilities</a>
+      <a href="#fees">8. Fees and Payments</a>
+      <a href="#no-guarantee">9. No Employment Guarantee</a>
+      <a href="#background">10. Background Checks</a>
+      <a href="#intellectual">11. Intellectual Property</a>
+      <a href="#privacy">12. Privacy</a>
+      <a href="#prohibited">13. Prohibited Conduct</a>
+      <a href="#disclaimers">14. Disclaimers</a>
+      <a href="#liability">15. Limitation of Liability</a>
+      <a href="#termination">16. Account Termination</a>
+      <a href="#law">17. Governing Law</a>
+      <a href="#changes">18. Changes to Terms</a>
+      <a href="#contact">19. Contact Us</a>
+    </aside>
 
-      <h2>Our Commitment to Your Privacy.</h2>
-
-      <p>
-        This Privacy Policy explains how CAREEROVA handles personal
-        information relating to job seekers, employers, website visitors
-        and other individuals who interact with our services.
-        It also explains the choices and rights that may be available
-        to you under applicable privacy laws.
-      </p>
+    <main class="legal-content">
 
       <div class="updated">
-        Effective Date: December 31, 2026 | Last Updated: December 31, 2026
+        Last Updated: December 31, 2026
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- POLICY -->
-
-<section class="policy-section">
-  <div class="container">
-
-    <div class="policy-layout">
-
-      <!-- SIDEBAR -->
-
-      <aside class="policy-sidebar">
-        <h3>Policy Contents</h3>
-
-        <a href="#introduction">1. Introduction</a>
-        <a href="#information">2. Information We Collect</a>
-        <a href="#collection">3. How We Collect Information</a>
-        <a href="#use">4. How We Use Information</a>
-        <a href="#sharing">5. Information Sharing</a>
-        <a href="#employers">6. Employer & Candidate Data</a>
-        <a href="#background">7. Background Checks</a>
-        <a href="#security">8. Data Security</a>
-        <a href="#retention">9. Data Retention</a>
-        <a href="#cookies">10. Cookies & Tracking</a>
-        <a href="#rights">11. Your Privacy Rights</a>
-        <a href="#children">12. Children's Privacy</a>
-        <a href="#transfers">13. International Transfers</a>
-        <a href="#thirdparty">14. Third-Party Services</a>
-        <a href="#changes">15. Policy Updates</a>
-        <a href="#contact">16. Contact Us</a>
-      </aside>
-
-      <!-- POLICY CONTENT -->
-
-      <main class="policy-content">
-
-        <section class="policy-block" id="introduction">
-          <div class="policy-number">SECTION 01</div>
-          <h2>Introduction</h2>
-
-          <p>
-            CAREEROVA ("CAREEROVA," "we," "our" or "us") operates
-            a career and recruitment platform intended to connect
-            job seekers with employers and provide tools for managing
-            professional profiles, vacancies and recruitment activities.
-          </p>
-
-          <p>
-            This Privacy Policy applies to information collected through
-            our website, user accounts, forms, communications and other
-            services that link to this policy.
-          </p>
-
-          <p>
-            By using our services, you acknowledge that you have had
-            an opportunity to review this policy. Where applicable law
-            requires consent, we will request it separately.
-          </p>
-
-          <div class="policy-highlight">
-            <p>
-              Please read this policy carefully. It is important to
-              understand what information you provide and how it may
-              be used in connection with recruitment services.
-            </p>
-          </div>
-        </section>
-
-        <section class="policy-block" id="information">
-          <div class="policy-number">SECTION 02</div>
-          <h2>Information We Collect</h2>
-
-          <p>
-            Depending on how you use CAREEROVA, we may collect
-            different categories of personal information.
-          </p>
-
-          <h3>A. Personal and Contact Information</h3>
-
-          <ul>
-            <li>First and last name.</li>
-            <li>Email address.</li>
-            <li>Telephone number.</li>
-            <li>City, state, country and other location information.</li>
-            <li>Account identifiers and communication preferences.</li>
-          </ul>
-
-          <h3>B. Professional Information</h3>
-
-          <ul>
-            <li>Employment history and professional experience.</li>
-            <li>Education, qualifications and certifications.</li>
-            <li>Professional skills and career interests.</li>
-            <li>Résumé, CV and application materials.</li>
-            <li>LinkedIn or other professional profile links you choose to provide.</li>
-            <li>Preferred work arrangements and career goals.</li>
-          </ul>
-
-          <h3>C. Employer Information</h3>
-
-          <ul>
-            <li>Company name and business contact details.</li>
-            <li>Employer account information.</li>
-            <li>Job vacancy descriptions and recruitment requirements.</li>
-            <li>Information about authorized employer representatives.</li>
-          </ul>
-
-          <h3>D. Technical Information</h3>
-
-          <ul>
-            <li>IP address and general device information.</li>
-            <li>Browser type and operating system.</li>
-            <li>Website pages visited and interaction information.</li>
-            <li>Security logs and account activity.</li>
-          </ul>
-
-          <p>
-            We aim to collect information that is reasonably necessary
-            for the services being provided.
-          </p>
-        </section>
-
-        <section class="policy-block" id="collection">
-          <div class="policy-number">SECTION 03</div>
-          <h2>How We Collect Information</h2>
-
-          <p>We may collect information through several methods:</p>
-
-          <ul>
-            <li>When you create a CAREEROVA account.</li>
-            <li>When you complete your professional profile.</li>
-            <li>When you submit a job application.</li>
-            <li>When an employer creates a company account or vacancy.</li>
-            <li>When you contact customer support.</li>
-            <li>When you interact with our website and services.</li>
-            <li>When authorized service providers supply information necessary to perform a requested service.</li>
-          </ul>
-
-          <p>
-            If you provide information about another individual,
-            you should have a lawful basis and any necessary authority
-            to provide that information.
-          </p>
-        </section>
-
-        <section class="policy-block" id="use">
-          <div class="policy-number">SECTION 04</div>
-          <h2>How We Use Your Information</h2>
-
-          <p>
-            CAREEROVA may use personal information for legitimate
-            business purposes and other purposes permitted by applicable law.
-          </p>
-
-          <ul>
-            <li>Creating and managing user accounts.</li>
-            <li>Providing access to platform features.</li>
-            <li>Helping candidates organize professional profiles.</li>
-            <li>Facilitating job applications and recruitment communications.</li>
-            <li>Helping employers manage vacancies and applications.</li>
-            <li>Responding to enquiries and support requests.</li>
-            <li>Maintaining website functionality and account security.</li>
-            <li>Detecting fraud, abuse and unauthorized activity.</li>
-            <li>Improving our website and user experience.</li>
-            <li>Meeting legal and regulatory obligations.</li>
-            <li>Sending service-related notifications.</li>
-            <li>Sending marketing communications where legally permitted and subject to applicable choices.</li>
-          </ul>
-
-          <h3>Marketing Communications</h3>
-
-          <p>
-            If we send promotional emails, you can opt out using
-            the unsubscribe instructions in the message or by
-            contacting us. You may continue to receive essential
-            account and service communications.
-          </p>
-        </section>
-
-        <section class="policy-block" id="sharing">
-          <div class="policy-number">SECTION 05</div>
-          <h2>When We Share Information</h2>
-
-          <p>
-            We do not treat personal information as a public resource.
-            We may disclose information in limited circumstances
-            consistent with this policy and applicable law.
-          </p>
-
-          <h3>Employers and Recruitment Participants</h3>
-
-          <p>
-            When you apply for a vacancy or choose to share your
-            profile with an employer, relevant application information
-            may be made available to that employer.
-          </p>
-
-          <h3>Service Providers</h3>
-
-          <p>
-            We may use carefully selected providers for services such as
-            hosting, database management, email delivery, security,
-            analytics and customer support. These providers may process
-            information on our behalf under appropriate contractual
-            and security arrangements.
-          </p>
-
-          <h3>Legal and Safety Requirements</h3>
-
-          <p>
-            We may disclose information when reasonably necessary to
-            comply with applicable law, respond to valid legal process,
-            protect rights and safety, investigate suspected fraud
-            or enforce our agreements.
-          </p>
-
-          <h3>Business Transfers</h3>
-
-          <p>
-            If CAREEROVA is involved in a merger, acquisition,
-            restructuring or sale of assets, information may be
-            transferred as part of that transaction, subject to
-            applicable legal requirements and appropriate safeguards.
-          </p>
-
-          <div class="policy-highlight">
-            <p>
-              We do not sell personal information for money.
-              If a particular law defines other activities as
-              "selling" or "sharing," applicable notices and
-              opt-out rights will be provided where required.
-            </p>
-          </div>
-        </section>
-
-        <section class="policy-block" id="employers">
-          <div class="policy-number">SECTION 06</div>
-          <h2>Employer and Candidate Information</h2>
-
-          <p>
-            CAREEROVA supports interactions between job seekers
-            and employers. The information shared during these
-            interactions depends on the features you use and
-            the choices you make.
-          </p>
-
-          <h3>For Job Seekers</h3>
-
-          <ul>
-            <li>Your application information may be shared with the employer to whom you apply.</li>
-            <li>Your résumé may contain personal information that employers can review as part of recruitment.</li>
-            <li>You should review the information in your profile before submitting an application.</li>
-            <li>Do not upload information that is unnecessary for your application.</li>
-          </ul>
-
-          <h3>For Employers</h3>
-
-          <ul>
-            <li>Employer account details may be used to operate recruitment features.</li>
-            <li>Candidate information should only be accessed by authorized personnel for legitimate recruitment purposes.</li>
-            <li>Employers are responsible for their own privacy, employment and data protection obligations when processing candidate information.</li>
-          </ul>
-
-          <p>
-            Once information has been provided directly to an employer,
-            that employer may process it under its own privacy policy
-            and legal responsibilities.
-          </p>
-        </section>
-
-        <section class="policy-block" id="background">
-          <div class="policy-number">SECTION 07</div>
-          <h2>Background Checks and Verification</h2>
-
-          <p>
-            Some recruitment processes may involve identity verification
-            or background screening. These services are separate from
-            ordinary account registration and require appropriate
-            procedures and legal authorization.
-          </p>
-
-          <p>
-            Where a background check is offered or arranged, CAREEROVA
-            or the relevant employer or screening provider will provide
-            required disclosures and obtain legally required
-            authorizations before the check is conducted.
-          </p>
-
-          <p>
-            In the United States, background reports obtained through
-            consumer reporting agencies may be subject to the Fair
-            Credit Reporting Act (FCRA) and applicable state laws.
-          </p>
-
-          <p>
-            We will not treat ordinary profile verification as consent
-            to conduct a background check.
-          </p>
-
-          <p>
-            Information received from screening providers will be
-            handled according to applicable legal requirements,
-            contractual arrangements and retention policies.
-          </p>
-        </section>
-
-        <section class="policy-block" id="security">
-          <div class="policy-number">SECTION 08</div>
-          <h2>How We Protect Your Information</h2>
-
-          <p>
-            We aim to use reasonable administrative, technical and
-            organizational safeguards designed to protect information
-            against unauthorized access, disclosure, alteration or loss.
-          </p>
-
-          <p>Depending on the systems implemented, safeguards may include:</p>
-
-          <ul>
-            <li>Encrypted connections using HTTPS.</li>
-            <li>Access controls and account authentication.</li>
-            <li>Restricted access to applicant documents.</li>
-            <li>Secure hosting and database configurations.</li>
-            <li>Monitoring for suspicious account activity.</li>
-            <li>Backups and recovery procedures.</li>
-            <li>Appropriate staff and service-provider access restrictions.</li>
-          </ul>
-
-          <div class="policy-highlight">
-            <p>
-              No website, storage system or internet transmission
-              can be guaranteed to be completely secure. Users
-              should protect their passwords and notify us of
-              suspected unauthorized account activity.
-            </p>
-          </div>
-        </section>
-
-        <section class="policy-block" id="retention">
-          <div class="policy-number">SECTION 09</div>
-          <h2>How Long We Keep Information</h2>
-
-          <p>
-            We retain personal information only for as long as
-            reasonably necessary for the purposes described in
-            this policy, unless a longer period is required or
-            permitted by law.
-          </p>
-
-          <p>Retention decisions may consider:</p>
-
-          <ul>
-            <li>Whether your account remains active.</li>
-            <li>Whether information is needed to provide requested services.</li>
-            <li>Whether a legal obligation requires retention.</li>
-            <li>Whether records are needed to resolve disputes.</li>
-            <li>Whether security or fraud-prevention requirements apply.</li>
-          </ul>
-
-          <p>
-            When information is no longer needed, we will take
-            reasonable steps to delete it, anonymize it or securely
-            dispose of it in accordance with applicable requirements.
-          </p>
-
-          <p>
-            Backup copies may remain for a limited period under
-            our normal backup and deletion procedures.
-          </p>
-        </section>
-
-        <section class="policy-block" id="cookies">
-          <div class="policy-number">SECTION 10</div>
-          <h2>Cookies and Tracking Technologies</h2>
-
-          <p>
-            Our website may use cookies and similar technologies
-            to support website functionality, maintain sessions,
-            improve performance and understand how visitors use
-            our services.
-          </p>
-
-          <h3>Essential Cookies</h3>
-
-          <p>
-            These may be necessary for account login, security
-            and core website functions.
-          </p>
-
-          <h3>Analytics Cookies</h3>
-
-          <p>
-            Where implemented, analytics technologies may help
-            us understand website traffic and improve the user
-            experience.
-          </p>
-
-          <h3>Your Choices</h3>
-
-          <p>
-            You may be able to manage cookies through your browser
-            settings. Where applicable law requires consent for
-            non-essential cookies, we will request consent before
-            using those technologies.
-          </p>
-
-          <p>
-            Blocking essential cookies may affect certain
-            website features.
-          </p>
-        </section>
-
-        <section class="policy-block" id="rights">
-          <div class="policy-number">SECTION 11</div>
-          <h2>Your Privacy Rights</h2>
-
-          <p>
-            Depending on where you live and which laws apply,
-            you may have rights relating to your personal information.
-          </p>
-
-          <p>These rights may include:</p>
-
-          <ul>
-            <li>Requesting access to personal information we hold about you.</li>
-            <li>Requesting correction of inaccurate information.</li>
-            <li>Requesting deletion of certain personal information.</li>
-            <li>Requesting a copy of information in a portable format where applicable.</li>
-            <li>Objecting to or restricting certain processing.</li>
-            <li>Withdrawing consent where processing is based on consent.</li>
-            <li>Opting out of certain targeted advertising or data-sharing activities where applicable.</li>
-            <li>Appealing certain privacy request decisions where required by law.</li>
-          </ul>
-
-          <p>
-            Rights may be subject to exceptions, verification requirements
-            and legal limitations. We may need to verify your identity
-            before responding to certain requests.
-          </p>
-
-          <h3>Submitting a Privacy Request</h3>
-
-          <p>
-            To submit a privacy request, contact us using the details
-            provided in Section 16. Please identify the account or
-            information involved and describe your request.
-          </p>
-
-          <p>
-            We will respond within the timeframes required by
-            applicable law.
-          </p>
-
-          <h3>New Jersey and Other U.S. State Privacy Laws</h3>
-
-          <p>
-            Residents of certain U.S. states, including New Jersey,
-            may have additional rights under applicable state privacy
-            laws. The rights available depend on the law's scope,
-            applicable exceptions and the circumstances of processing.
-          </p>
-        </section>
-
-        <section class="policy-block" id="children">
-          <div class="policy-number">SECTION 12</div>
-          <h2>Children's Privacy</h2>
-
-          <p>
-            CAREEROVA is designed for individuals who are legally
-            able to use the relevant employment and recruitment
-            services under applicable law.
-          </p>
-
-          <p>
-            Our services are not directed to children under 13,
-            and we do not knowingly collect personal information
-            from children under 13 without legally required
-            parental consent.
-          </p>
-
-          <p>
-            If you believe a child has provided personal information
-            inappropriately, contact us so that we can review
-            the situation.
-          </p>
-        </section>
-
-        <section class="policy-block" id="transfers">
-          <div class="policy-number">SECTION 13</div>
-          <h2>International Data Transfers</h2>
-
-          <p>
-            CAREEROVA and its service providers may process or store
-            information in countries other than the country where
-            you live.
-          </p>
-
-          <p>
-            Where information is transferred internationally,
-            we will use appropriate safeguards where required
-            by applicable law.
-          </p>
-
-          <p>
-            These safeguards may include contractual protections,
-            adequacy decisions or other legally recognized
-            transfer mechanisms.
-          </p>
-        </section>
-
-        <section class="policy-block" id="thirdparty">
-          <div class="policy-number">SECTION 14</div>
-          <h2>Third-Party Websites and Services</h2>
-
-          <p>
-            Our website may contain links to employer websites,
-            recruitment services, social media platforms and
-            other third-party websites.
-          </p>
-
-          <p>
-            These third parties operate independently and may
-            have their own privacy policies and data practices.
-          </p>
-
-          <p>
-            CAREEROVA is not responsible for the privacy or
-            security practices of third-party websites that
-            we do not operate.
-          </p>
-
-          <p>
-            We encourage you to review the privacy policies
-            of external websites before providing information.
-          </p>
-        </section>
-
-        <section class="policy-block" id="changes">
-          <div class="policy-number">SECTION 15</div>
-          <h2>Changes to This Privacy Policy</h2>
-
-          <p>
-            We may update this Privacy Policy from time to time
-            to reflect changes in our services, business practices,
-            technology or applicable legal requirements.
-          </p>
-
-          <p>
-            When we make changes, we will update the effective
-            date displayed at the beginning of this policy.
-          </p>
-
-          <p>
-            Where legally required, we will provide additional
-            notice or request consent before implementing
-            certain changes.
-          </p>
-
-          <p>
-            We encourage you to review this page periodically.
-          </p>
-        </section>
-
-        <section class="policy-block" id="contact">
-          <div class="policy-number">SECTION 16</div>
-          <h2>Contact Us About Privacy</h2>
-
-          <p>
-            If you have questions about this Privacy Policy,
-            wish to exercise a privacy right or want to raise
-            a concern about how your information is handled,
-            please contact CAREEROVA.
-          </p>
-
-          <h3>Privacy Contact Information</h3>
-
-          <p>
-            <strong>Company:</strong> CAREEROVA
-          </p>
-
-          <p>
-            <strong>Email:</strong>
-            <a href="mailto:privacy@yourdomain.com" style="color:#a27d42">
-              privacy@yourdomain.com
-            </a>
-          </p>
-
-          <p>
-            <strong>General Support:</strong>
-            <a href="contact.html" style="color:#a27d42">
-              Contact CAREEROVA
-            </a>
-          </p>
-
-          <p>
-            <strong>Business Address:</strong>
-            Add your verified legal business mailing address here.
-          </p>
-
-          <div class="policy-highlight">
-            <p>
-              Please do not send passwords, full payment card
-              information or identity documents by ordinary email.
-            </p>
-          </div>
-        </section>
-
-      </main>
-
-    </div>
-  </div>
-</section>
-
-<!-- PRIVACY IMAGE -->
-
-<section class="privacy-image">
-  <div class="container">
-
-    <div class="privacy-image-grid">
-
-      <img src="assets/privacy-office.jpg" alt="Secure professional workplace and technology">
-
-      <div>
-        <div class="section-label">Trust Through Transparency</div>
-
-        <h2>Your Career Journey Deserves Respect.</h2>
-
-        <p>
-          Your professional information is important. CAREEROVA
-          aims to handle candidate and employer information
-          responsibly and provide clear information about
-          how our platform works.
-        </p>
-
-        <p>
-          We encourage every user to review their profile,
-          understand their sharing choices and contact us
-          whenever they have a privacy question.
-        </p>
-
-        <a href="contact.html" class="btn btn-gold">
-          CONTACT OUR TEAM
-        </a>
+      <p>
+        Please read these Terms and Conditions carefully before using
+        the CAREEROVA website or services. By accessing our website,
+        creating an account or using a service, you acknowledge that
+        you have read and understood these terms.
+      </p>
+
+      <div class="notice">
+        <strong>Important:</strong>
+        CAREEROVA provides career-related resources and recruitment
+        services. We do not promise that any applicant will receive
+        an interview, employment offer, particular salary or job placement.
       </div>
 
-    </div>
+      <h2 id="introduction">1. Introduction</h2>
 
+      <p>
+        These Terms and Conditions ("Terms") govern your access to and
+        use of the CAREEROVA website, online platform, applicant tools,
+        employer services and related offerings ("Services").
+      </p>
+
+      <p>
+        References to "CAREEROVA", "we", "our" or "us" mean the
+        operator of the CAREEROVA platform. References to "you" or
+        "user" mean any person or organization accessing or using
+        the Services.
+      </p>
+
+      <p>
+        If you do not agree with these Terms, you should not use the
+        Services.
+      </p>
+
+      <h2 id="eligibility">2. Eligibility</h2>
+
+      <p>
+        You must be legally capable of entering into a binding agreement
+        to use our Services.
+      </p>
+
+      <ul>
+        <li>You must provide accurate and truthful information.</li>
+        <li>You must comply with applicable laws and regulations.</li>
+        <li>You must not use the platform for fraudulent or unlawful purposes.</li>
+        <li>You must meet any applicable age requirements for the service.</li>
+      </ul>
+
+      <p>
+        If you are using CAREEROVA on behalf of a company or employer,
+        you confirm that you have authority to represent that organization.
+      </p>
+
+      <h2 id="accounts">3. User Accounts</h2>
+
+      <p>
+        Certain features may require you to register for an account.
+        You are responsible for maintaining the confidentiality of
+        your login credentials and for activities conducted through
+        your account.
+      </p>
+
+      <ul>
+        <li>Provide current and accurate registration details.</li>
+        <li>Keep your password secure.</li>
+        <li>Do not share your account with unauthorized individuals.</li>
+        <li>Notify us if you suspect unauthorized account access.</li>
+        <li>Keep your profile and contact information up to date.</li>
+      </ul>
+
+      <p>
+        We may restrict or suspend accounts where we reasonably believe
+        there has been fraud, abuse, a security incident or a violation
+        of these Terms.
+      </p>
+
+      <h2 id="services">4. Our Services</h2>
+
+      <p>
+        CAREEROVA may provide services including:
+      </p>
+
+      <ul>
+        <li>Access to job listings and career opportunities.</li>
+        <li>Applicant registration and professional profiles.</li>
+        <li>Résumé and career-development resources.</li>
+        <li>Employer recruitment and applicant-management tools.</li>
+        <li>Interview preparation and career-support services.</li>
+        <li>Optional professional support packages.</li>
+      </ul>
+
+      <p>
+        Available features may change over time. Some services may
+        be subject to separate agreements, eligibility requirements
+        or additional terms.
+      </p>
+
+      <h2 id="job-listings">5. Job Listings and Opportunities</h2>
+
+      <p>
+        Job descriptions, salary ranges, locations, qualifications
+        and other vacancy details may be supplied by employers or
+        other third parties.
+      </p>
+
+      <p>
+        We aim to present useful and accurate information but cannot
+        guarantee that every listing is current, complete or available.
+      </p>
+
+      <ul>
+        <li>Employers control their hiring requirements and decisions.</li>
+        <li>Job availability may change without notice.</li>
+        <li>Salary information may be estimated or supplied by employers.</li>
+        <li>Applicants should verify important details directly with employers.</li>
+      </ul>
+
+      <p>
+        Any sample listings or demonstration vacancies on the website
+        are illustrative only and must not be treated as confirmed
+        employment opportunities.
+      </p>
+
+      <h2 id="applicants">6. Applicant Responsibilities</h2>
+
+      <p>
+        Applicants agree to provide truthful, complete and accurate
+        information when registering, completing profiles and
+        submitting applications.
+      </p>
+
+      <p>You must not:</p>
+
+      <ul>
+        <li>Submit false qualifications, employment history or references.</li>
+        <li>Use another person's identity or credentials.</li>
+        <li>Submit forged or misleading documents.</li>
+        <li>Harass employers, recruiters or other users.</li>
+        <li>Misrepresent your eligibility to work in a particular location.</li>
+      </ul>
+
+      <p>
+        You are responsible for reviewing applications and documents
+        before submitting them to employers.
+      </p>
+
+      <h2 id="employers">7. Employer Responsibilities</h2>
+
+      <p>
+        Employers using CAREEROVA agree to provide accurate business,
+        vacancy and recruitment information.
+      </p>
+
+      <ul>
+        <li>Maintain lawful and fair recruitment practices.</li>
+        <li>Provide accurate job descriptions and compensation information.</li>
+        <li>Protect applicant information obtained through the platform.</li>
+        <li>Use applicant data only for legitimate and disclosed purposes.</li>
+        <li>Comply with applicable employment and anti-discrimination laws.</li>
+        <li>Do not advertise fraudulent, misleading or unlawful vacancies.</li>
+      </ul>
+
+      <p>
+        Employers remain responsible for their hiring decisions,
+        employment contracts and workplace obligations.
+      </p>
+
+      <h2 id="fees">8. Fees and Payments</h2>
+
+      <p>
+        Certain optional services may carry fees. Any applicable
+        charges, payment terms, deliverables and refund conditions
+        should be clearly disclosed before you agree to purchase.
+      </p>
+
+      <p>
+        Proposed CAREEROVA pricing may include registration,
+        screening-related services or premium career support.
+        Pricing is not a payment obligation unless a service is
+        formally offered, the applicable terms are disclosed and
+        you expressly agree to purchase it.
+      </p>
+
+      <div class="notice">
+        <strong>No hidden charges:</strong>
+        CAREEROVA should not charge a user without clearly explaining
+        the service, total price, payment timing and applicable
+        cancellation or refund conditions.
+      </div>
+
+      <p>
+        Payments, where offered, may be processed by third-party
+        payment providers under their own terms and privacy policies.
+        CAREEROVA does not store complete payment card details unless
+        a specific compliant payment arrangement is disclosed.
+      </p>
+
+      <p>
+        Review our <a class="contact-link" href="fees.html">Fees & Pricing</a>
+        and <a class="contact-link" href="refunds.html">Refund Policy</a>
+        pages for additional information.
+      </p>
+
+      <h2 id="no-guarantee">9. No Employment or Salary Guarantee</h2>
+
+      <p>
+        CAREEROVA does not guarantee that an applicant will:
+      </p>
+
+      <ul>
+        <li>Receive an interview.</li>
+        <li>Be selected by an employer.</li>
+        <li>Receive an employment offer.</li>
+        <li>Obtain a particular salary or compensation package.</li>
+        <li>Secure employment within a specified period.</li>
+      </ul>
+
+      <p>
+        Career-support services are intended to provide guidance,
+        preparation and assistance. Final recruitment decisions
+        remain with the relevant employer.
+      </p>
+
+      <h2 id="background">10. Background Checks and Verification</h2>
+
+      <p>
+        Certain recruitment processes may involve identity verification,
+        reference checks or background screening.
+      </p>
+
+      <p>
+        Where background checks are conducted, they must be performed
+        in accordance with applicable laws, including the Fair Credit
+        Reporting Act (FCRA), where applicable.
+      </p>
+
+      <p>
+        This may require separate disclosures, written authorization,
+        appropriate notices and legally compliant procedures before
+        or after an employment decision.
+      </p>
+
+      <p>
+        Identity verification and consent to a background check are
+        separate matters. Submitting information for one purpose
+        does not automatically authorize another.
+      </p>
+
+      <h2 id="intellectual">11. Intellectual Property</h2>
+
+      <p>
+        Unless otherwise stated, the CAREEROVA website design,
+        branding, logos, graphics, text, software and original
+        materials are owned by or licensed to CAREEROVA.
+      </p>
+
+      <p>
+        You may use the platform for lawful personal or business
+        purposes within the permissions granted by these Terms.
+      </p>
+
+      <p>You may not:</p>
+
+      <ul>
+        <li>Copy or republish protected website content without permission.</li>
+        <li>Use CAREEROVA branding to imply an unauthorized partnership.</li>
+        <li>Reverse engineer or interfere with platform software.</li>
+        <li>Use our materials for unlawful commercial purposes.</li>
+      </ul>
+
+      <h2 id="privacy">12. Privacy and Personal Information</h2>
+
+      <p>
+        Your use of CAREEROVA is also subject to our
+        <a class="contact-link" href="privacy.html">Privacy Policy</a>.
+      </p>
+
+      <p>
+        We may process personal information to operate accounts,
+        support applications, communicate with users, provide
+        services, protect platform security and meet legal obligations.
+      </p>
+
+      <p>
+        We should only share applicant information with employers
+        or other parties in accordance with applicable law and
+        the disclosures and permissions that apply to the service.
+      </p>
+
+      <h2 id="prohibited">13. Prohibited Conduct</h2>
+
+      <p>You agree not to:</p>
+
+      <ul>
+        <li>Use the platform for fraud, scams or unlawful activities.</li>
+        <li>Upload malicious software or harmful files.</li>
+        <li>Attempt unauthorized access to accounts or systems.</li>
+        <li>Scrape, copy or misuse platform data without permission.</li>
+        <li>Impersonate CAREEROVA, an employer or another user.</li>
+        <li>Publish discriminatory, abusive or misleading material.</li>
+        <li>Interfere with the availability or security of our Services.</li>
+      </ul>
+
+      <h2 id="disclaimers">14. Disclaimers</h2>
+
+      <p>
+        To the extent permitted by applicable law, CAREEROVA provides
+        its website and general platform services on an "as available"
+        basis.
+      </p>
+
+      <p>
+        We do not warrant uninterrupted access, error-free operation,
+        the availability of every vacancy or a particular recruitment
+        outcome.
+      </p>
+
+      <p>
+        Information provided through the platform is not a substitute
+        for independent legal, financial or professional advice.
+      </p>
+
+      <h2 id="liability">15. Limitation of Liability</h2>
+
+      <p>
+        To the maximum extent permitted by applicable law, CAREEROVA
+        will not be responsible for indirect, incidental, special
+        or consequential losses arising from use of the platform.
+      </p>
+
+      <p>
+        Nothing in these Terms excludes or limits liability where
+        such exclusion or limitation is prohibited by law, including
+        liability that cannot legally be waived.
+      </p>
+
+      <p>
+        These Terms do not remove any consumer, employment or privacy
+        rights that cannot lawfully be excluded.
+      </p>
+
+      <h2 id="termination">16. Account Suspension and Termination</h2>
+
+      <p>
+        You may stop using CAREEROVA at any time. You may request
+        account closure by contacting our support team.
+      </p>
+
+      <p>
+        We may suspend or terminate access where reasonably necessary
+        to address security risks, fraud, unlawful conduct or serious
+        violations of these Terms.
+      </p>
+
+      <p>
+        Account closure does not necessarily require immediate deletion
+        of all information where retention is required or permitted
+        by law. Our Privacy Policy explains applicable data practices.
+      </p>
+
+      <h2 id="law">17. Governing Law and Disputes</h2>
+
+      <p>
+        These Terms are intended to be interpreted under the laws
+        applicable to the CAREEROVA operating entity and the relevant
+        user's rights.
+      </p>
+
+      <p>
+        Before launch, CAREEROVA must identify its actual legal
+        operating entity and insert the appropriate governing-law
+        and dispute-resolution provisions. Nothing in this section
+        removes mandatory legal protections available to users
+        under their applicable local laws.
+      </p>
+
+      <h2 id="changes">18. Changes to These Terms</h2>
+
+      <p>
+        We may update these Terms as our services, business operations
+        or legal requirements change.
+      </p>
+
+      <p>
+        Updated terms will be published on this page with a revised
+        "Last Updated" date. Where required by law, we will provide
+        additional notice or obtain consent before changes take effect.
+      </p>
+
+      <p>
+        Continued use of the Services after an update takes effect
+        will be subject to the revised Terms, to the extent permitted
+        by applicable law.
+      </p>
+
+      <h2 id="contact">19. Contact CAREEROVA</h2>
+
+      <p>
+        If you have questions about these Terms and Conditions,
+        please contact our team.
+      </p>
+
+      <div class="notice">
+        <strong>Legal and general enquiries</strong><br><br>
+        Email:
+        <a class="contact-link" href="mailto:support@yourdomain.com">
+          support@yourdomain.com
+        </a><br>
+        Website:
+        <a class="contact-link" href="contact.html">Contact CAREEROVA</a><br>
+        Business address: [Insert your registered business address]
+      </div>
+
+      <p>
+        Please replace the placeholder contact information with
+        your verified business details before publishing this page.
+      </p>
+
+    </main>
   </div>
 </section>
 
-<!-- CONTACT CTA -->
+<!-- CINEMATIC BANNER -->
 
-<section class="contact-cta">
+<section class="image-banner">
   <div class="container">
-
-    <div class="eyebrow">We're Here to Help</div>
-
-    <h2>Have a Privacy Question?</h2>
-
+    <div class="eyebrow">Your next chapter starts here</div>
+    <h2>Building Better Career Connections.</h2>
     <p>
-      If you need clarification about your information,
-      account privacy or data protection, contact the
-      CAREEROVA support team.
+      CAREEROVA brings job seekers, employers and career resources
+      together through a professional digital experience.
     </p>
-
-    <a href="contact.html" class="btn btn-gold">
-      CONTACT CAREEROVA
-    </a>
-
   </div>
 </section>
 
@@ -1355,75 +947,71 @@ footer {
 
     <div class="footer-grid">
 
-      <div class="footer-brand">
-        <a href="index.html" class="logo">
-          <img src="assets/careerova-logo.png" alt="CAREEROVA">
-          <span>CAREEROVA</span>
-        </a>
-
+      <div>
+        <div class="footer-brand">CAREEROVA</div>
         <p>
-          A modern career and recruitment platform connecting
-          professionals with employers and helping people
-          navigate their next career opportunity.
+          Connecting ambition with opportunity through professional
+          career resources, recruitment tools and employer connections.
         </p>
       </div>
 
-      <div class="footer-column">
-        <h3>Explore</h3>
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
         <a href="jobs.html">Find Jobs</a>
         <a href="career-services.html">Career Services</a>
         <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
       </div>
 
-      <div class="footer-column">
-        <h3>For Employers</h3>
-        <a href="employer-register.html">Employer Registration</a>
+      <div>
+        <h4>For Employers</h4>
+        <a href="employers.html">Employer Services</a>
+        <a href="employer-register.html">Register as Employer</a>
         <a href="employer-dashboard.html">Employer Dashboard</a>
-        <a href="post-job.html">Post a Job</a>
-        <a href="employer-applicants.html">Manage Applicants</a>
+        <a href="contact.html">Contact Sales</a>
       </div>
 
-      <div class="footer-column">
-        <h3>Legal</h3>
+      <div>
+        <h4>Legal & Support</h4>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms & Conditions</a>
         <a href="refunds.html">Refund Policy</a>
         <a href="fees.html">Fees & Pricing</a>
+        <a href="contact.html">Help & Support</a>
       </div>
 
     </div>
 
-    <div class="footer-bottom">
+    <div class="copyright">
       <span>© <span id="year"></span> CAREEROVA. All rights reserved.</span>
-      <span>Connecting Talent With Opportunity.</span>
+      <span>Professional Opportunities. Meaningful Careers.</span>
     </div>
 
   </div>
 </footer>
 
 <script>
-document.getElementById('year').textContent =
-  new Date().getFullYear();
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
 
-/* MOBILE MENU */
-
-const menuToggle = document.getElementById('menuToggle');
-const mainNav = document.getElementById('mainNav');
-
-menuToggle.addEventListener('click', () => {
-  mainNav.classList.toggle('open');
-
-  menuToggle.textContent =
-    mainNav.classList.contains('open') ? '✕' : '☰';
-});
-
-mainNav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    mainNav.classList.remove('open');
-    menuToggle.textContent = '☰';
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    menuToggle.setAttribute('aria-label',
+      isOpen ? 'Close navigation' : 'Open navigation');
+    menuToggle.textContent = isOpen ? '✕' : '☰';
   });
-});
+
+  document.querySelectorAll('#mainNav a').forEach(link => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    });
+  });
+
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
 </script>
 
 </body>
