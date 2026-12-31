@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Manage candidate interviews with CAREEROVA Employer Portal.">
+<title>Employer Interviews | CAREEROVA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#101b30;
+  --navy-light:#1b2b46;
+  --gold:#c9a66b;
+  --gold-light:#e5d0a5;
+  --white:#fff;
+  --background:#f5f6f8;
+  --text:#253147;
+  --muted:#7b8492;
+  --border:#e7e9ed;
+  --green:#25845d;
+  --red:#b84e4e;
+  --shadow:0 12px 35px rgba(16,27,48,.07);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+body {font-family:'DM Sans',sans-serif;background:var(--background);color:var(--text)}
+a {text-decoration:none;color:inherit}
+button,input,select,textarea {font-family:inherit}
+button {cursor:pointer}
+
+.sidebar {
+ position:fixed;top:0;left:0;width:255px;height:100vh;
+ padding:27px 18px;background:var(--navy);color:white;
+ z-index:20;overflow-y:auto;transition:.3s;
+}
+.logo {display:flex;align-items:center;gap:10px;padding:0 12px 30px}
+.logo img {width:42px;height:42px;object-fit:contain}
+.logo span {font-family:'Playfair Display',serif;font-size:23px;color:var(--gold-light);font-weight:700}
+.menu-label {padding:16px 13px 10px;color:#8490a4;font-size:10px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+.nav-link {display:flex;align-items:center;gap:13px;padding:13px 14px;margin:4px 0;border-radius:9px;font-size:13px;color:#c2cada;transition:.25s}
+.nav-link:hover,.nav-link.active {background:rgba(201,166,107,.16);color:var(--gold-light)}
+.nav-link .symbol {width:20px;text-align:center;font-size:16px}
+.sidebar-bottom {margin-top:35px;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
+
+.main {margin-left:255px;min-height:100vh}
+.topbar {
+ height:76px;background:white;display:flex;justify-content:space-between;
+ align-items:center;padding:0 36px;border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:10;
+}
+.top-left {display:flex;align-items:center;gap:16px}
+.topbar h2 {font-size:17px}
+.topbar p {font-size:11px;color:var(--muted);margin-top:3px}
+.top-actions {display:flex;align-items:center;gap:20px}
+.avatar {width:39px;height:39px;background:var(--navy);color:var(--gold-light);display:grid;place-items:center;border-radius:50%;font-weight:700}
+.mobile-menu {display:none;border:0;background:transparent;font-size:23px;color:var(--navy)}
+
+.content {max-width:1500px;padding:30px 36px 55px;margin:auto}
+.hero {
+ min-height:220px;padding:35px;border-radius:16px;overflow:hidden;color:white;
+ background:linear-gradient(90deg,rgba(12,25,46,.96),rgba(12,25,46,.67),rgba(12,25,46,.22)),url('assets/interviews-hero.jpg') center/cover;
+ display:flex;align-items:center;margin-bottom:25px;
+}
+.hero-content {max-width:650px}
+.eyebrow {color:var(--gold-light);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1 {font-family:'Playfair Display',serif;font-size:clamp(29px,4vw,41px);line-height:1.2;margin-bottom:12px}
+.hero p {color:#d6dce5;font-size:13px;line-height:1.8}
+.btn {display:inline-flex;align-items:center;justify-content:center;border:0;padding:11px 16px;border-radius:6px;font-size:11px;font-weight:700;transition:.2s}
+.btn-gold {background:var(--gold);color:var(--navy)}
+.btn-gold:hover {background:var(--gold-light)}
+.btn-light {background:white;border:1px solid var(--border);color:var(--navy)}
+.btn-danger {background:#fff0f0;color:var(--red)}
+.btn-small {padding:8px 11px;font-size:10px}
+
+.section-heading {display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 15px}
+.section-heading h2 {font-family:'Playfair Display',serif;font-size:23px;color:var(--navy)}
+.section-heading p {color:var(--muted);font-size:11px;margin-top:4px}
+
+.stats {display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat-card {background:white;padding:20px;border-radius:11px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.stat-card .icon {width:37px;height:37px;display:grid;place-items:center;background:#f5efe4;border-radius:9px;margin-bottom:15px;font-size:17px}
+.stat-card h3 {font-size:26px;color:var(--navy)}
+.stat-card p {font-size:11px;color:var(--muted);margin-top:5px}
+
+.panel {background:white;border:1px solid var(--border);border-radius:12px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.filters {display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.field {width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:7px;background:white;color:var(--text);font-size:12px;outline:none}
+.field:focus {border-color:var(--gold)}
+.interview-list {display:flex;flex-direction:column;gap:12px}
+.interview {
+ display:grid;grid-template-columns:65px 1fr auto;gap:16px;align-items:center;
+ padding:17px;border:1px solid var(--border);border-radius:10px;
+ transition:.2s;
+}
+.interview:hover {border-color:var(--gold)}
+.date-box {background:#f7f2e9;border-radius:9px;text-align:center;padding:10px 5px}
+.date-box strong {display:block;font-size:21px;color:var(--navy)}
+.date-box span {font-size:9px;color:#9a7845;font-weight:700;text-transform:uppercase}
+.interview-info h3 {font-size:13px;color:var(--navy);margin-bottom:5px}
+.interview-info p {font-size:11px;color:var(--muted);line-height:1.7}
+.interview-info .time {color:#a27d42;font-weight:700}
+.interview-actions {display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.status {display:inline-block;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.status-scheduled {background:#e7f1fc;color:#326b9b}
+.status-confirmed {background:#e6f4ed;color:#25845d}
+.status-pending {background:#fff3dd;color:#a67825}
+.status-cancelled {background:#fceaea;color:#b84e4e}
+.empty {text-align:center;padding:40px 15px;color:var(--muted);font-size:12px}
+.empty strong {display:block;color:var(--navy);font-size:15px;margin-bottom:8px}
+
+.modal-backdrop {
+ display:none;position:fixed;inset:0;background:rgba(9,18,34,.65);
+ z-index:50;align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.show {display:flex}
+.modal {
+ background:white;width:100%;max-width:510px;border-radius:13px;
+ padding:25px;max-height:90vh;overflow-y:auto;
+}
+.modal h2 {font-family:'Playfair Display',serif;color:var(--navy);font-size:23px;margin-bottom:8px}
+.modal-intro {font-size:11px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.form-group {margin-bottom:14px}
+.form-group label {display:block;font-size:11px;font-weight:700;margin-bottom:7px;color:var(--navy)}
+.modal-actions {display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.close-modal {float:right;background:none;border:0;font-size:22px;color:var(--muted)}
+.footer {padding:22px 36px;color:var(--muted);border-top:1px solid var(--border);font-size:11px;background:white}
+
+@media(max-width:1100px) {
+ .stats {grid-template-columns:repeat(2,1fr)}
+ .interview {grid-template-columns:60px 1fr}
+ .interview-actions {grid-column:2;justify-content:flex-start}
+}
+@media(max-width:760px) {
+ .sidebar {transform:translateX(-100%)}
+ .sidebar.open {transform:translateX(0)}
+ .main {margin-left:0}
+ .topbar {padding:0 18px}
+ .mobile-menu {display:block}
+ .content {padding:20px 15px 40px}
+ .hero {padding:25px 20px}
+ .filters {grid-template-columns:1fr}
+ .interview {gap:10px;padding:12px}
+ .interview-actions {grid-column:1/-1}
+ .footer {padding:20px}
+}
+@media(max-width:420px) {
+ .stats {gap:9px}
+ .stat-card {padding:14px}
+ .stat-card h3 {font-size:22px}
+ .section-heading h2 {font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <a href="index.html" class="logo">
+    <img src="assets/careerova-logo.png" alt="CAREEROVA">
+    <span>CAREEROVA</span>
+  </a>
+
+  <div class="menu-label">Employer workspace</div>
+  <a class="nav-link" href="employer-dashboard.html"><span class="symbol">▦</span> Dashboard</a>
+  <a class="nav-link" href="employer-company-profile.html"><span class="symbol">▣</span> Company Profile</a>
+  <a class="nav-link" href="post-job.html"><span class="symbol">＋</span> Post a Job</a>
+  <a class="nav-link" href="employer-jobs.html"><span class="symbol">▤</span> Manage Jobs</a>
+  <a class="nav-link" href="employer-applicants.html"><span class="symbol">♙</span> Applicants</a>
+  <a class="nav-link" href="employer-candidates.html"><span class="symbol">◎</span> Find Candidates</a>
+  <a class="nav-link active" href="employer-interviews.html"><span class="symbol">◷</span> Interviews</a>
+
+  <div class="menu-label">Account management</div>
+  <a class="nav-link" href="employer-messages.html"><span class="symbol">✉</span> Messages</a>
+  <a class="nav-link" href="employer-billing.html"><span class="symbol">$</span> Billing & Plans</a>
+  <a class="nav-link" href="employer-settings.html"><span class="symbol">⚙</span> Settings</a>
+
+  <div class="sidebar-bottom">
+    <a class="nav-link" href="contact.html"><span class="symbol">?</span> Help & Support</a>
+    <a class="nav-link" href="login.html"><span class="symbol">↪</span> Sign Out</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div class="top-left">
+    <button class="mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+    <div>
+      <h2>Interview Management</h2>
+      <p>Schedule and manage candidate interviews</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <a href="employer-messages.html">✉</a>
+    <div class="avatar">AC</div>
+  </div>
+</header>
+
+<div class="content">
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Candidate Experience · Employer Portal</div>
+    <h1>Meet the Talent<br>Behind the Applications.</h1>
+    <p>
+      Organize interviews, coordinate with candidates and keep your
+      recruitment process moving with confidence.
+    </p>
+  </div>
+</section>
+
+<div class="section-heading">
+  <div>
+    <h2>Interview Overview</h2>
+    <p>Monitor your interview pipeline at a glance.</p>
+  </div>
+  <button class="btn btn-gold" id="addInterviewBtn">＋ Schedule Interview</button>
+</div>
+
+<section class="stats">
+  <div class="stat-card">
+    <div class="icon">◷</div>
+    <h3 id="totalCount">0</h3>
+    <p>Total interviews</p>
+  </div>
+  <div class="stat-card">
+    <div class="icon">▣</div>
+    <h3 id="upcomingCount">0</h3>
+    <p>Upcoming interviews</p>
+  </div>
+  <div class="stat-card">
+    <div class="icon">✓</div>
+    <h3 id="confirmedCount">0</h3>
+    <p>Confirmed interviews</p>
+  </div>
+  <div class="stat-card">
+    <div class="icon">⌛</div>
+    <h3 id="pendingCount">0</h3>
+    <p>Awaiting confirmation</p>
+  </div>
+</section>
+
+<div class="section-heading">
+  <div>
+    <h2>Interview Schedule</h2>
+    <p>Review and organize your candidate meetings.</p>
+  </div>
+</div>
+
+<section class="panel">
+
+  <div class="filters">
+    <input class="field" type="search" id="searchInput" placeholder="Search candidate or job title...">
+
+    <select class="field" id="statusFilter">
+      <option value="All">All statuses</option>
+      <option value="Scheduled">Scheduled</option>
+      <option value="Confirmed">Confirmed</option>
+      <option value="Pending">Pending</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+
+    <select class="field" id="formatFilter">
+      <option value="All">All interview formats</option>
+      <option value="Video">Video interview</option>
+      <option value="Phone">Phone interview</option>
+      <option value="In-person">In-person interview</option>
+    </select>
+  </div>
+
+  <div class="interview-list" id="interviewList">
+    <div class="empty">
+      <strong>No interviews scheduled yet</strong>
+      Your scheduled candidate interviews will appear here.
+    </div>
+  </div>
+
+</section>
+
+</div>
+
+<footer class="footer">
+  © <span id="year"></span> CAREEROVA. All rights reserved.
+  <span style="float:right">Employer Interview Management</span>
+</footer>
+
+</main>
+
+<!-- Schedule interview modal -->
+<div class="modal-backdrop" id="interviewModal">
+  <div class="modal">
+    <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+
+    <h2>Schedule an Interview</h2>
+    <p class="modal-intro">
+      Add the candidate and interview details. This demo stores changes
+      only in the current browser session.
+    </p>
+
+    <form id="interviewForm">
+
+      <div class="form-group">
+        <label for="candidateName">Candidate name</label>
+        <input class="field" id="candidateName" required placeholder="Enter candidate name">
+      </div>
+
+      <div class="form-group">
+        <label for="candidateEmail">Candidate email</label>
+        <input class="field" id="candidateEmail" type="email" required placeholder="candidate@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="jobTitle">Position</label>
+        <input class="field" id="jobTitle" required placeholder="e.g. Software Engineer">
+      </div>
+
+      <div class="form-group">
+        <label for="interviewDate">Interview date</label>
+        <input class="field" id="interviewDate" type="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="interviewTime">Interview time</label>
+        <input class="field" id="interviewTime" type="time" required>
+      </div>
+
+      <div class="form-group">
+        <label for="interviewFormat">Interview format</label>
+        <select class="field" id="interviewFormat" required>
+          <option value="">Select format</option>
+          <option value="Video">Video interview</option>
+          <option value="Phone">Phone interview</option>
+          <option value="In-person">In-person interview</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="interviewLocation">Meeting link or location</label>
+        <input class="field" id="interviewLocation" placeholder="Meeting link or office address">
+      </div>
+
+      <div class="form-group">
+        <label for="interviewNotes">Interview notes</label>
+        <textarea class="field" id="interviewNotes" rows="3" placeholder="Optional notes for your recruitment team"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" id="cancelModal">Cancel</button>
+        <button type="submit" class="btn btn-gold">Save Interview</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const sidebar = document.getElementById('sidebar');
+
+document.getElementById('menuToggle').addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+});
+
+document.addEventListener('click', event => {
+  if (
+    window.innerWidth <= 760 &&
+    !sidebar.contains(event.target) &&
+    !document.getElementById('menuToggle').contains(event.target)
+  ) {
+    sidebar.classList.remove('open');
+  }
+});
+
+const modal = document.getElementById('interviewModal');
+const form = document.getElementById('interviewForm');
+
+let interviews = [];
+
+const statusClass = {
+  Scheduled: 'status-scheduled',
+  Confirmed: 'status-confirmed',
+  Pending: 'status-pending',
+  Cancelled: 'status-cancelled'
+};
+
+function openModal() {
+  modal.classList.add('show');
+}
+
+function closeModal() {
+  modal.classList.remove('show');
+}
+
+document.getElementById('addInterviewBtn').addEventListener('click', openModal);
+document.getElementById('closeModal').addEventListener('click', closeModal);
+document.getElementById('cancelModal').addEventListener('click', closeModal);
+
+modal.addEventListener('click', event => {
+  if (event.target === modal) closeModal();
+});
+
+function renderInterviews() {
+  const list = document.getElementById('interviewList');
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const status = document.getElementById('statusFilter').value;
+  const format = document.getElementById('formatFilter').value;
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  document.getElementById('totalCount').textContent = interviews.length;
+
+  document.getElementById('upcomingCount').textContent =
+    interviews.filter(item =>
+      item.date >= today && item.status !== 'Cancelled'
+    ).length;
+
+  document.getElementById('confirmedCount').textContent =
+    interviews.filter(item => item.status === 'Confirmed').length;
+
+  document.getElementById('pendingCount').textContent =
+    interviews.filter(item => item.status === 'Pending').length;
+
+  const filtered = interviews.filter(item => {
+    const matchesSearch =
+      item.name.toLowerCase().includes(search) ||
+      item.job.toLowerCase().includes(search);
+
+    const matchesStatus = status === 'All' || item.status === status;
+    const matchesFormat = format === 'All' || item.format === format;
+
+    return matchesSearch && matchesStatus && matchesFormat;
+  }).sort((a, b) => {
+    return (a.date + a.time).localeCompare(b.date + b.time);
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = `
+      <div class="empty">
+        <strong>No matching interviews</strong>
+        Try another search or schedule a new interview.
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = '';
+
+  filtered.forEach(item => {
+    const date = new Date(item.date + 'T12:00:00');
+    const day = date.getDate();
+    const month = date.toLocaleString('en-US', {month:'short'});
+
+    const card = document.createElement('div');
+    card.className = 'interview';
+
+    const dateBox = document.createElement('div');
+    dateBox.className = 'date-box';
+
+    const dayNumber = document.createElement('strong');
+    dayNumber.textContent = day;
+
+    const monthName = document.createElement('span');
+    monthName.textContent = month;
+
+    dateBox.append(dayNumber, monthName);
+
+    const info = document.createElement('div');
+    info.className = 'interview-info';
+
+    const heading = document.createElement('h3');
+    heading.textContent = item.name;
+
+    const job = document.createElement('p');
+    job.textContent = item.job;
+
+    const time = document.createElement('p');
+    time.className = 'time';
+    time.textContent = item.time + ' · ' + item.format;
+
+    const statusLine = document.createElement('p');
+    statusLine.textContent = 'Status: ' + item.status;
+
+    info.append(heading, job, time, statusLine);
+
+    const actions = document.createElement('div');
+    actions.className = 'interview-actions';
+
+    const badge = document.createElement('span');
+    badge.className = 'status ' + statusClass[item.status];
+    badge.textContent = item.status;
+    actions.appendChild(badge);
+
+    if (item.status !== 'Cancelled') {
+      const confirmButton = document.createElement('button');
+      confirmButton.className = 'btn btn-light btn-small';
+      confirmButton.textContent =
+        item.status === 'Confirmed' ? 'Confirmed' : 'Confirm';
+
+      confirmButton.disabled = item.status === 'Confirmed';
+
+      confirmButton.addEventListener('click', () => {
+        item.status = 'Confirmed';
+        renderInterviews();
+      });
+
+      actions.appendChild(confirmButton);
+
+      const rescheduleButton = document.createElement('button');
+      rescheduleButton.className = 'btn btn-light btn-small';
+      rescheduleButton.textContent = 'Reschedule';
+
+      rescheduleButton.addEventListener('click', () => {
+        document.getElementById('candidateName').value = item.name;
+        document.getElementById('candidateEmail').value = item.email;
+        document.getElementById('jobTitle').value = item.job;
+        document.getElementById('interviewDate').value = item.date;
+        document.getElementById('interviewTime').value = item.time;
+        document.getElementById('interviewFormat').value = item.format;
+        document.getElementById('interviewLocation').value = item.location || '';
+        document.getElementById('interviewNotes').value = item.notes || '';
+
+        interviews = interviews.filter(entry => entry.id !== item.id);
+        renderInterviews();
+        openModal();
+      });
+
+      actions.appendChild(rescheduleButton);
+
+      const cancelButton = document.createElement('button');
+      cancelButton.className = 'btn btn-danger btn-small';
+      cancelButton.textContent = 'Cancel';
+
+      cancelButton.addEventListener('click', () => {
+        if (confirm('Cancel this interview?')) {
+          item.status = 'Cancelled';
+          renderInterviews();
+        }
+      });
+
+      actions.appendChild(cancelButton);
+    }
+
+    card.append(dateBox, info, actions);
+    list.appendChild(card);
+  });
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+
+  const item = {
+    id: Date.now().toString(),
+    name: document.getElementById('candidateName').value.trim(),
+    email: document.getElementById('candidateEmail').value.trim(),
+    job: document.getElementById('jobTitle').value.trim(),
+    date: document.getElementById('interviewDate').value,
+    time: document.getElementById('interviewTime').value,
+    format: document.getElementById('interviewFormat').value,
+    location: document.getElementById('interviewLocation').value.trim(),
+    notes: document.getElementById('interviewNotes').value.trim(),
+    status: 'Pending'
+  };
+
+  if (!item.name || !item.email || !item.job || !item.date || !item.time || !item.format) {
+    alert('Please complete all required fields.');
+    return;
+  }
+
+  if (item.date < new Date().toISOString().slice(0, 10)) {
+    alert('Please select today or a future date.');
+    return;
+  }
+
+  interviews.push(item);
+
+  form.reset();
+  closeModal();
+  renderInterviews();
+
+  alert('Interview added to this demo schedule. No candidate notification has been sent.');
+});
+
+document.getElementById('searchInput').addEventListener('input', renderInterviews);
+document.getElementById('statusFilter').addEventListener('change', renderInterviews);
+document.getElementById('formatFilter').addEventListener('change', renderInterviews);
+
+renderInterviews();
+</script>
+
+</body>
+</html>
